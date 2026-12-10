@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_MaleModel>media\models_X\Skinned\SMBGORE\Livre_pescoco_parte_70_M.x</m_MaleModel>
+	<m_FemaleModel>media\models_X\Skinned\SMBGORE\Livre_pescoco_parte_70_F.x</m_FemaleModel>
+	<m_GUID>5c05f736-0071-551e-a3f0-5a050cf27bb5</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomHue>false</m_AllowRandomHue>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<textureChoices>SMBGORE\Coto_pescoco_limpo</textureChoices>
+</clothingItem>

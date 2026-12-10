@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_corte_leve_avanco_brucos</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504004</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504007</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504013</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504025</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504048</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504050</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504072</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504084</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504088</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504096</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_738005</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_738043</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_738046</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_738047</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_738063</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_738135</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504004_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504007_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504013_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504025_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504048_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504050_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504072_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504084_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504088_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_504096_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_738005_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_738043_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_738046_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_738047_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_738063_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte1_lateral_frente_avanco_morre_738135_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_corte_leve_avanco_brucos_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>corte_leve_avanco_brucos</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_corte_leve_avanco_brucos_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

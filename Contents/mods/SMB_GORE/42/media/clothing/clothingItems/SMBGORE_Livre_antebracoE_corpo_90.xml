@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_MaleModel>media\models_X\Skinned\SMBGORE\Livre_antebracoE_corpo_90_M.x</m_MaleModel>
+	<m_FemaleModel>media\models_X\Skinned\SMBGORE\Livre_antebracoE_corpo_90_F.x</m_FemaleModel>
+	<m_GUID>c141377d-0ee9-53aa-8e0c-15468bcc45ea</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomHue>false</m_AllowRandomHue>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<textureChoices>SMBGORE\Coto_cotovelo_parte_limpo</textureChoices>
+</clothingItem>

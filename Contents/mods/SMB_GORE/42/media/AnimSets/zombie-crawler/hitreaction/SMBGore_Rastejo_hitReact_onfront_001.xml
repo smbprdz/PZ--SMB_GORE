@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_Rastejo_hitReact_onfront_001</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Rastejo_CrawlHitReact_OnFront01_001</m_AnimName>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.30</m_BlendTime>
+	<m_BlendOutTime>0.40</m_BlendOutTime>
+	<m_SpeedScale>0.80</m_SpeedScale>
+	<m_Events x_name="0561cef0-9c37-402b-be9b-913d4b985637">
+		<m_EventName>SetState</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue></m_ParameterValue>
+	</m_Events>
+	<m_Conditions x_name="SMBGore_Rastejo_hitReact_onfront_001_MeioCorpo">
+		<m_Name>smbGoreMeioCorpo</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="SMBGore_Rastejo_hitReact_onfront_001_JeitoDe">
+		<m_Name>smbGoreJeito</m_Name>
+		<m_Type>GTR</m_Type>
+		<m_Value>-1</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="SMBGore_Rastejo_hitReact_onfront_001_JeitoAte">
+		<m_Name>smbGoreJeito</m_Name>
+		<m_Type>LESS</m_Type>
+		<m_Value>0.333333</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="770510e1-9e0e-4963-a857-ab03c5d82e63">
+		<m_Name>FallOnFront</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+</animNode>

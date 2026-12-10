@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_par_lanca_cima_costas_d132_p2_brucos</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820011</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820018</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820031</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820032</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820041</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820044</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820054</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820055</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820056</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820071</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820073</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820077</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820079</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820081</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820085</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820093</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820104</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820105</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820112</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820115</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820011_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820018_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820031_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820032_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820041_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820044_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820054_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820055_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820056_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820071_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820073_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820077_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820079_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820081_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820085_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820093_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820104_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820105_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820112_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_costas_d132_p2_morre_1820115_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_par_lanca_cima_costas_d132_p2_brucos_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>par_lanca_cima_costas_d132_p2_brucos</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_par_lanca_cima_costas_d132_p2_brucos_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

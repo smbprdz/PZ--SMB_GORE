@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_par_lanca_estocada_costas_d123_brucos</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306021</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306047</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306050</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306087</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306134</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306149</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306152</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306196</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306256</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306268</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306278</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306284</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306307</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306320</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306337</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306351</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306021_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306047_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306050_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306087_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306134_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306149_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306152_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306196_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306256_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306268_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306278_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306284_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306307_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306320_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306337_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d123_morre_1306351_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_par_lanca_estocada_costas_d123_brucos_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>par_lanca_estocada_costas_d123_brucos</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_par_lanca_estocada_costas_d123_brucos_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

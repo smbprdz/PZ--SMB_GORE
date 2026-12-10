@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_MaleModel>media\models_X\Skinned\SMBGORE\Livre_canelaD_parte_70_M.x</m_MaleModel>
+	<m_FemaleModel>media\models_X\Skinned\SMBGORE\Livre_canelaD_parte_70_F.x</m_FemaleModel>
+	<m_GUID>d5dcb955-0b76-5baa-9b83-2f02489e5e0f</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomHue>false</m_AllowRandomHue>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<textureChoices>SMBGORE\Coto_joelho_parte_limpo</textureChoices>
+</clothingItem>

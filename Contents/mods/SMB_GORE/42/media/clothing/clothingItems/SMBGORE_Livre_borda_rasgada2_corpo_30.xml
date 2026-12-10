@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_MaleModel>media\models_X\Skinned\SMBGORE\Livre_borda_rasgada2_corpo_30_M.x</m_MaleModel>
+	<m_FemaleModel>media\models_X\Skinned\SMBGORE\Livre_borda_rasgada2_corpo_30_F.x</m_FemaleModel>
+	<m_GUID>c0f44e8a-f5b7-5ec1-8d32-0f6311f2f6d7</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomHue>false</m_AllowRandomHue>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<textureChoices>SMBGORE\Livre_borda_atlas</textureChoices>
+</clothingItem>

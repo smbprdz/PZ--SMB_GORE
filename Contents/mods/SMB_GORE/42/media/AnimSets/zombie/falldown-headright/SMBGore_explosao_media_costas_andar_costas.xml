@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_explosao_media_costas_andar_costas</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Queda_explosao_media_costas_andar_morre_1230003</m_AnimName>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_costas_andar_morre_1230011</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_costas_andar_morre_1230013</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_costas_andar_morre_1230023</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_costas_andar_morre_1230034</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_costas_andar_morre_1230037</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_costas_andar_morre_1230054</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_costas_andar_morre_1230025_p3</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_costas_andar_morre_1230051_p3</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_costas_andar_morre_1230003_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_costas_andar_morre_1230011_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_costas_andar_morre_1230013_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_costas_andar_morre_1230023_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_costas_andar_morre_1230034_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_costas_andar_morre_1230037_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_costas_andar_morre_1230054_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_costas_andar_morre_1230025_p3_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_costas_andar_morre_1230051_p3_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_explosao_media_costas_andar_costas_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>explosao_media_costas_andar_costas</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_explosao_media_costas_andar_costas_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>false</m_ParameterValue>
+	</m_Events>
+</animNode>

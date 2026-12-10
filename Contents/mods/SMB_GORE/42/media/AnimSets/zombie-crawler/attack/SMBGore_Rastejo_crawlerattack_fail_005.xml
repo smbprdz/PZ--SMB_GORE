@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_Rastejo_crawlerattack_fail_005</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Rastejo_CrawlLunge_Fail_005</m_AnimName>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.50</m_BlendTime>
+	<m_SpeedScale>0.40</m_SpeedScale>
+	<m_Events x_name="535e11e8-531f-498f-937f-5496f754505d">
+		<m_EventName>SetVariable</m_EventName>
+		<m_Time>End</m_Time>
+		<m_ParameterValue>ZombieBiteStarted=false</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="849d3d3e-7be4-4004-b958-95e063ead916">
+		<m_EventName>SetState</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue></m_ParameterValue>
+	</m_Events>
+	<m_Conditions x_name="SMBGore_Rastejo_crawlerattack_fail_005_MeioCorpo">
+		<m_Name>smbGoreMeioCorpo</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="SMBGore_Rastejo_crawlerattack_fail_005_JeitoDe">
+		<m_Name>smbGoreJeito</m_Name>
+		<m_Type>GTR</m_Type>
+		<m_Value>0.666667</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="SMBGore_Rastejo_crawlerattack_fail_005_JeitoAte">
+		<m_Name>smbGoreJeito</m_Name>
+		<m_Type>LESS</m_Type>
+		<m_Value>0.833333</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="24a83fb8-8528-42bf-8dab-04808cecff10">
+		<m_Name>ZombieBiteStarted</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="de9b2526-bd4f-481b-97bd-f9574b757e3d">
+		<m_Name>battack</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>false</m_Value>
+	</m_Conditions>
+</animNode>

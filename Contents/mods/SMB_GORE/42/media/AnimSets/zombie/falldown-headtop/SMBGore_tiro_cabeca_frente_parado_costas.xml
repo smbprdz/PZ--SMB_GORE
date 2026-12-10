@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_tiro_cabeca_frente_parado_costas</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978021</m_AnimName>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978024</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978036</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978045</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978066</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978101</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978102</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978133</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978138</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978140</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978159</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978172</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978175</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978184</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978187</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978193</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978203</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978232</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978236</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978266</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978021_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978024_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978036_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978045_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978066_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978101_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978102_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978133_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978138_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978140_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978159_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978172_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978175_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978184_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978187_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978193_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978203_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978232_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978236_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_parado_morre_978266_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_tiro_cabeca_frente_parado_costas_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>tiro_cabeca_frente_parado_costas</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_tiro_cabeca_frente_parado_costas_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>false</m_ParameterValue>
+	</m_Events>
+</animNode>

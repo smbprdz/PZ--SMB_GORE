@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_contundente_pesado_cima_andar_brucos</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_contundente_pesado_cima_frente_morre_611018</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_611032</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_611059</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_611091</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_611174</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_611211</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_611213</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_611214</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_732009</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_732016</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_732032</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_732034</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_732048</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_732131</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_732136</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_2007</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_2009</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_2012</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_2029</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_2041</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_611018_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_611032_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_611059_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_611091_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_611174_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_611211_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_611213_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_611214_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_732009_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_732016_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_732032_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_732034_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_732048_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_732131_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_732136_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_2007_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_2009_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_2012_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_2029_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_contundente_pesado_cima_frente_morre_2041_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_contundente_pesado_cima_andar_brucos_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>contundente_pesado_cima_andar_brucos</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_contundente_pesado_cima_andar_brucos_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

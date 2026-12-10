@@ -1,0 +1,2008 @@
+module SMB_GORE
+{
+    imports
+    {
+        Base
+    }
+
+    item Livre_tripa_alca_lisa_curta_1f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_curta_1f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_curta_1f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_curta_1f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_curta_1f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_curta_1f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_curta_1f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_curta_1f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_curta_2f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_curta_2f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_curta_2f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_curta_2f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_curta_2f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_curta_2f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_curta_2f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_curta_2f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_media_1f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_media_1f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_media_1f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_media_1f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_media_1f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_media_1f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_media_1f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_media_1f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_media_2f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_media_2f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_media_2f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_media_2f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_media_2f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_media_2f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_media_2f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_media_2f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_longa_1f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_longa_1f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_longa_1f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_longa_1f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_longa_1f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_longa_1f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_longa_1f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_longa_1f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_longa_2f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_longa_2f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_longa_2f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_longa_2f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_longa_2f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_longa_2f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_lisa_longa_2f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_lisa_longa_2f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_curta_1f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_curta_1f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_curta_1f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_curta_1f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_curta_1f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_curta_1f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_curta_1f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_curta_1f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_curta_2f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_curta_2f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_curta_2f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_curta_2f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_curta_2f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_curta_2f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_curta_2f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_curta_2f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_media_1f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_media_1f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_media_1f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_media_1f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_media_1f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_media_1f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_media_1f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_media_1f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_media_2f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_media_2f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_media_2f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_media_2f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_media_2f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_media_2f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_media_2f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_media_2f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_longa_1f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_longa_1f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_longa_1f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_longa_1f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_longa_1f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_longa_1f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_longa_1f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_longa_1f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_longa_2f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_longa_2f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_longa_2f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_longa_2f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_longa_2f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_longa_2f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_alca_dobrada_longa_2f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_alca_dobrada_longa_2f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_curta_1f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_curta_1f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_curta_1f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_curta_1f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_curta_1f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_curta_1f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_curta_1f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_curta_1f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_curta_2f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_curta_2f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_curta_2f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_curta_2f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_curta_2f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_curta_2f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_curta_2f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_curta_2f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_media_1f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_media_1f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_media_1f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_media_1f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_media_1f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_media_1f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_media_1f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_media_1f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_media_2f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_media_2f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_media_2f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_media_2f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_media_2f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_media_2f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_media_2f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_media_2f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_longa_1f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_longa_1f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_longa_1f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_longa_1f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_longa_1f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_longa_1f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_longa_1f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_longa_1f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_longa_2f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_longa_2f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_longa_2f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_longa_2f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_longa_2f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_longa_2f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_colon_gomos_longa_2f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_colon_gomos_longa_2f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_curta_1f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_curta_1f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_curta_1f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_curta_1f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_curta_1f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_curta_1f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_curta_1f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_curta_1f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_curta_2f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_curta_2f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_curta_2f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_curta_2f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_curta_2f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_curta_2f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_curta_2f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_curta_2f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_media_1f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_media_1f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_media_1f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_media_1f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_media_1f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_media_1f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_media_1f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_media_1f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_media_2f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_media_2f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_media_2f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_media_2f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_media_2f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_media_2f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_media_2f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_media_2f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_longa_1f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_longa_1f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_longa_1f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_longa_1f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_longa_1f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_longa_1f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_longa_1f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_longa_1f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_longa_2f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_longa_2f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_longa_2f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_longa_2f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_longa_2f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_longa_2f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_feixe_mesenterio_longa_2f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_feixe_mesenterio_longa_2f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_curta_1f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_curta_1f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_curta_1f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_curta_1f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_curta_1f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_curta_1f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_curta_1f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_curta_1f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_curta_2f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_curta_2f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_curta_2f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_curta_2f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_curta_2f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_curta_2f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_curta_2f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_curta_2f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_media_1f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_media_1f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_media_1f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_media_1f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_media_1f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_media_1f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_media_1f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_media_1f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_media_2f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_media_2f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_media_2f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_media_2f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_media_2f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_media_2f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_media_2f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_media_2f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_longa_1f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_longa_1f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_longa_1f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_longa_1f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_longa_1f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_longa_1f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_longa_1f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_longa_1f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_longa_2f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_longa_2f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_longa_2f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_longa_2f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_longa_2f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_longa_2f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_ponta_rasgada_longa_2f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_ponta_rasgada_longa_2f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_curta_1f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_curta_1f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_curta_1f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_curta_1f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_curta_1f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_curta_1f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_curta_1f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_curta_1f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_curta_2f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_curta_2f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_curta_2f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_curta_2f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_curta_2f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_curta_2f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_curta_2f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_curta_2f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_media_1f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_media_1f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_media_1f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_media_1f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_media_1f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_media_1f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_media_1f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_media_1f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_media_2f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_media_2f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_media_2f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_media_2f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_media_2f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_media_2f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_media_2f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_media_2f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_longa_1f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_longa_1f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_longa_1f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_longa_1f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_longa_1f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_longa_1f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_longa_1f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_longa_1f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_longa_2f_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_longa_2f_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_longa_2f_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_longa_2f_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_longa_2f_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_longa_2f_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_tripa_novelo_longa_2f_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_tripa_novelo_longa_2f_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada1_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada1_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada1_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada1_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada1_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada1_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada1_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada1_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada2_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada2_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada2_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada2_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada2_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada2_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada2_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada2_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada3_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada3_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada3_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada3_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada3_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada3_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada3_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada3_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada4_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada4_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada4_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada4_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada4_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada4_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada4_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada4_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada5_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada5_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada5_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada5_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada5_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada5_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada5_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada5_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada6_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada6_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada6_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada6_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada6_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada6_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada6_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada6_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada7_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada7_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada7_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada7_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada7_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada7_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_rasgada7_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_rasgada7_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada1_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada1_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada1_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada1_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada1_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada1_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada1_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada1_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada2_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada2_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada2_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada2_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada2_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada2_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada2_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada2_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada3_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada3_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada3_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada3_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada3_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada3_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada3_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada3_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada4_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada4_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada4_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada4_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada4_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada4_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada4_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada4_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada5_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada5_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada5_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada5_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada5_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada5_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada5_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada5_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada6_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada6_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada6_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada6_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada6_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada6_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada6_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada6_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada7_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada7_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada7_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada7_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada7_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada7_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_monte_derramada7_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_monte_derramada7_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_Rastejo_onfront_001</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Rastejo_FloorFrontToCrawl_001</m_AnimName>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.20</m_BlendTime>
+	<m_SpeedScale>0.80</m_SpeedScale>
+	<m_Conditions x_name="SMBGore_Rastejo_onfront_001_MeioCorpo">
+		<m_Name>smbGoreMeioCorpo</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="SMBGore_Rastejo_onfront_001_JeitoDe">
+		<m_Name>smbGoreJeito</m_Name>
+		<m_Type>GTR</m_Type>
+		<m_Value>-1</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="SMBGore_Rastejo_onfront_001_JeitoAte">
+		<m_Name>smbGoreJeito</m_Name>
+		<m_Type>LESS</m_Type>
+		<m_Value>0.25</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="43cdc1e0-b573-45ff-aabc-da5d06f4dbe0">
+		<m_Name>FallOnFront</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+</animNode>

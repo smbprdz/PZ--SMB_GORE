@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_lanca_normal_andar_brucos</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_lanca_normal_frente_morre_972001</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_morre_972004</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_morre_972019</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_morre_972031</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_morre_972032</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_morre_972033</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_morre_972035</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_morre_972036</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_morre_972038</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_morre_972001_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_morre_972004_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_morre_972019_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_morre_972031_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_morre_972032_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_morre_972033_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_morre_972035_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_morre_972036_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_morre_972038_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_lanca_normal_andar_brucos_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>lanca_normal_andar_brucos</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_lanca_normal_andar_brucos_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

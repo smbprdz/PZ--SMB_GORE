@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_leve_derruba_hl_correndo_costas</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_leve_derruba_hl_correndo_derruba_1903516</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_leve_derruba_hl_correndo_derruba_1903518</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_leve_derruba_hl_correndo_derruba_1903559</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_leve_derruba_hl_correndo_derruba_1903574</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_leve_derruba_hl_correndo_derruba_1903579</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_leve_derruba_hl_correndo_derruba_1903593</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_leve_derruba_hl_correndo_derruba_1903624</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_leve_derruba_hl_correndo_costas_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>leve_derruba_hl_correndo_costas</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_leve_derruba_hl_correndo_costas_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>false</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="SMBGore_leve_derruba_hl_correndo_costas_SetState">
+		<m_EventName>SetState</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue></m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="SMBGore_leve_derruba_hl_correndo_costas_SetOnFloor">
+		<m_EventName>SetOnFloor</m_EventName>
+		<m_TimePc>0.5483</m_TimePc>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_MaleModel>media\models_X\Skinned\SMBGORE\Livre_monte_rasgada5_parte_30_M.x</m_MaleModel>
+	<m_FemaleModel>media\models_X\Skinned\SMBGORE\Livre_monte_rasgada5_parte_30_F.x</m_FemaleModel>
+	<m_GUID>b2f4b1f3-0dfe-5c12-aef0-d570e9ad8fa0</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomHue>false</m_AllowRandomHue>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<textureChoices>SMBGORE\Livre_borda_atlas</textureChoices>
+</clothingItem>

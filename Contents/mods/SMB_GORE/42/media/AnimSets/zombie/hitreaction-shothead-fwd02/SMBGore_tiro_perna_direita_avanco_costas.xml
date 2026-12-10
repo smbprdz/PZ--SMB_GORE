@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_tiro_perna_direita_avanco_costas</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926002</m_AnimName>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926005</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926009</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926013</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926018</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926040</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926067</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926072</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926073</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926076</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926139</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926140</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926149</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926164</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926171</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926188</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926191</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926200</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926206</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926002_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926005_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926009_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926013_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926018_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926040_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926067_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926072_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926073_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926076_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926139_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926140_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926149_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926164_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926171_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926188_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926191_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926200_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_avanco_morre_1926206_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_tiro_perna_direita_avanco_costas_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>tiro_perna_direita_avanco_costas</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_tiro_perna_direita_avanco_costas_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>false</m_ParameterValue>
+	</m_Events>
+</animNode>

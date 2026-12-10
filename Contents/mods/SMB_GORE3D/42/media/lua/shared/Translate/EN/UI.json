@@ -1,0 +1,6 @@
+{
+ "UI_SMB_GORE3D_JarRecusado": "SMB GORE 3D is off in this session: ZombieBuddy did not load its Java file, so gore is not drawn in the Viewpoint 3D view. To see it, allow SMB GORE 3D when ZombieBuddy asks as the game starts; if you refused it before, remove that answer from the ZombieBuddy mod approvals file and restart the game. Isometric gore keeps working normally.",
+ "UI_SMB_GORE3D_CamadaDesligada": "SMB GORE 3D is off in this session, so cuts and wounds are not drawn in the Viewpoint 3D view. Isometric gore keeps working normally. Restart the game. If it happens again, post the console.txt file from your Zomboid folder on the SMB GORE page.",
+ "UI_SMB_GORE3D_CamadaVersao": "SMB GORE 3D is off in this session: this Viewpoint version is not the one SMB GORE knows, so cuts and wounds are not drawn in the 3D view. Isometric gore keeps working normally. Update Viewpoint and SMB GORE; if both are already up to date, wait for an SMB GORE update.",
+ "UI_SMB_GORE3D_CamadaOutroMod": "SMB GORE 3D is off in this session: another mod changed how Viewpoint draws characters, so cuts and wounds are not drawn in the 3D view. Isometric gore keeps working normally. To see them, turn off the mod that changes the Viewpoint character drawing and restart the game."
+}

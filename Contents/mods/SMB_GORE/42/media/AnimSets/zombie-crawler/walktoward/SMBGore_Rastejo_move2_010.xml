@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_Rastejo_move2_010</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Rastejo_Crawl02_010</m_AnimName>
+	<m_BlendTime>0.20</m_BlendTime>
+	<m_SpeedScale>0.64</m_SpeedScale>
+	<m_Conditions x_name="SMBGore_Rastejo_move2_010_MeioCorpo">
+		<m_Name>smbGoreMeioCorpo</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="SMBGore_Rastejo_move2_010_JeitoDe">
+		<m_Name>smbGoreJeito</m_Name>
+		<m_Type>GTR</m_Type>
+		<m_Value>0.75</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="SMBGore_Rastejo_move2_010_JeitoAte">
+		<m_Name>smbGoreJeito</m_Name>
+		<m_Type>LESS</m_Type>
+		<m_Value>0.833333</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="fccdeae3-f345-4711-a0bd-d52f59b6a68e">
+		<m_Name>TurnDirection</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value></m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="0b1a8e0d-2b9a-44fd-83ff-580f1d6e3b96">
+		<m_Name>CrawlerType</m_Name>
+		<m_Type>EQU</m_Type>
+		<m_Value>2</m_Value>
+	</m_Conditions>
+</animNode>

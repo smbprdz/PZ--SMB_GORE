@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_escopeta_peito_lado_avanco_costas</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933020</m_AnimName>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933040</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933046</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933071</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933072</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933088</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933128</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933132</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933261</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933269</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933291</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933292</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933318</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933386</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933401</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933410</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933020_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933040_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933046_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933071_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933072_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933088_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933128_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933132_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933261_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933269_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933291_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933292_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933318_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933386_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933401_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_avanco_morre_1933410_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_escopeta_peito_lado_avanco_costas_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>escopeta_peito_lado_avanco_costas</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_escopeta_peito_lado_avanco_costas_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>false</m_ParameterValue>
+	</m_Events>
+</animNode>

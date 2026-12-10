@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_estocada_faca_mais_correndo_costas</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_estocada_frente_faca2_correndo_morre_1464033</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_correndo_morre_1464077</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_correndo_morre_1464185</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_correndo_morre_1464274</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_correndo_morre_1464325</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_correndo_morre_1464399</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_correndo_morre_1464417</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_correndo_morre_1464033_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_correndo_morre_1464077_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_correndo_morre_1464185_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_correndo_morre_1464274_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_correndo_morre_1464325_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_correndo_morre_1464399_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_correndo_morre_1464417_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_estocada_faca_mais_correndo_costas_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>estocada_faca_mais_correndo_costas</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_estocada_faca_mais_correndo_costas_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>false</m_ParameterValue>
+	</m_Events>
+</animNode>

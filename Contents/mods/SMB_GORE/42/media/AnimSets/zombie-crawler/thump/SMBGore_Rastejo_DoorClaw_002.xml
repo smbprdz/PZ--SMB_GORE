@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_Rastejo_DoorClaw_002</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Rastejo_CrawlLunge_002</m_AnimName>
+	<m_BlendTime>0.20</m_BlendTime>
+	<m_SpeedScale>0.80</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Events x_name="be7aee16-f0c8-4635-8d16-33d2d29c579c">
+		<m_EventName>ThumpFrame</m_EventName>
+		<m_TimePc>0.4</m_TimePc>
+		<m_ParameterValue></m_ParameterValue>
+	</m_Events>
+	<m_Conditions x_name="SMBGore_Rastejo_DoorClaw_002_MeioCorpo">
+		<m_Name>smbGoreMeioCorpo</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="SMBGore_Rastejo_DoorClaw_002_JeitoDe">
+		<m_Name>smbGoreJeito</m_Name>
+		<m_Type>GTR</m_Type>
+		<m_Value>0.166667</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="SMBGore_Rastejo_DoorClaw_002_JeitoAte">
+		<m_Name>smbGoreJeito</m_Name>
+		<m_Type>LESS</m_Type>
+		<m_Value>0.333333</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="b837a25a-69f9-485f-a911-7bed3f6d9151">
+		<m_Name>ThumpType</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>DoorClaw</m_Value>
+	</m_Conditions>
+</animNode>

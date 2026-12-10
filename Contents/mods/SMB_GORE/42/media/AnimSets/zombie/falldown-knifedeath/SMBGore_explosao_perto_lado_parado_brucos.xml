@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_explosao_perto_lado_parado_brucos</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Queda_explosao_perto_lado_parado_morre_1208007</m_AnimName>
+	<m_AlternateAnims>SMBGore_Queda_explosao_perto_lado_parado_morre_1208012</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_perto_lado_parado_morre_1208013</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_perto_lado_parado_morre_1208016</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_perto_lado_parado_morre_1208019</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_perto_lado_parado_morre_1208023</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_perto_lado_parado_morre_1208129</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_perto_lado_parado_morre_1208007_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_perto_lado_parado_morre_1208012_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_perto_lado_parado_morre_1208013_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_perto_lado_parado_morre_1208016_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_perto_lado_parado_morre_1208019_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_perto_lado_parado_morre_1208023_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_perto_lado_parado_morre_1208129_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_explosao_perto_lado_parado_brucos_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>explosao_perto_lado_parado_brucos</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_explosao_perto_lado_parado_brucos_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

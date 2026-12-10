@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_queda_machado_cabeca_esquerda_brucos</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Queda_machado_cabeca_esquerda_morre_62003</m_AnimName>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62005</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62009</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62013</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62015</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62018</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62025</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62030</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62033</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62035</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62051</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62053</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62057</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62061</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62003_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62005_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62009_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62013_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62015_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62018_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62025_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62030_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62033_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62035_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62051_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62053_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62057_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_machado_cabeca_esquerda_morre_62061_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_queda_machado_cabeca_esquerda_brucos_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>queda_machado_cabeca_esquerda_brucos</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_queda_machado_cabeca_esquerda_brucos_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

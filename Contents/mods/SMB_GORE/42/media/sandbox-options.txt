@@ -1,0 +1,135 @@
+VERSION = 1,
+
+option SMB_GORE.Ligado
+{
+    type = boolean, default = true,
+    page = SMB_GORE, translation = SMB_GORE_Ligado,
+}
+
+option SMB_GORE.Desmembramento
+{
+    type = boolean, default = true,
+    page = SMB_GORE, translation = SMB_GORE_Desmembramento,
+}
+
+option SMB_GORE.Membros
+{
+    type = boolean, default = true,
+    page = SMB_GORE, translation = SMB_GORE_Membros,
+}
+
+option SMB_GORE.Decapitacao
+{
+    type = boolean, default = true,
+    page = SMB_GORE, translation = SMB_GORE_Decapitacao,
+}
+
+option SMB_GORE.Feridas
+{
+    type = boolean, default = true,
+    page = SMB_GORE, translation = SMB_GORE_Feridas,
+}
+
+option SMB_GORE.ForcaDoCorte
+{
+    type = enum, numValues = 3, default = 2,
+    page = SMB_GORE, translation = SMB_GORE_ForcaDoCorte,
+    valueTranslation = SMB_GORE_ForcaDoCorte,
+}
+
+option SMB_GORE.PedacosNoMundo
+{
+    type = integer, min = 0, max = 300, default = 64,
+    page = SMB_GORE, translation = SMB_GORE_PedacosNoMundo,
+}
+
+option SMB_GORE.PisaoAbreCabeca
+{
+    type = boolean, default = true,
+    page = SMB_GORE, translation = SMB_GORE_PisaoAbreCabeca,
+}
+
+option SMB_GORE.ChanceEstouroPisao
+{
+    type = integer, min = 0, max = 100, default = 40,
+    page = SMB_GORE, translation = SMB_GORE_ChanceEstouroPisao,
+}
+
+option SMB_GORE.Quedas
+{
+    type = boolean, default = true,
+    page = SMB_GORE, translation = SMB_GORE_Quedas,
+}
+
+option SMB_GORE.Derrubadas
+{
+    type = boolean, default = true,
+    page = SMB_GORE, translation = SMB_GORE_Derrubadas,
+}
+
+option SMB_GORE.CadaverNaPose
+{
+    type = boolean, default = true,
+    page = SMB_GORE, translation = SMB_GORE_CadaverNaPose,
+}
+
+option SMB_GORE.Atropelo
+{
+    type = boolean, default = false,
+    page = SMB_GORE, translation = SMB_GORE_Atropelo,
+}
+
+option SMB_GORE.Reacao
+{
+    type = boolean, default = true,
+    page = SMB_GORE, translation = SMB_GORE_Reacao,
+}
+
+option SMB_GORE.CansacoNoCadaver
+{
+    type = double, min = 0.0, max = 5.0, default = 2.0,
+    page = SMB_GORE, translation = SMB_GORE_CansacoNoCadaver,
+}
+
+option SMB_GORE.Sangue
+{
+    type = boolean, default = true,
+    page = SMB_GORE, translation = SMB_GORE_Sangue,
+}
+
+option SMB_GORE.QuantidadeDeManchas
+{
+    type = enum, numValues = 3, default = 2,
+    page = SMB_GORE, translation = SMB_GORE_QuantidadeDeManchas,
+    valueTranslation = SMB_GORE_QuantidadeDeManchas,
+}
+
+option SMB_GORE.RastroSegundos
+{
+    type = integer, min = 0, max = 180, default = 90,
+    page = SMB_GORE, translation = SMB_GORE_RastroSegundos,
+}
+
+option SMB_GORE.ManchasNaParede
+{
+    type = boolean, default = true,
+    page = SMB_GORE, translation = SMB_GORE_ManchasNaParede,
+}
+
+option SMB_GORE.Pegadas
+{
+    type = boolean, default = true,
+    page = SMB_GORE, translation = SMB_GORE_Pegadas,
+}
+
+option SMB_GORE.TetoManchasPorSegundo
+{
+    type = integer, min = 5, max = 200, default = 40,
+    page = SMB_GORE, translation = SMB_GORE_TetoManchasPorSegundo,
+}
+
+option SMB_GORE.TetoEventosPorSegundo
+{
+    type = integer, min = 10, max = 300, default = 60,
+    page = SMB_GORE, translation = SMB_GORE_TetoEventosPorSegundo,
+}

@@ -1,0 +1,13 @@
+name=SMB GORE 3D
+id=SMB_GORE3D
+description=Optional 3D layer of SMB GORE for Viewpoint: draws the GORE cuts and wounds in the Viewpoint 3D view and stays off safely without it. Requires SMB GORE. Turn it on in the main menu before joining a server. Approve it when ZombieBuddy asks.
+author=SIMBAproduz
+version=0.3.0
+url=https://simbaproduz.com
+poster=poster.png
+icon=icon.png
+zomboidversion=42
+require=\SMB_GORE,\ZombieBuddy
+ZBVersionMin=2.3.4
+javaJarFile=media/java/client/SMB_GORE3D.jar
+javaPkgName=com.simbaproduz.gore.vp

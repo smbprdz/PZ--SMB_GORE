@@ -1,0 +1,1128 @@
+module SMB_GORE
+{
+    imports
+    {
+        Base
+    }
+
+    item Livre_borda_rasgada1_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada1_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada1_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada1_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada1_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada1_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada1_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada1_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada1_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada1_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada1_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada1_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada1_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada1_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada1_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada1_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada2_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada2_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada2_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada2_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada2_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada2_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada2_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada2_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada2_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada2_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada2_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada2_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada2_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada2_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada2_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada2_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada3_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada3_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada3_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada3_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada3_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada3_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada3_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada3_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada3_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada3_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada3_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada3_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada3_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada3_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada3_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada3_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada4_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada4_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada4_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada4_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada4_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada4_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada4_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada4_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada4_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada4_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada4_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada4_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada4_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada4_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada4_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada4_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada5_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada5_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada5_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada5_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada5_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada5_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada5_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada5_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada5_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada5_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada5_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada5_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada5_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada5_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada5_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada5_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada6_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada6_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada6_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada6_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada6_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada6_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada6_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada6_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada6_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada6_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada6_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada6_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada6_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada6_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada6_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada6_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada7_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada7_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada7_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada7_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada7_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada7_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada7_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada7_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada7_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada7_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada7_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada7_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada7_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada7_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_rasgada7_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_rasgada7_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada1_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada1_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada1_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada1_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada1_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada1_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada1_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada1_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada1_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada1_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada1_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada1_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada1_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada1_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada1_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada1_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada2_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada2_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada2_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada2_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada2_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada2_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada2_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada2_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada2_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada2_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada2_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada2_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada2_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada2_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada2_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada2_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada3_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada3_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada3_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada3_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada3_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada3_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada3_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada3_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada3_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada3_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada3_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada3_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada3_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada3_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada3_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada3_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada4_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada4_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada4_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada4_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada4_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada4_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada4_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada4_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada4_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada4_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada4_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada4_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada4_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada4_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada4_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada4_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada5_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada5_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada5_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada5_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada5_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada5_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada5_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada5_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada5_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada5_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada5_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada5_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada5_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada5_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada5_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada5_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada6_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada6_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada6_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada6_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada6_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada6_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada6_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada6_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada6_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada6_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada6_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada6_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada6_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada6_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada6_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada6_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada7_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada7_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada7_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada7_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada7_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada7_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada7_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada7_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada7_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada7_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada7_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada7_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada7_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada7_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_borda_derramada7_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_borda_derramada7_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+}

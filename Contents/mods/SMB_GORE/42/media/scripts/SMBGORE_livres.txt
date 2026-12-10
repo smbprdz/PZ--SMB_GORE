@@ -1,0 +1,1868 @@
+module SMB_GORE
+{
+    imports
+    {
+        Base
+    }
+
+    item Livre_bracoE_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoE_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoE_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoE_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoE_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoE_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoE_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoE_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoE_corpo_50
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoE_corpo_50,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoE_corpo_60
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoE_corpo_60,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoE_corpo_70
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoE_corpo_70,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoE_corpo_80
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoE_corpo_80,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoE_corpo_90
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoE_corpo_90,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoE_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoE_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoE_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoE_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoE_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoE_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoE_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoE_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoE_parte_50
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoE_parte_50,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoE_parte_60
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoE_parte_60,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoE_parte_70
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoE_parte_70,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoE_parte_80
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoE_parte_80,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoE_parte_90
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoE_parte_90,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoE_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoE_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoE_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoE_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoE_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoE_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoE_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoE_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoE_corpo_50
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoE_corpo_50,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoE_corpo_60
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoE_corpo_60,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoE_corpo_70
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoE_corpo_70,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoE_corpo_80
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoE_corpo_80,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoE_corpo_90
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoE_corpo_90,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoE_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoE_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoE_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoE_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoE_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoE_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoE_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoE_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoE_parte_50
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoE_parte_50,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoE_parte_60
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoE_parte_60,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoE_parte_70
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoE_parte_70,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoE_parte_80
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoE_parte_80,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoE_parte_90
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoE_parte_90,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoD_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoD_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoD_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoD_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoD_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoD_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoD_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoD_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoD_corpo_50
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoD_corpo_50,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoD_corpo_60
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoD_corpo_60,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoD_corpo_70
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoD_corpo_70,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoD_corpo_80
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoD_corpo_80,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoD_corpo_90
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoD_corpo_90,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoD_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoD_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoD_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoD_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoD_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoD_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoD_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoD_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoD_parte_50
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoD_parte_50,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoD_parte_60
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoD_parte_60,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoD_parte_70
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoD_parte_70,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoD_parte_80
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoD_parte_80,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_bracoD_parte_90
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_bracoD_parte_90,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoD_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoD_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoD_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoD_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoD_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoD_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoD_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoD_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoD_corpo_50
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoD_corpo_50,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoD_corpo_60
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoD_corpo_60,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoD_corpo_70
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoD_corpo_70,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoD_corpo_80
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoD_corpo_80,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoD_corpo_90
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoD_corpo_90,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoD_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoD_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoD_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoD_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoD_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoD_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoD_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoD_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoD_parte_50
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoD_parte_50,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoD_parte_60
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoD_parte_60,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoD_parte_70
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoD_parte_70,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoD_parte_80
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoD_parte_80,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_antebracoD_parte_90
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_antebracoD_parte_90,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaE_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaE_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaE_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaE_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaE_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaE_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaE_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaE_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaE_corpo_50
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaE_corpo_50,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaE_corpo_60
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaE_corpo_60,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaE_corpo_70
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaE_corpo_70,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaE_corpo_80
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaE_corpo_80,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaE_corpo_90
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaE_corpo_90,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaE_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaE_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaE_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaE_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaE_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaE_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaE_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaE_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaE_parte_50
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaE_parte_50,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaE_parte_60
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaE_parte_60,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaE_parte_70
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaE_parte_70,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaE_parte_80
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaE_parte_80,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaE_parte_90
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaE_parte_90,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaE_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaE_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaE_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaE_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaE_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaE_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaE_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaE_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaE_corpo_50
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaE_corpo_50,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaE_corpo_60
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaE_corpo_60,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaE_corpo_70
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaE_corpo_70,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaE_corpo_80
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaE_corpo_80,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaE_corpo_90
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaE_corpo_90,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaE_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaE_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaE_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaE_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaE_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaE_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaE_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaE_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaE_parte_50
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaE_parte_50,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaE_parte_60
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaE_parte_60,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaE_parte_70
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaE_parte_70,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaE_parte_80
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaE_parte_80,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaE_parte_90
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaE_parte_90,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaD_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaD_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaD_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaD_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaD_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaD_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaD_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaD_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaD_corpo_50
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaD_corpo_50,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaD_corpo_60
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaD_corpo_60,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaD_corpo_70
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaD_corpo_70,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaD_corpo_80
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaD_corpo_80,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaD_corpo_90
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaD_corpo_90,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaD_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaD_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaD_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaD_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaD_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaD_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaD_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaD_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaD_parte_50
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaD_parte_50,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaD_parte_60
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaD_parte_60,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaD_parte_70
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaD_parte_70,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaD_parte_80
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaD_parte_80,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_coxaD_parte_90
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_coxaD_parte_90,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaD_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaD_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaD_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaD_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaD_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaD_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaD_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaD_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaD_corpo_50
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaD_corpo_50,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaD_corpo_60
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaD_corpo_60,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaD_corpo_70
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaD_corpo_70,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaD_corpo_80
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaD_corpo_80,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaD_corpo_90
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaD_corpo_90,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaD_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaD_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaD_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaD_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaD_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaD_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaD_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaD_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaD_parte_50
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaD_parte_50,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaD_parte_60
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaD_parte_60,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaD_parte_70
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaD_parte_70,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaD_parte_80
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaD_parte_80,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_canelaD_parte_90
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_canelaD_parte_90,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_pescoco_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_pescoco_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_pescoco_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_pescoco_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_pescoco_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_pescoco_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_pescoco_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_pescoco_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_pescoco_corpo_50
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_pescoco_corpo_50,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_pescoco_corpo_60
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_pescoco_corpo_60,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_pescoco_corpo_70
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_pescoco_corpo_70,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_pescoco_corpo_80
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_pescoco_corpo_80,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_pescoco_corpo_90
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_pescoco_corpo_90,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_pescoco_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_pescoco_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_pescoco_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_pescoco_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_pescoco_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_pescoco_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_pescoco_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_pescoco_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_pescoco_parte_50
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_pescoco_parte_50,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_pescoco_parte_60
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_pescoco_parte_60,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_pescoco_parte_70
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_pescoco_parte_70,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_pescoco_parte_80
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_pescoco_parte_80,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_pescoco_parte_90
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_pescoco_parte_90,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cintura_corpo_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cintura_corpo_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cintura_corpo_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cintura_corpo_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cintura_corpo_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cintura_corpo_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cintura_corpo_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cintura_corpo_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cintura_parte_10
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cintura_parte_10,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cintura_parte_20
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cintura_parte_20,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cintura_parte_30
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cintura_parte_30,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cintura_parte_40
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cintura_parte_40,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cabeca_corpo_calota
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cabeca_corpo_calota,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cabeca_parte_calota
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cabeca_parte_calota,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cabeca_corpo_diagonalE
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cabeca_corpo_diagonalE,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cabeca_parte_diagonalE
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cabeca_parte_diagonalE,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cabeca_corpo_diagonalD
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cabeca_corpo_diagonalD,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cabeca_parte_diagonalD
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cabeca_parte_diagonalD,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cabeca_corpo_rosto
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cabeca_corpo_rosto,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cabeca_parte_rosto
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cabeca_parte_rosto,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cabeca_corpo_meiaE
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cabeca_corpo_meiaE,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cabeca_parte_meiaE
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cabeca_parte_meiaE,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cabeca_corpo_meiaD
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cabeca_corpo_meiaD,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cabeca_parte_meiaD
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cabeca_parte_meiaD,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cabeca_corpo_mandibula
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cabeca_corpo_mandibula,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cabeca_parte_mandibula
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cabeca_parte_mandibula,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cabeca_corpo_nuca
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cabeca_corpo_nuca,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Livre_cabeca_parte_nuca
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Livre_cabeca_parte_nuca,
+        WorldRender = false,
+        hidden = true,
+    }
+
+}

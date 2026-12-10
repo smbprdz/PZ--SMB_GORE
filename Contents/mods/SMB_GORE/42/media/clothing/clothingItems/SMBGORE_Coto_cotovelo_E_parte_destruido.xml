@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_MaleModel>media\models_X\Skinned\SMBGORE\Coto_cotovelo_E_parte_destruido_M.x</m_MaleModel>
+	<m_FemaleModel>media\models_X\Skinned\SMBGORE\Coto_cotovelo_E_parte_destruido_F.x</m_FemaleModel>
+	<m_GUID>eaff746e-377c-5537-ac45-743e0c4f54f4</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomHue>false</m_AllowRandomHue>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<textureChoices>SMBGORE\Coto_cotovelo_parte_destruido</textureChoices>
+</clothingItem>

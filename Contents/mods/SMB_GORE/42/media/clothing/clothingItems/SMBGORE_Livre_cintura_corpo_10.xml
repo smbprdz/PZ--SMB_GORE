@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_GUID>1717c555-c4a2-5c21-9362-9574b828ee94</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomHue>false</m_AllowRandomHue>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<m_BaseTextures>SMBGORE\Livre_vazio</m_BaseTextures>
+</clothingItem>

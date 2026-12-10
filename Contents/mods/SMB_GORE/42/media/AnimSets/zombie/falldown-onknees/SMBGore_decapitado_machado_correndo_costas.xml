@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_decapitado_machado_correndo_costas</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_decapitado_machado_correndo_morre_1628007</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628017</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628024</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628026</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628039</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628040</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628130</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628143</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628162</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628189</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628007_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628017_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628024_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628026_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628039_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628040_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628130_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628143_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628162_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_correndo_morre_1628189_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_decapitado_machado_correndo_costas_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>decapitado_machado_correndo_costas</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_decapitado_machado_correndo_costas_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>false</m_ParameterValue>
+	</m_Events>
+</animNode>

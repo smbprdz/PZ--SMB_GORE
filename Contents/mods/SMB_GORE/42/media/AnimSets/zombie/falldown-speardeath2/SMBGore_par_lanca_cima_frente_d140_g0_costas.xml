@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_par_lanca_cima_frente_d140_g0_costas</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871004</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871017</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871119</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871348</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871357</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871409</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871479</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871504</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871511</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871512</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871594</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871695</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871704</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871706</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871785</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871812</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871818</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871829</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871004_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871017_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871119_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871348_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871357_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871409_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871479_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871504_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871511_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871512_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871594_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871695_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871704_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871706_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871785_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871812_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871818_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_cima_frente_d140_g0_morre_1871829_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_par_lanca_cima_frente_d140_g0_costas_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>par_lanca_cima_frente_d140_g0_costas</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_par_lanca_cima_frente_d140_g0_costas_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>false</m_ParameterValue>
+	</m_Events>
+</animNode>

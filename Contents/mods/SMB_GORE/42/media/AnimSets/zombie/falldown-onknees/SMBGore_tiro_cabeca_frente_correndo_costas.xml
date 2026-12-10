@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_tiro_cabeca_frente_correndo_costas</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Queda_tiro_cabeca_frente_andar_correndo_morre_1614003</m_AnimName>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_andar_correndo_morre_1614027</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_andar_correndo_morre_1614034</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_andar_correndo_morre_1614066</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_andar_correndo_morre_1614130</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_andar_correndo_morre_1614145</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_andar_correndo_morre_1614214</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_andar_correndo_morre_1614226</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_andar_correndo_morre_1614238</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_andar_correndo_morre_1614003_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_andar_correndo_morre_1614027_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_andar_correndo_morre_1614034_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_andar_correndo_morre_1614066_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_andar_correndo_morre_1614130_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_andar_correndo_morre_1614145_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_andar_correndo_morre_1614214_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_andar_correndo_morre_1614226_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_cabeca_frente_andar_correndo_morre_1614238_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_tiro_cabeca_frente_correndo_costas_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>tiro_cabeca_frente_correndo_costas</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_tiro_cabeca_frente_correndo_costas_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>false</m_ParameterValue>
+	</m_Events>
+</animNode>

@@ -1,0 +1,138 @@
+module SMB_GORE
+{
+    imports
+    {
+        Base
+    }
+
+    item ParteCabeca
+    {
+        DisplayCategory = Corpse,
+        ItemType = base:normal,
+        Weight = 4.5,
+        Icon = SMBGORE_ParteCabeca,
+        DropSound = CorpseDrop,
+        PlaceOneSound = CorpseDrop,
+    }
+
+    item ParteBraco
+    {
+        DisplayCategory = Corpse,
+        ItemType = base:normal,
+        Weight = 3.5,
+        Icon = SMBGORE_ParteBraco,
+        DropSound = CorpseDrop,
+        PlaceOneSound = CorpseDrop,
+    }
+
+    item ParteAntebraco
+    {
+        DisplayCategory = Corpse,
+        ItemType = base:normal,
+        Weight = 1.8,
+        Icon = SMBGORE_ParteAntebraco,
+        DropSound = CorpseDrop,
+        PlaceOneSound = CorpseDrop,
+    }
+
+    item ParteMao
+    {
+        DisplayCategory = Corpse,
+        ItemType = base:normal,
+        Weight = 0.5,
+        Icon = SMBGORE_ParteMao,
+        DropSound = CorpseDrop,
+        PlaceOneSound = CorpseDrop,
+    }
+
+    item PartePerna
+    {
+        DisplayCategory = Corpse,
+        ItemType = base:normal,
+        Weight = 10.0,
+        Icon = SMBGORE_PartePerna,
+        DropSound = CorpseDrop,
+        PlaceOneSound = CorpseDrop,
+    }
+
+    item ParteCanela
+    {
+        DisplayCategory = Corpse,
+        ItemType = base:normal,
+        Weight = 4.0,
+        Icon = SMBGORE_ParteCanela,
+        DropSound = CorpseDrop,
+        PlaceOneSound = CorpseDrop,
+    }
+
+    item PartePe
+    {
+        DisplayCategory = Corpse,
+        ItemType = base:normal,
+        Weight = 1.2,
+        Icon = SMBGORE_PartePe,
+        DropSound = CorpseDrop,
+        PlaceOneSound = CorpseDrop,
+    }
+
+    item ParteCintura
+    {
+        DisplayCategory = Corpse,
+        ItemType = base:normal,
+        Weight = 30.0,
+        Icon = SMBGORE_ParteCintura,
+        DropSound = CorpseDrop,
+        PlaceOneSound = CorpseDrop,
+    }
+
+    item ParteCranio
+    {
+        DisplayCategory = Corpse,
+        ItemType = base:normal,
+        Weight = 0.9,
+        Icon = SMBGORE_ParteCranio,
+        DropSound = CorpseDrop,
+        PlaceOneSound = CorpseDrop,
+    }
+
+    item ParteRosto
+    {
+        DisplayCategory = Corpse,
+        ItemType = base:normal,
+        Weight = 0.7,
+        Icon = SMBGORE_ParteRosto,
+        DropSound = CorpseDrop,
+        PlaceOneSound = CorpseDrop,
+    }
+
+    item ParteMandibula
+    {
+        DisplayCategory = Corpse,
+        ItemType = base:normal,
+        Weight = 0.35,
+        Icon = SMBGORE_ParteMandibula,
+        DropSound = CorpseDrop,
+        PlaceOneSound = CorpseDrop,
+    }
+
+    item ParteMeiaCabeca
+    {
+        DisplayCategory = Corpse,
+        ItemType = base:normal,
+        Weight = 2.2,
+        Icon = SMBGORE_ParteMeiaCabeca,
+        DropSound = CorpseDrop,
+        PlaceOneSound = CorpseDrop,
+    }
+
+    item PartePedaco
+    {
+        DisplayCategory = Corpse,
+        ItemType = base:normal,
+        Weight = 0.8,
+        Icon = SMBGORE_PartePedaco,
+        DropSound = CorpseDrop,
+        PlaceOneSound = CorpseDrop,
+    }
+
+}

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_explosao_media_lado_andar_brucos</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Queda_explosao_media_lado_andar_morre_1224007</m_AnimName>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224008</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224027</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224028</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224033</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224035</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224044</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224054</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224058</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224063</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224068</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224051_p3</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224007_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224008_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224027_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224028_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224033_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224035_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224044_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224054_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224058_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224063_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224068_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_explosao_media_lado_andar_morre_1224051_p3_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_explosao_media_lado_andar_brucos_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>explosao_media_lado_andar_brucos</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_explosao_media_lado_andar_brucos_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

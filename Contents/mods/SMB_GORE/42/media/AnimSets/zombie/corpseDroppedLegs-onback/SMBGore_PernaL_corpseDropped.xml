@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>corpseDropped</m_Name>
+	<m_ConditionPriority>1</m_ConditionPriority>
+	<m_AnimName>Bob_SMBGore_PernaL_Costas_Cadaver_Deitar</m_AnimName>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.20</m_BlendTime>
+	<m_EarlyTransitionOut>true</m_EarlyTransitionOut>
+	<m_SpeedScale>1.61</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Events x_name="51444110-0dfc-439c-9f41-12b80007f21a">
+		<m_EventName>SetVariable</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>fallOnFront=false</m_ParameterValue>
+	</m_Events>
+	<m_Conditions x_name="smbGoreArrasto">
+		<m_Name>smbGoreArrasto</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>pernaL</m_Value>
+	</m_Conditions>
+</animNode>

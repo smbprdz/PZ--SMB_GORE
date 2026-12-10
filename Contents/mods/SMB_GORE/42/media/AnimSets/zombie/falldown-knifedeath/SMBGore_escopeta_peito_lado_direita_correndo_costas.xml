@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_escopeta_peito_lado_direita_correndo_costas</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Queda_escopeta_peito_lado_direita_andar_correndo_morre_1632010</m_AnimName>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_correndo_morre_1632014</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_correndo_morre_1632015</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_correndo_morre_1632016</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_correndo_morre_1632021</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_correndo_morre_1632144</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_correndo_morre_1632154</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_correndo_morre_1632157</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_correndo_morre_1632163</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_correndo_morre_1632010_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_correndo_morre_1632014_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_correndo_morre_1632015_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_correndo_morre_1632016_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_correndo_morre_1632021_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_correndo_morre_1632144_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_correndo_morre_1632154_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_correndo_morre_1632157_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_correndo_morre_1632163_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_escopeta_peito_lado_direita_correndo_costas_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>escopeta_peito_lado_direita_correndo_costas</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_escopeta_peito_lado_direita_correndo_costas_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>false</m_ParameterValue>
+	</m_Events>
+</animNode>

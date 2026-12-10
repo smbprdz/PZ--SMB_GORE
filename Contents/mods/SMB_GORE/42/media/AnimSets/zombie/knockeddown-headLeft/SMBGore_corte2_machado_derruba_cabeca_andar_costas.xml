@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_corte2_machado_derruba_cabeca_andar_costas</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714035</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714082</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714092</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714096</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714237</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714266</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714294</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714305</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714330</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714368</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714455</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714485</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714517</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714557</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714564</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714618</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714624</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714627</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714662</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714746</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714816</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_714945</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_715019</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_715142</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_715152</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_715217</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_715374</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_715392</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_715468</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_715474</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_715660</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_715677</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_715749</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_715019</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_715142</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_715152</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_715217</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_715251</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_715292</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_3009</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_3021</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_3027</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_3046</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_3047</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_3050</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_3058</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_3086</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_3091</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_3124</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_3139</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_3151</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_3158</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_3167</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_3174</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_3195</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_corte2_lateral_frente_machado_cabeca_derruba_3208</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_corte2_machado_derruba_cabeca_andar_costas_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>corte2_machado_derruba_cabeca_andar_costas</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_corte2_machado_derruba_cabeca_andar_costas_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>false</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="SMBGore_corte2_machado_derruba_cabeca_andar_costas_SetState">
+		<m_EventName>SetState</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue></m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="SMBGore_corte2_machado_derruba_cabeca_andar_costas_SetOnFloor">
+		<m_EventName>SetOnFloor</m_EventName>
+		<m_TimePc>0.5347</m_TimePc>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

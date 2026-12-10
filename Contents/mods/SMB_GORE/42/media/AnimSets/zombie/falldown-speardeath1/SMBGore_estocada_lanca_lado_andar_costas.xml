@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_estocada_lanca_lado_andar_costas</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_estocada_lanca_lado_morre_1714002</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714003</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714012</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714016</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714019</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714035</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714036</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714043</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714044</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714045</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714046</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714066</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714002_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714003_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714012_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714016_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714019_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714035_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714036_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714043_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714044_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714045_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714046_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_lanca_lado_morre_1714066_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_estocada_lanca_lado_andar_costas_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>estocada_lanca_lado_andar_costas</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_estocada_lanca_lado_andar_costas_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>false</m_ParameterValue>
+	</m_Events>
+</animNode>

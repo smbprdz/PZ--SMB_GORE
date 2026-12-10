@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_escopeta_peito_lado_direita_andar_costas</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999005</m_AnimName>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999006</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999007</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999008</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999014</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999022</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999143</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999149</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999152</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999154</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999171</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999200</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999201</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999205</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999206</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999207</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999005_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999006_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999007_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999008_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999014_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999022_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999143_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999149_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999152_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999154_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999171_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999200_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999201_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999205_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999206_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_escopeta_peito_lado_direita_andar_morre_999207_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_escopeta_peito_lado_direita_andar_costas_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>escopeta_peito_lado_direita_andar_costas</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_escopeta_peito_lado_direita_andar_costas_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>false</m_ParameterValue>
+	</m_Events>
+</animNode>

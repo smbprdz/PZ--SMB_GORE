@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_estocada_faca_avanco_costas</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_estocada_frente_faca_avanco_morre_501004</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_501005</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_501020</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_501029</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_501040</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_501041</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_501042</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_501050</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_2010</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_2015</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_2016</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_2023</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_2024</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_2052</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_501004_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_501005_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_501020_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_501029_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_501040_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_501041_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_501042_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_501050_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_2010_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_2015_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_2016_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_2023_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_2024_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca_avanco_morre_2052_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_estocada_faca_avanco_costas_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>estocada_faca_avanco_costas</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_estocada_faca_avanco_costas_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>false</m_ParameterValue>
+	</m_Events>
+</animNode>

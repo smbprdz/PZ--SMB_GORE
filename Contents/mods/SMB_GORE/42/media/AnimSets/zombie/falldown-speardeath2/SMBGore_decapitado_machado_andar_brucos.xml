@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_decapitado_machado_andar_brucos</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_decapitado_machado_morre_2016</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_2033</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_2038</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_2042</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_2065</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_606048</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_606139</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_606144</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_606181</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_606184</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_725001</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_725152</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_725166</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_725179</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_725181</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_725186</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_725187</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_725188</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_2016_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_2033_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_2038_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_2042_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_2065_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_606048_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_606139_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_606144_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_606181_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_606184_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_725001_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_725152_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_725166_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_725179_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_725181_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_725186_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_725187_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_morre_725188_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_decapitado_machado_andar_brucos_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>decapitado_machado_andar_brucos</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_decapitado_machado_andar_brucos_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

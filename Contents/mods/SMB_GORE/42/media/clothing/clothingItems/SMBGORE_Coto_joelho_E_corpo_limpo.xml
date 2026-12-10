@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_MaleModel>media\models_X\Skinned\SMBGORE\Coto_joelho_E_corpo_limpo_M.x</m_MaleModel>
+	<m_FemaleModel>media\models_X\Skinned\SMBGORE\Coto_joelho_E_corpo_limpo_F.x</m_FemaleModel>
+	<m_GUID>c804aae5-5edf-5e87-b13f-7bd6e18e6584</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomHue>false</m_AllowRandomHue>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<textureChoices>SMBGORE\Coto_joelho_corpo_limpo</textureChoices>
+</clothingItem>

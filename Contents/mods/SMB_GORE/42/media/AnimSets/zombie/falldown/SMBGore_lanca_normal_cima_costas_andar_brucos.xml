@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_lanca_normal_cima_costas_andar_brucos</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_lanca_normal_cima_costas_morre_996004</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996005</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996006</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996009</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996010</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996014</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996015</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996021</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996025</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996132</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996134</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996143</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996149</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996150</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996153</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996155</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996158</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996159</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996004_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996005_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996006_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996009_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996010_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996014_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996015_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996021_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996025_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996132_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996134_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996143_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996149_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996150_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996153_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996155_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996158_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_cima_costas_morre_996159_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_lanca_normal_cima_costas_andar_brucos_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>lanca_normal_cima_costas_andar_brucos</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_lanca_normal_cima_costas_andar_brucos_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

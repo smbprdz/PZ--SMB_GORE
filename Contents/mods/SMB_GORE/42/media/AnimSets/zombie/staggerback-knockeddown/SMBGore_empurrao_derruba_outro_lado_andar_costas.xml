@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_empurrao_derruba_outro_lado_andar_costas</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712001</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712022</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712025</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712029</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712032</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712038</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712042</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712043</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712053</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712069</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712092</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712099</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712107</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712119</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712143</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712144</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712145</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712149</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_712165</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_713021</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_frente_outro_lado_derruba_713048</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.40</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_empurrao_derruba_outro_lado_andar_costas_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>empurrao_derruba_outro_lado_andar_costas</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_empurrao_derruba_outro_lado_andar_costas_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>false</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="SMBGore_empurrao_derruba_outro_lado_andar_costas_SetState">
+		<m_EventName>SetState</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue></m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="SMBGore_empurrao_derruba_outro_lado_andar_costas_SetOnFloor">
+		<m_EventName>SetOnFloor</m_EventName>
+		<m_TimePc>0.6603</m_TimePc>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

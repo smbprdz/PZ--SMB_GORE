@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_decapitado_machado_avanco_brucos</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_decapitado_machado_avanco_morre_2014</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_2025</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_2026</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_2032</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_2043</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_2067</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505012</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505021</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505023</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505030</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505033</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505040</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505049</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505051</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505053</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505057</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505076</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505077</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_2014_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_2025_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_2026_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_2032_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_2043_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_2067_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505012_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505021_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505023_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505030_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505033_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505040_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505049_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505051_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505053_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505057_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505076_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_decapitado_machado_avanco_morre_505077_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_decapitado_machado_avanco_brucos_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>decapitado_machado_avanco_brucos</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_decapitado_machado_avanco_brucos_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

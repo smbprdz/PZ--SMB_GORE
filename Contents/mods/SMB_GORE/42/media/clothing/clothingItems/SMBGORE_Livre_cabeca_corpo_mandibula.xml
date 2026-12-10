@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_MaleModel>media\models_X\Skinned\SMBGORE\Livre_cabeca_corpo_mandibula_M.x</m_MaleModel>
+	<m_FemaleModel>media\models_X\Skinned\SMBGORE\Livre_cabeca_corpo_mandibula_F.x</m_FemaleModel>
+	<m_GUID>21a5db14-c1b8-51aa-83ec-d1e8eab3a299</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomHue>false</m_AllowRandomHue>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<textureChoices>SMBGORE\Livre_cabeca_corpo_mandibula</textureChoices>
+</clothingItem>

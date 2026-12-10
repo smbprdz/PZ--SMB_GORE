@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_estocada_faca_mais_andar_costas</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_estocada_frente_faca2_morre_708033</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_708062</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_708068</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_708095</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_708158</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_708223</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_709017</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_709041</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_709059</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_709157</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_709158</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_709176</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_709195</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_3014</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_3033</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_3040</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_3043</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_3053</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_708033_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_708062_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_708068_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_708095_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_708158_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_708223_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_709017_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_709041_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_709059_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_709157_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_709158_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_709176_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_709195_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_3014_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_3033_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_3040_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_3043_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_estocada_frente_faca2_morre_3053_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_estocada_faca_mais_andar_costas_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>estocada_faca_mais_andar_costas</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_estocada_faca_mais_andar_costas_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>false</m_ParameterValue>
+	</m_Events>
+</animNode>

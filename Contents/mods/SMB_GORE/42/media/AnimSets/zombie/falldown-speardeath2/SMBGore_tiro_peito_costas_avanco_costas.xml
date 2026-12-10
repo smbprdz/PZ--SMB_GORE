@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_tiro_peito_costas_avanco_costas</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Queda_tiro_peito_costas_avanco_morre_64013</m_AnimName>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64101</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64129</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64185</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64307</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64323</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64368</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64410</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64444</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64478</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_214025</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_214187</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_214196</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_214266</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_214275</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_214294</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64013_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64101_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64129_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64185_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64307_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64323_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64368_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64410_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64444_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_64478_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_214025_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_214187_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_214196_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_214266_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_214275_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_costas_avanco_morre_214294_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_tiro_peito_costas_avanco_costas_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>tiro_peito_costas_avanco_costas</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_tiro_peito_costas_avanco_costas_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>false</m_ParameterValue>
+	</m_Events>
+</animNode>

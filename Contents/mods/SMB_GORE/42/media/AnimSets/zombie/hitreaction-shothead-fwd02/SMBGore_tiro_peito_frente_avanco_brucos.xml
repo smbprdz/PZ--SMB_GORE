@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_tiro_peito_frente_avanco_brucos</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Queda_tiro_peito_frente_avanco_morre_68023</m_AnimName>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_68120</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_68171</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_68185</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_68200</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_68212</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500008</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500074</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500080</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500096</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500120</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500138</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500190</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500198</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500199</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500213</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500233</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500276</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_68023_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_68120_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_68171_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_68185_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_68200_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_68212_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500008_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500074_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500080_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500096_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500120_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500138_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500190_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500198_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500199_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500213_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500233_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_peito_frente_avanco_morre_500276_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_tiro_peito_frente_avanco_brucos_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>tiro_peito_frente_avanco_brucos</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_tiro_peito_frente_avanco_brucos_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

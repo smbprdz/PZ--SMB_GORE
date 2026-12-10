@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_Rastejo_left2_005</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Rastejo_Crawl02TurnL_005</m_AnimName>
+	<m_BlendTime>0.30</m_BlendTime>
+	<m_SpeedScale>0.64</m_SpeedScale>
+	<m_Events x_name="bb613980-21b2-4ca8-9ae4-3c5109b41bca">
+		<m_EventName>TurnComplete</m_EventName>
+		<m_Time>End</m_Time>
+		<m_ParameterValue>left</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="254812e8-7110-44f0-b89c-a58e515f3ec7">
+		<m_EventName>TurnSome</m_EventName>
+		<m_TimePc>0.5</m_TimePc>
+		<m_ParameterValue>left</m_ParameterValue>
+	</m_Events>
+	<m_Conditions x_name="SMBGore_Rastejo_left2_005_MeioCorpo">
+		<m_Name>smbGoreMeioCorpo</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="SMBGore_Rastejo_left2_005_JeitoDe">
+		<m_Name>smbGoreJeito</m_Name>
+		<m_Type>GTR</m_Type>
+		<m_Value>0.666667</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="SMBGore_Rastejo_left2_005_JeitoAte">
+		<m_Name>smbGoreJeito</m_Name>
+		<m_Type>LESS</m_Type>
+		<m_Value>0.833333</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="9a760b0d-f129-41fa-8d17-c19789443798">
+		<m_Name>TurnDirection</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>left</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="068dc32f-bd1d-434c-a2ab-aec54f722f1a">
+		<m_Name>CrawlerType</m_Name>
+		<m_Type>EQU</m_Type>
+		<m_Value>2</m_Value>
+	</m_Conditions>
+</animNode>

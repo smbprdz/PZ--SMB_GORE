@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_machado_derruba_hrb_avanco_brucos</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_machado_derruba_hrb_avanco_derruba_2054001</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_machado_derruba_hrb_avanco_derruba_2054002</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_machado_derruba_hrb_avanco_derruba_2054005</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_machado_derruba_hrb_avanco_derruba_2054006</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_machado_derruba_hrb_avanco_derruba_2054010</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_machado_derruba_hrb_avanco_derruba_2054016</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_machado_derruba_hrb_avanco_derruba_2054030</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_machado_derruba_hrb_avanco_derruba_2054032</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_machado_derruba_hrb_avanco_brucos_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>machado_derruba_hrb_avanco_brucos</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_machado_derruba_hrb_avanco_brucos_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="SMBGore_machado_derruba_hrb_avanco_brucos_SetState">
+		<m_EventName>SetState</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue></m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="SMBGore_machado_derruba_hrb_avanco_brucos_SetOnFloor">
+		<m_EventName>SetOnFloor</m_EventName>
+		<m_TimePc>0.5711</m_TimePc>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

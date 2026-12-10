@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_par_lanca_estocada_costas_d115_brucos</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322030</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322045</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322068</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322102</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322119</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322130</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322151</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322155</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322164</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322204</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322207</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322221</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322230</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322236</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322252</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322295</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322298</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322303</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322326</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322349</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322030_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322045_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322068_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322102_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322119_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322130_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322151_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322155_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322164_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322204_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322207_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322221_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322230_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322236_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322252_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322295_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322298_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322303_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322326_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_par_lanca_estocada_costas_d115_morre_1322349_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_par_lanca_estocada_costas_d115_brucos_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>par_lanca_estocada_costas_d115_brucos</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_par_lanca_estocada_costas_d115_brucos_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

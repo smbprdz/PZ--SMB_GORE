@@ -1,0 +1,5 @@
+desce|SMBGore_Apoiado_Desce|0.8000|24|noloop|0
+giro_esquerda|SMBGore_Apoiado_GiroL45|1.0000|30|noloop|45
+giro_direita|SMBGore_Apoiado_GiroR45|1.0000|30|noloop|45
+laco|SMBGore_Apoiado_Laco|3.0000|90|loop|0
+sobe|SMBGore_Apoiado_Sobe|0.8000|24|noloop|0

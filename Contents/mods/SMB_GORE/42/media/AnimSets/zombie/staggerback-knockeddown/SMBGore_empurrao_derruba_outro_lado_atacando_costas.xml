@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_empurrao_derruba_outro_lado_atacando_costas</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76003</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76008</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76010</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76016</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76017</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76019</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76028</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76029</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76030</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76050</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76052</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76062</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76063</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76071</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76075</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76079</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76083</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76094</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76095</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76096</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76101</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76104</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76108</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76112</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76120</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76122</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76125</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76152</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76161</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76166</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76167</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76169</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76170</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76182</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76202</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76204</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76208</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76217</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76221</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76236</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76238</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76243</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76246</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76248</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76249</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76252</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76277</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76282</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76285</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76286</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76287</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_empurrao_outro_lado_atacando_derruba_76292</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.40</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_empurrao_derruba_outro_lado_atacando_costas_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>empurrao_derruba_outro_lado_atacando_costas</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_empurrao_derruba_outro_lado_atacando_costas_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>false</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="SMBGore_empurrao_derruba_outro_lado_atacando_costas_SetState">
+		<m_EventName>SetState</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue></m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="SMBGore_empurrao_derruba_outro_lado_atacando_costas_SetOnFloor">
+		<m_EventName>SetOnFloor</m_EventName>
+		<m_TimePc>0.6713</m_TimePc>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

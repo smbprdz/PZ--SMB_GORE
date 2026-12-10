@@ -1,0 +1,398 @@
+module SMB_GORE
+{
+    imports
+    {
+        Base
+    }
+
+    item Coto_pescoco_corpo_limpo
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_pescoco_corpo_limpo,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_pescoco_corpo_destruido
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_pescoco_corpo_destruido,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_pescoco_parte_limpo
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_pescoco_parte_limpo,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_pescoco_parte_destruido
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_pescoco_parte_destruido,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_punho_E_corpo_limpo
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_punho_E_corpo_limpo,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_punho_E_corpo_destruido
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_punho_E_corpo_destruido,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_punho_E_parte_limpo
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_punho_E_parte_limpo,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_punho_E_parte_destruido
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_punho_E_parte_destruido,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_punho_D_corpo_limpo
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_punho_D_corpo_limpo,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_punho_D_corpo_destruido
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_punho_D_corpo_destruido,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_punho_D_parte_limpo
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_punho_D_parte_limpo,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_punho_D_parte_destruido
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_punho_D_parte_destruido,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_cotovelo_E_corpo_limpo
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_cotovelo_E_corpo_limpo,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_cotovelo_E_corpo_destruido
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_cotovelo_E_corpo_destruido,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_cotovelo_E_parte_limpo
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_cotovelo_E_parte_limpo,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_cotovelo_E_parte_destruido
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_cotovelo_E_parte_destruido,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_cotovelo_D_corpo_limpo
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_cotovelo_D_corpo_limpo,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_cotovelo_D_corpo_destruido
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_cotovelo_D_corpo_destruido,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_cotovelo_D_parte_limpo
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_cotovelo_D_parte_limpo,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_cotovelo_D_parte_destruido
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_cotovelo_D_parte_destruido,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_tornozelo_E_corpo_limpo
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_tornozelo_E_corpo_limpo,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_tornozelo_E_corpo_destruido
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_tornozelo_E_corpo_destruido,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_tornozelo_E_parte_limpo
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_tornozelo_E_parte_limpo,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_tornozelo_E_parte_destruido
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_tornozelo_E_parte_destruido,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_tornozelo_D_corpo_limpo
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_tornozelo_D_corpo_limpo,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_tornozelo_D_corpo_destruido
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_tornozelo_D_corpo_destruido,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_tornozelo_D_parte_limpo
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_tornozelo_D_parte_limpo,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_tornozelo_D_parte_destruido
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_tornozelo_D_parte_destruido,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_joelho_E_corpo_limpo
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_joelho_E_corpo_limpo,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_joelho_E_corpo_destruido
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_joelho_E_corpo_destruido,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_joelho_E_parte_limpo
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_joelho_E_parte_limpo,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_joelho_E_parte_destruido
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_joelho_E_parte_destruido,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_joelho_D_corpo_limpo
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_joelho_D_corpo_limpo,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_joelho_D_corpo_destruido
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_joelho_D_corpo_destruido,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_joelho_D_parte_limpo
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_joelho_D_parte_limpo,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_joelho_D_parte_destruido
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_joelho_D_parte_destruido,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_pescoco_corpo_pendurado
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_pescoco_corpo_pendurado,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_cotovelo_E_corpo_pendurado
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_cotovelo_E_corpo_pendurado,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item Coto_cotovelo_D_corpo_pendurado
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        BodyLocation = base:zeddmg,
+        ClothingItem = SMBGORE_Coto_cotovelo_D_corpo_pendurado,
+        WorldRender = false,
+        hidden = true,
+    }
+
+}

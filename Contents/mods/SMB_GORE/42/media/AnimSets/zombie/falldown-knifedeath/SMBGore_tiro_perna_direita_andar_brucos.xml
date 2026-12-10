@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_tiro_perna_direita_andar_brucos</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Queda_tiro_perna_direita_andar_morre_1924003</m_AnimName>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_andar_morre_1924007</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_andar_morre_1924129</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_andar_morre_1924141</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_andar_morre_1924150</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_andar_morre_1924158</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_andar_morre_1924003_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_andar_morre_1924007_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_andar_morre_1924129_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_andar_morre_1924141_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_andar_morre_1924150_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_direita_andar_morre_1924158_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_tiro_perna_direita_andar_brucos_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>tiro_perna_direita_andar_brucos</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_tiro_perna_direita_andar_brucos_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

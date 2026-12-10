@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_MaleModel>media\models_X\Skinned\SMBGORE\Livre_tripa_alca_dobrada_media_1f_30_M.x</m_MaleModel>
+	<m_FemaleModel>media\models_X\Skinned\SMBGORE\Livre_tripa_alca_dobrada_media_1f_30_F.x</m_FemaleModel>
+	<m_GUID>b4da9240-26ce-5e11-afbb-d7c77b3d5e9a</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomHue>false</m_AllowRandomHue>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<textureChoices>SMBGORE\Livre_tripa_atlas</textureChoices>
+</clothingItem>

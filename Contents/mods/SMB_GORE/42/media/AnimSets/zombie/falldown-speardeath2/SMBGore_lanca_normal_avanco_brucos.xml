@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_lanca_normal_avanco_brucos</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_lanca_normal_frente_avanco_morre_974003</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974009</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974010</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974018</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974020</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974021</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974022</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974023</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974024</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974026</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974028</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974036</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974044</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974046</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974003_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974009_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974010_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974018_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974020_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974021_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974022_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974023_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974024_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974026_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974028_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974036_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974044_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_frente_avanco_morre_974046_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_lanca_normal_avanco_brucos_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>lanca_normal_avanco_brucos</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_lanca_normal_avanco_brucos_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

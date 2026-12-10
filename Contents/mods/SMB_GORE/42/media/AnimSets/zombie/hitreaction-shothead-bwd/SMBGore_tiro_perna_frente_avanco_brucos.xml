@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_tiro_perna_frente_avanco_brucos</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Queda_tiro_perna_frente_avanco_morre_1925015</m_AnimName>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_frente_avanco_morre_1925019</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_frente_avanco_morre_1925020</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_frente_avanco_morre_1925028</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_frente_avanco_morre_1925055</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_frente_avanco_morre_1925074</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_frente_avanco_morre_1925082</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_frente_avanco_morre_1925142</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_frente_avanco_morre_1925015_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_frente_avanco_morre_1925019_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_frente_avanco_morre_1925020_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_frente_avanco_morre_1925028_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_frente_avanco_morre_1925055_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_frente_avanco_morre_1925074_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_frente_avanco_morre_1925082_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Queda_tiro_perna_frente_avanco_morre_1925142_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_tiro_perna_frente_avanco_brucos_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>tiro_perna_frente_avanco_brucos</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_tiro_perna_frente_avanco_brucos_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

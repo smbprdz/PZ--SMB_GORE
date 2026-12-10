@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_MaleModel>media\models_X\Skinned\SMBGORE\Livre_tripa_feixe_mesenterio_curta_2f_40_M.x</m_MaleModel>
+	<m_FemaleModel>media\models_X\Skinned\SMBGORE\Livre_tripa_feixe_mesenterio_curta_2f_40_F.x</m_FemaleModel>
+	<m_GUID>9f52bcc4-1e31-5e44-840f-47f01f1b4333</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomHue>false</m_AllowRandomHue>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<textureChoices>SMBGORE\Livre_tripa_atlas</textureChoices>
+</clothingItem>

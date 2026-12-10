@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>SMBGore_lanca_normal_costas_correndo_brucos</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<m_AnimName>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640001</m_AnimName>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640010</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640013</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640017</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640024</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640130</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640139</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640157</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640162</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640164</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640167</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640184</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640190</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640001_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640010_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640013_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640017_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640024_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640130_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640139_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640157_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640162_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640164_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640167_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640184_SMBespelho</m_AlternateAnims>
+	<m_AlternateAnims>SMBGore_Seq_lanca_normal_costas_correndo_morre_1640190_SMBespelho</m_AlternateAnims>
+	<m_DeferredBoneName>Bip01</m_DeferredBoneName>
+	<m_deferredBoneAxis>Z</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="SMBGore_lanca_normal_costas_correndo_brucos_Variavel">
+		<m_Name>smbGoreQueda</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>lanca_normal_costas_correndo_brucos</m_Value>
+	</m_Conditions>
+	<m_Events x_name="SMBGore_lanca_normal_costas_correndo_brucos_Brucos">
+		<m_EventName>FallOnFront</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>true</m_ParameterValue>
+	</m_Events>
+</animNode>

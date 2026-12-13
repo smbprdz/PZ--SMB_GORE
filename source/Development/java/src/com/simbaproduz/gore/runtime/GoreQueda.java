@@ -63,7 +63,7 @@ public final class GoreQueda {
                 }
             }
         }
-        return s.append(ultimaFalha.isEmpty() ? "" : " queda_ultima_falha=" + ultimaFalha).toString();
+        return s.append(ultimaFalha.isEmpty() ? "" : " queda_ultima_falha=" + ultimaFalha).append(' ').append(GoreQuedaLimite.contagem()).toString();
     }
 
     static boolean marcada(IsoZombie zumbi) {
@@ -117,6 +117,7 @@ public final class GoreQueda {
         CAMINHOS.remove(zumbi);
         largar(zumbi, "esquecido");
         PELO_CLIPE.remove(zumbi);
+        GoreQuedaLimite.esquecer(zumbi);
     }
 
     public static void observar(AnimationPlayer jogador) {
@@ -281,6 +282,7 @@ public final class GoreQueda {
                 if (!GoreChave.ligado() || !(personagem instanceof IsoZombie zumbi)) {
                     return;
                 }
+                GoreQuedaLimite.resolvida(zumbi);
                 GoreVisual.antesDoCadaver(zumbi);
                 GoreTrajeto.esquecer(zumbi);
                 if (GameServer.server) {

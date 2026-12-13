@@ -40,7 +40,7 @@ VIEWPOINT_PIN = "8D0D5A73227D3BA0724CAB076F621435EBAED8ED2C73BFAF7D32A90B0A249E1
 DATE_3D = "2026-11-16T00:00:00Z"
 PATCHES_3D = 19
 PATCHES = 125
-VERSAO = "0.3.0"
+VERSAO = "0.3.1"
 DATE = "2026-07-28T00:00:00Z"
 FORBIDDEN = [b"java/lang/instrument", b"Instrumentation", b"ClassFileTransformer", b"g_instrumentation", b"retransformClasses",
              b"redefineClasses", b"addTransformer", b"java/lang/classfile", b"objectweb/asm", b"ClassWriter", b"smbruntime"]

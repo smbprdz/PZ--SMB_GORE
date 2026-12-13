@@ -212,6 +212,7 @@ public final class GoreGolpe {
             QUEDA_MARCADA_EM.put(zumbi, System.currentTimeMillis());
         }
         GoreQueda.comecar(zumbi);
+        GoreQuedaLimite.marcou(zumbi);
         GoreTroca.marcou(zumbi);
         quedasMarcadas++;
         QUEDAS_POR_SITUACAO.merge(valor, 1L, Long::sum);

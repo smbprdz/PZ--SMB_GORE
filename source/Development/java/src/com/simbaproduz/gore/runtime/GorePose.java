@@ -454,8 +454,9 @@ public final class GorePose {
                 boolean opcao = GoreOpcoes.cadaverNaPose();
                 String clipe = clipeDaPose(zumbi);
                 boolean marcadaAgora = clipeMarcado(zumbi) != null;
-                float fracaoAgora = servidor || clipe == null ? -1.0f : GoreTrajeto.tempoDoClipe(zumbi, clipe);
-                float pesoAgora = servidor || clipe == null ? -1.0f : pesoDoClipe(zumbi, clipe);
+                boolean noFim = !servidor && clipe != null && GoreQuedaLimite.noFim(zumbi);
+                float fracaoAgora = servidor || clipe == null ? -1.0f : noFim ? 1.0f : GoreTrajeto.tempoDoClipe(zumbi, clipe);
+                float pesoAgora = servidor || clipe == null ? -1.0f : noFim ? 1.0f : pesoDoClipe(zumbi, clipe);
                 TwistableBoneTransform[] pose = opcao && clipe != null && fracaoValida(servidor, fracaoAgora) ? poseFinal(clipe) : null;
                 String r = opcao && clipe != null && !fracaoValida(servidor, fracaoAgora) ? "fracao_invalida" : resultado(opcao, clipe, pose != null);
                 pose = noCorpo(pose, zumbi, cadaver, servidor);

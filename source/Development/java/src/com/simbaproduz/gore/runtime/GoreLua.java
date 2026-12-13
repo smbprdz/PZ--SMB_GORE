@@ -126,6 +126,7 @@ public final class GoreLua {
         GoreVisual.aquecer();
         GoreVisual.tique();
         GoreQueda.amostrar();
+        GoreQuedaLimite.quadro();
         GoreDesenho.tique();
         GoreChegada.quadro();
         GoreApoiado.quadro();

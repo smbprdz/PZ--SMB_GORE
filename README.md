@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.3.0-ff1b8d">
-  <img alt="Game" src="https://img.shields.io/badge/Project%20Zomboid-42.22.2-3a3a3a">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.3.1-ff1b8d">
+  <img alt="Game" src="https://img.shields.io/badge/Project%20Zomboid-42.22.2%20%7C%2042.23-3a3a3a">
   <img alt="Requires" src="https://img.shields.io/badge/requires-ZombieBuddy%202.3.4%2B-6a5acd">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0-2fb4ff">
   <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3845568832"><img alt="Steam Workshop" src="https://img.shields.io/badge/Steam%20Workshop-3845568832-1b2838"></a>
@@ -188,7 +188,7 @@ not run the drawing code.
 - The **Host** button does not run the GORE server side yet (see Multiplayer above).
 - Other gore, blood or ragdoll mods conflict with it.
 - Running zombies over with a car is off by default in Sandbox.
-- Tested on Project Zomboid **42.22.2** with ZombieBuddy **2.3.4**, and SMB GORE 3D with Viewpoint **0.1.7**.
+- Tested on Project Zomboid **42.22.2** and **42.23** with ZombieBuddy **2.3.4**, and SMB GORE 3D with Viewpoint **0.1.7**.
 
 ## Verify it yourself
 
@@ -196,7 +196,7 @@ Both jars in `Contents/` can be rebuilt from `source/` and come out **byte-for-b
 
 | File | SHA-256 | Built by |
 |---|---|---|
-| `Contents/mods/SMB_GORE/42/media/java/SMB_GORE.jar` | `2FFB4FC5A0CC8A1BDE204532E4B3DA146B652667D043C6700FF506D071C5CCA5` | `source/Tools/build_gore.py` |
+| `Contents/mods/SMB_GORE/42/media/java/SMB_GORE.jar` | `B7F1EEA9F8473E3C4F73AA0C11C521CC7885C891B263C52350116E458B38B031` | `source/Tools/build_gore.py` |
 | `Contents/mods/SMB_GORE3D/42/media/java/client/SMB_GORE3D.jar` | `3CAF13589D72CCC92C1A829E88E89819D469C3792138C74C326851EAC0EA52D2` | `source/Tools/build_gore.py` |
 
 **What you need**

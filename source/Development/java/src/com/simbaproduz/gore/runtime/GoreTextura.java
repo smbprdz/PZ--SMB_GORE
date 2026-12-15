@@ -120,6 +120,7 @@ public final class GoreTextura {
     private static int quadro;
     private static int vao;
     private static boolean desistiu;
+    static final String JANELA = "UI_SMB_GORE_PinturaRecusada";
     private static Field chrData;
     private static Field chrInstancia;
     private static Field itens;
@@ -701,7 +702,7 @@ public final class GoreTextura {
             int v = compilar(GL20.GL_VERTEX_SHADER, VERTICE);
             int f = compilar(GL20.GL_FRAGMENT_SHADER, FRAGMENTO);
             if (v == 0 || f == 0) {
-                desistiu = true;
+                desistir(ultimaFalha);
                 return false;
             }
             int p = GL20.glCreateProgram();
@@ -711,7 +712,7 @@ public final class GoreTextura {
             if (GL20.glGetProgrami(p, GL20.GL_LINK_STATUS) == GL11.GL_FALSE) {
                 ultimaFalha = "link:" + GL20.glGetProgramInfoLog(p, 2000).replace('\n', ' ');
                 falhas++;
-                desistiu = true;
+                desistir(ultimaFalha);
                 return false;
             }
             programa = p;
@@ -728,6 +729,13 @@ public final class GoreTextura {
         } finally {
             GoreTempo.terminar("pintura_shader", relogioDoGore);
         }
+    }
+
+    private static void desistir(String motivo) {
+        desistiu = true;
+        GoreRegistro.janela(JANELA);
+        GoreRegistro.avisarUmaVez("textura_shader", "pintura das feridas desligada nesta sessao: o shader do GORE nao compilou nesta placa ("
+                + GoreRegistro.curto(motivo) + "); os cortes continuam, sem a carne pintada");
     }
 
     private static int compilar(int tipo, String fonte) {

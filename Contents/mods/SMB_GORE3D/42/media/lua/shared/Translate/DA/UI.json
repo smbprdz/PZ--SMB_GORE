@@ -1,0 +1,6 @@
+{
+ "UI_SMB_GORE3D_JarRecusado": "SMB GORE 3D er slået fra i denne session: ZombieBuddy indlæste ikke dets Java-fil, så gore vises ikke i Viewpoints 3D-visning. For at se det skal du tillade SMB GORE 3D, når ZombieBuddy spørger ved spilstart; hvis du har afvist før, så slet svaret fra ZombieBuddys fil med modgodkendelser og genstart spillet. Gore i isometrisk visning virker stadig normalt.",
+ "UI_SMB_GORE3D_CamadaDesligada": "SMB GORE 3D er slået fra i denne session, så hug og sår vises ikke i Viewpoints 3D-visning. Gore i isometrisk visning virker stadig normalt. Genstart spillet. Hvis det sker igen, så send filen console.txt fra din Zomboid-mappe på SMB GOREs side.",
+ "UI_SMB_GORE3D_CamadaVersao": "SMB GORE 3D er slået fra i denne session: denne version af Viewpoint er ikke den, SMB GORE kender, så hug og sår vises ikke i 3D-visningen. Gore i isometrisk visning virker stadig normalt. Opdater Viewpoint og SMB GORE; hvis begge allerede er på den nyeste version, så vent på en opdatering af SMB GORE.",
+ "UI_SMB_GORE3D_CamadaOutroMod": "SMB GORE 3D er slået fra i denne session: et andet mod har ændret den måde, Viewpoint tegner figurerne på, så hug og sår vises ikke i 3D-visningen. Gore i isometrisk visning virker stadig normalt. For at se det skal du slå det mod fra, der ændrer tegningen af figurerne i Viewpoint, og genstarte spillet."
+}

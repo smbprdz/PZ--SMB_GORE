@@ -4,8 +4,8 @@
 --                     |
 
 local SMB_GORE3D_MOD = "SMB_GORE3D" -- Id do mod da camada 3D, a chave dele na lista de jars carregados que o ZombieBuddy devolve.
-local SMB_GORE3D_LARGURA = 420 -- Largura do aviso; o aviso do jogo cresce pelo texto.
-local SMB_GORE3D_ALTURA = 170 -- Altura minima do aviso.
+local SMB_GORE3D_LARGURA = 450 -- Largura do aviso, a do aviso vanilla do save (MainScreen.displayCheckSavefileModal); o texto quebra em linhas.
+local SMB_GORE3D_ALTURA = 120 -- Altura inicial do aviso, a do mesmo aviso vanilla; a janela cresce pelo texto e fica no meio da tela.
 local SMB_GORE3D_Avisado = false -- Se o aviso da camada 3D ja apareceu nesta sessao.
 local SMB_GORE3D_Conferindo = false -- Se a conferencia de cada minuto do jogo esta registrada.
 local SMB_GORE3D_AVISOS = {versao = "UI_SMB_GORE3D_CamadaVersao", outro_mod = "UI_SMB_GORE3D_CamadaOutroMod"} -- Texto de cada motivo conhecido da camada desligada.
@@ -51,6 +51,9 @@ end
 function smbGore3DAvisoDaVez()
     local estado, motivo = smbGore3DEstado()
     local camada, tipo, rota = smbGore3DCamada()
+    if camada == "desligada" and type(smbGoreProximaJanela) == "function" then
+        return nil, "camada=desligada tipo=" .. tostring(tipo) .. " janela_do_SMB_GORE"
+    end
     if camada == "desligada" then
         return SMB_GORE3D_AVISOS[tipo] or SMB_GORE3D_AVISO_GERAL, "camada=" .. camada .. " tipo=" .. tostring(tipo)
     end
@@ -64,11 +67,12 @@ function smbGore3DAvisoDaVez()
 end
 
 function smbGore3DMostrar(texto)
-    local x = getCore():getScreenWidth() / 2 - SMB_GORE3D_LARGURA / 2
-    local y = getCore():getScreenHeight() / 2 - SMB_GORE3D_ALTURA / 2
-    local aviso = ISModalDialog:new(x, y, SMB_GORE3D_LARGURA, SMB_GORE3D_ALTURA, texto, false)
+    local largura = math.min(SMB_GORE3D_LARGURA, getCore():getScreenWidth() - 40)
+    local aviso = ISModalRichText:new(getCore():getScreenWidth() / 2 - largura / 2, getCore():getScreenHeight() / 2 - SMB_GORE3D_ALTURA / 2,
+        largura, SMB_GORE3D_ALTURA, texto, false)
     aviso:initialise()
     aviso:addToUIManager()
+    aviso:setAlwaysOnTop(true)
     return aviso
 end
 

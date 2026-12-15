@@ -1,0 +1,6 @@
+{
+ "UI_SMB_GORE3D_JarRecusado": "SMB GORE 3D jest wyłączony w tej sesji: ZombieBuddy nie załadował jego pliku Java, więc gore nie jest rysowane w widoku 3D Viewpoint. Aby je zobaczyć, zezwól na SMB GORE 3D, gdy ZombieBuddy zapyta przy starcie gry; jeśli wcześniej odmówiono, usuń tę odpowiedź z pliku zatwierdzeń modów ZombieBuddy i uruchom grę ponownie. Gore izometryczne nadal działa normalnie.",
+ "UI_SMB_GORE3D_CamadaDesligada": "SMB GORE 3D jest wyłączony w tej sesji, więc cięcia i rany nie są rysowane w widoku 3D Viewpoint. Gore izometryczne nadal działa normalnie. Uruchom grę ponownie. Jeśli to się powtórzy, opublikuj plik console.txt z folderu Zomboid na stronie SMB GORE.",
+ "UI_SMB_GORE3D_CamadaVersao": "SMB GORE 3D jest wyłączony w tej sesji: ta wersja Viewpoint nie jest tą, którą zna SMB GORE, więc cięcia i rany nie są rysowane w widoku 3D. Gore izometryczne nadal działa normalnie. Zaktualizuj Viewpoint i SMB GORE; jeśli oba są już aktualne, poczekaj na aktualizację SMB GORE.",
+ "UI_SMB_GORE3D_CamadaOutroMod": "SMB GORE 3D jest wyłączony w tej sesji: inny mod zmienił sposób, w jaki Viewpoint rysuje postacie, więc cięcia i rany nie są rysowane w widoku 3D. Gore izometryczne nadal działa normalnie. Aby je zobaczyć, wyłącz mod zmieniający rysowanie postaci w Viewpoint i uruchom grę ponownie."
+}

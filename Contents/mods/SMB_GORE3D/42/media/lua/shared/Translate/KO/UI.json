@@ -1,0 +1,6 @@
+{
+ "UI_SMB_GORE3D_JarRecusado": "이번 세션에서는 SMB GORE 3D가 꺼져 있습니다. ZombieBuddy가 해당 Java 파일을 불러오지 않아서 Viewpoint 3D 화면에 고어가 그려지지 않습니다. 보려면 게임이 시작될 때 ZombieBuddy가 물으면 SMB GORE 3D를 허용하세요. 전에 거부했다면 ZombieBuddy의 모드 승인 파일에서 그 답을 지우고 게임을 다시 시작하세요. 아이소메트릭 고어는 정상으로 작동합니다.",
+ "UI_SMB_GORE3D_CamadaDesligada": "이번 세션에서는 SMB GORE 3D가 꺼져 있어서 Viewpoint 3D 화면에 절단과 상처가 그려지지 않습니다. 아이소메트릭 고어는 정상으로 작동합니다. 게임을 다시 시작하세요. 또 그러면 Zomboid 폴더의 console.txt 파일을 SMB GORE 페이지에 올려 주세요.",
+ "UI_SMB_GORE3D_CamadaVersao": "이번 세션에서는 SMB GORE 3D가 꺼져 있습니다. 이 Viewpoint 버전은 SMB GORE가 아는 버전이 아니라서 3D 화면에 절단과 상처가 그려지지 않습니다. 아이소메트릭 고어는 정상으로 작동합니다. Viewpoint와 SMB GORE를 업데이트하세요. 둘 다 최신이라면 SMB GORE 업데이트를 기다려 주세요.",
+ "UI_SMB_GORE3D_CamadaOutroMod": "이번 세션에서는 SMB GORE 3D가 꺼져 있습니다. 다른 모드가 Viewpoint의 캐릭터 그리기를 바꿔서 3D 화면에 절단과 상처가 그려지지 않습니다. 아이소메트릭 고어는 정상으로 작동합니다. 보려면 Viewpoint의 캐릭터 그리기를 바꾸는 모드를 끄고 게임을 다시 시작하세요."
+}

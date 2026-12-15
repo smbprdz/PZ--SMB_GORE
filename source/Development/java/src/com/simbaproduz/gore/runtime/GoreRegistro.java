@@ -5,7 +5,9 @@ import java.util.ArrayDeque;
 import java.util.Collections;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import zombie.characters.IsoPlayer;
 import zombie.characters.IsoZombie;
 import zombie.core.skinnedmodel.DeadBodyAtlas;
@@ -23,6 +25,11 @@ final class GoreRegistro {
     static final int RAIO = 18;
     static final double LIMITE_MANUAL = 1.0e9;
     static final long IDADE_DA_SOMBRA_MS = 1500L;
+    static final int AVISOS_NO_CONSOLE = 12;
+    static final int TAMANHO_DO_MOTIVO = 240;
+    private static final Set<String> AVISADOS = ConcurrentHashMap.newKeySet();
+    private static final Set<String> JANELAS = ConcurrentHashMap.newKeySet();
+    private static final ArrayDeque<String> JANELAS_NA_FILA = new ArrayDeque<>();
     private static final ArrayDeque<String> LINHAS = new ArrayDeque<>();
     private static final Map<Object, int[]> OSSOS = Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<IsoDeadBody, Long> VISTOS = new WeakHashMap<>();
@@ -36,6 +43,37 @@ final class GoreRegistro {
 
     static boolean ligado() {
         return ligado;
+    }
+
+    static boolean avisarUmaVez(String chave, String linha) {
+        if (AVISADOS.size() >= AVISOS_NO_CONSOLE || !AVISADOS.add(chave)) {
+            return false;
+        }
+        System.out.println("[SMB GORE] " + linha);
+        return true;
+    }
+
+    static void janela(String chave) {
+        if (chave != null && JANELAS.add(chave)) {
+            synchronized (JANELAS_NA_FILA) {
+                JANELAS_NA_FILA.addLast(chave);
+            }
+        }
+    }
+
+    static String proximaJanela() {
+        synchronized (JANELAS_NA_FILA) {
+            return JANELAS_NA_FILA.pollFirst();
+        }
+    }
+
+    static String curto(String texto) {
+        String s = String.valueOf(texto).replace('\r', ' ').replace('\n', ' ').replaceAll(" +", " ").trim();
+        return s.length() <= TAMANHO_DO_MOTIVO ? s : s.substring(0, TAMANHO_DO_MOTIVO) + "...";
+    }
+
+    static String motivo(Throwable erro) {
+        return erro.getClass().getSimpleName() + ": " + curto(erro.getMessage());
     }
 
     static void ligar(boolean valor) {

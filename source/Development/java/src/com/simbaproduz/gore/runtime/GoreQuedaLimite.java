@@ -31,6 +31,7 @@ public final class GoreQuedaLimite {
     private static volatile long empurradas;
     private static volatile long empurradasParadas;
     private static volatile long empurradasNoTeto;
+    private static volatile long empurradasSumidas;
     private static volatile long peloFimDaAnimacao;
     private static volatile long pelaChamadaDoJogo;
     private static volatile long adiadas;
@@ -49,6 +50,9 @@ public final class GoreQuedaLimite {
         float vivo;
         float parado;
         float depois;
+        float sumida;
+        boolean viuFaixa;
+        String estadoDaFaixa;
         float limite = -1.0f;
         boolean empurrada;
         boolean chamando;
@@ -60,6 +64,7 @@ public final class GoreQuedaLimite {
 
     static String contagem() {
         return "quedas_no_limite=" + empurradas + " queda_limite_paradas=" + empurradasParadas + " queda_limite_no_teto=" + empurradasNoTeto
+                + " queda_limite_faixa_sumiu=" + empurradasSumidas
                 + " queda_limite_pelo_fim_da_animacao=" + peloFimDaAnimacao + " queda_limite_pela_chamada_do_jogo=" + pelaChamadaDoJogo
                 + " queda_limite_adiadas=" + adiadas + " queda_limite_sem_faixa=" + semFaixa + " queda_limite_maior_espera_s="
                 + Math.round(maiorEspera * 10.0f) / 10.0f + " queda_limite_maior_morto_s=" + Math.round(maiorMorto * 10.0f) / 10.0f
@@ -80,6 +85,10 @@ public final class GoreQuedaLimite {
             return 1;
         }
         return morto >= limite + TETO_ALEM_DO_LIMITE_S ? 2 : 0;
+    }
+
+    static boolean faixaSumiu(boolean viuFaixa, boolean temFaixa, boolean mesmaQueda) {
+        return viuFaixa && !temFaixa && mesmaQueda;
     }
 
     static float passoEmSegundos(long tiquesDoJogo, float porTique) {
@@ -153,6 +162,14 @@ public final class GoreQuedaLimite {
                 }
                 String nome = GorePose.clipeMarcado(zumbi);
                 AnimationTrack faixa = faixaDoClipe(zumbi, nome);
+                String estadoAgora = String.valueOf(zumbi.getCurrentActionContextStateName());
+                if (faixa != null) {
+                    espera.viuFaixa = true;
+                    espera.sumida = 0.0f;
+                    espera.estadoDaFaixa = estadoAgora;
+                } else if (espera.viuFaixa) {
+                    espera.sumida += passo;
+                }
                 if (andou(zumbi, faixa, espera)) {
                     espera.parado = 0.0f;
                 } else {
@@ -166,6 +183,9 @@ public final class GoreQuedaLimite {
                     continue;
                 }
                 int motivo = vence(espera.morto, espera.parado, espera.limite);
+                if (motivo == 0 && faixaSumiu(espera.viuFaixa, faixa != null, estadoAgora.equals(espera.estadoDaFaixa))) {
+                    motivo = 3;
+                }
                 if (motivo == 0 && espera.morto >= espera.limite && !espera.avisada) {
                     espera.avisada = true;
                     anotar(zumbi, espera, faixa, nome, "passou do limite e a queda ainda anda; espera ate o teto");
@@ -223,14 +243,17 @@ public final class GoreQuedaLimite {
         if (faixa == null) {
             semFaixa++;
             empurradas++;
-            if (motivo == 1) {
+            if (motivo == 3) {
+                empurradasSumidas++;
+            } else if (motivo == 1) {
                 empurradasParadas++;
             } else {
                 empurradasNoTeto++;
             }
             maiorEspera = Math.max(maiorEspera, espera.morto);
             espera.empurrada = true;
-            anotar(zumbi, espera, null, nome, "o tocador de animacao do zumbi nao tem a faixa da queda; cadaver direto na pose final da tabela");
+            anotar(zumbi, espera, null, nome, motivo == 3 ? "a faixa da queda sumiu do tocador de animacao; cadaver direto na pose final da tabela"
+                    : "o tocador de animacao do zumbi nao tem a faixa da queda; cadaver direto na pose final da tabela");
             trocarPeloJogo(zumbi, espera, null, nome);
             return;
         }
@@ -302,10 +325,11 @@ public final class GoreQuedaLimite {
     }
 
     private static void anotar(IsoZombie zumbi, Espera espera, AnimationTrack faixa, String clipe, String resultado) {
-        String linha = String.format(Locale.ROOT, "z=%d estado=%s morto_ha_s=%.2f limite_s=%.1f parada_s=%.2f clipe=%s faixa=%s animando=%s "
-                + "modelo=%s alfa=%.2f faixas=[%s]: %s", zumbi.getOnlineID(), zumbi.getCurrentActionContextStateName(), espera.morto, espera.limite,
-                espera.parado, clipe == null ? "-" : clipe, faixa == null ? "-" : String.format(Locale.ROOT, "%.3f/%.3f", faixa.getCurrentTimeValue(),
-                faixa.getDuration()), zumbi.isAnimationUpdatingThisFrame(), zumbi.hasActiveModel(), zumbi.getAlpha(0), faixasEmTexto(zumbi), resultado);
+        String linha = String.format(Locale.ROOT, "z=%d estado=%s morto_ha_s=%.2f limite_s=%.1f parada_s=%.2f sumida_s=%.2f clipe=%s faixa=%s "
+                + "animando=%s modelo=%s alfa=%.2f faixas=[%s]: %s", zumbi.getOnlineID(), zumbi.getCurrentActionContextStateName(), espera.morto,
+                espera.limite, espera.parado, espera.sumida, clipe == null ? "-" : clipe, faixa == null ? "-" : String.format(Locale.ROOT, "%.3f/%.3f",
+                faixa.getCurrentTimeValue(), faixa.getDuration()), zumbi.isAnimationUpdatingThisFrame(), zumbi.hasActiveModel(), zumbi.getAlpha(0),
+                faixasEmTexto(zumbi), resultado);
         if (GoreRegistro.ligado()) {
             GoreRegistro.anotar("cli_queda_limite", linha.replace(' ', '|'));
         }

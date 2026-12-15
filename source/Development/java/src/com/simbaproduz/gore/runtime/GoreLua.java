@@ -239,6 +239,11 @@ public final class GoreLua {
         return GoreCamada3D.paraOAviso();
     }
 
+    @LuaMethod(name = "smbGoreProximaJanela", global = true)
+    public String proximaJanela() {
+        return GoreRegistro.proximaJanela();
+    }
+
     @LuaMethod(name = "smbGoreAvisoDoDesenho", global = true)
     public String avisoDoDesenho(Object detalhe) {
         return Boolean.TRUE.equals(detalhe) ? GoreVigia.contagem() : GoreVigia.paraOAviso();

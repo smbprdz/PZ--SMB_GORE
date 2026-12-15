@@ -8,10 +8,12 @@ local SMB_GORE_INTERVALO = 30 -- Tiques entre as conferencias lentas do cliente 
 local SMB_GORE_ICONE = "media/textures/Item_SMBGORE_" -- Inicio do caminho do icone do item de cada parte cortada.
 local SMB_GORE_Tiques = 0 -- Tiques desde a ultima conferencia lenta.
 local SMB_GORE_AgarrarVanilla = nil -- Opcao vanilla de agarrar cadaver, guardada antes de ganhar o nome da parte.
-local SMB_GORE_VIGIA_LARGURA = 420 -- Largura do aviso de efeito que nao aparece; o aviso do jogo cresce pelo texto.
-local SMB_GORE_VIGIA_ALTURA = 170 -- Altura minima do aviso de efeito que nao aparece.
+local SMB_GORE_VIGIA_LARGURA = 450 -- Largura do aviso, a do aviso vanilla do save (MainScreen.displayCheckSavefileModal); o texto quebra em linhas.
+local SMB_GORE_VIGIA_ALTURA = 120 -- Altura inicial do aviso, a do mesmo aviso vanilla; a janela cresce pelo texto e fica no meio da tela.
 local SMB_GORE_VIGIA_TEXTOS = {corte = "UI_SMB_GORE_VigiaCorte", sangue = "UI_SMB_GORE_VigiaSangue"} -- Texto de cada efeito que outro mod deixou de desenhar.
 local SMB_GORE_VIGIA_PZOPT = "pzopt" -- Origem reconhecida pelo nome de quem chama o desenho; ganha o texto com a opcao a desligar.
+local SMB_GORE_VIGIA_VIEWPOINT = "viewpoint" -- Origem do corte desenhado pela camera 3D do Viewpoint sem o SMB GORE 3D; ganha o texto que pede a camada.
+local SMB_GORE_VIGIA_CAMADA = "camada" -- Origem do corte no 3D com a camada desligada; a janela da propria camada ja explicou, o vigia fica calado.
 local SMB_GORE_VigiaAvisado = false -- Se o aviso de efeito que nao aparece ja saiu nesta sessao.
 
 function smbGoreClienteDoServidor(modulo, comando, args)
@@ -36,6 +38,24 @@ function smbGoreClienteQuadro()
     SMB_GORE_Tiques = 0
     smbGoreTique()
     smbGoreClienteVigia()
+    smbGoreClienteFalhas()
+end
+
+function smbGoreClienteFalhas()
+    if type(smbGoreProximaJanela) ~= "function" then
+        return false
+    end
+    local ok, chave = pcall(smbGoreProximaJanela)
+    if not ok or type(chave) ~= "string" or chave == "" then
+        return false
+    end
+    smbGoreClienteJanelaDeFalha(chave)
+    return true
+end
+
+function smbGoreClienteJanelaDeFalha(chave)
+    print("SMB_GORE janela=" .. chave)
+    return smbGoreClienteJanelaDoAviso(getText(chave))
 end
 
 function smbGoreClienteAvisoDaVigia()
@@ -51,8 +71,13 @@ function smbGoreClienteAvisoDaVigia()
     if chave == nil then
         return nil, aviso
     end
+    if origem == SMB_GORE_VIGIA_CAMADA then
+        return nil, aviso
+    end
     if origem == SMB_GORE_VIGIA_PZOPT then
         chave = chave .. "Pzopt"
+    elseif origem == SMB_GORE_VIGIA_VIEWPOINT and efeito == "corte" then
+        chave = chave .. "Viewpoint"
     end
     return chave, aviso
 end
@@ -64,12 +89,18 @@ function smbGoreClienteVigia()
     end
     SMB_GORE_VigiaAvisado = true
     print("SMB_GORE aviso=" .. chave .. " vigia=" .. tostring(aviso))
-    local x = getCore():getScreenWidth() / 2 - SMB_GORE_VIGIA_LARGURA / 2
-    local y = getCore():getScreenHeight() / 2 - SMB_GORE_VIGIA_ALTURA / 2
-    local janela = ISModalDialog:new(x, y, SMB_GORE_VIGIA_LARGURA, SMB_GORE_VIGIA_ALTURA, getText(chave), false)
+    smbGoreClienteJanelaDoAviso(getText(chave))
+    return true
+end
+
+function smbGoreClienteJanelaDoAviso(texto)
+    local largura = math.min(SMB_GORE_VIGIA_LARGURA, getCore():getScreenWidth() - 40)
+    local janela = ISModalRichText:new(getCore():getScreenWidth() / 2 - largura / 2, getCore():getScreenHeight() / 2 - SMB_GORE_VIGIA_ALTURA / 2,
+        largura, SMB_GORE_VIGIA_ALTURA, texto, false)
     janela:initialise()
     janela:addToUIManager()
-    return true
+    janela:setAlwaysOnTop(true)
+    return janela
 end
 
 function smbGoreClienteGotas()

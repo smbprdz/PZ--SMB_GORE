@@ -1,0 +1,6 @@
+{
+ "UI_SMB_GORE3D_JarRecusado": "SMB GORE 3D bu oturumda kapalı: ZombieBuddy Java dosyasını yüklemedi, bu yüzden gore Viewpoint 3D görünümünde çizilmiyor. Görmek için oyun açılırken ZombieBuddy sorduğunda SMB GORE 3D'ye izin ver; daha önce reddettiysen bu yanıtı ZombieBuddy mod onayları dosyasından sil ve oyunu yeniden başlat. İzometrik gore normal çalışmaya devam eder.",
+ "UI_SMB_GORE3D_CamadaDesligada": "SMB GORE 3D bu oturumda kapalı, bu yüzden kesikler ve yaralar Viewpoint 3D görünümünde çizilmiyor. İzometrik gore normal çalışmaya devam eder. Oyunu yeniden başlat. Tekrar olursa Zomboid klasöründeki console.txt dosyasını SMB GORE sayfasında paylaş.",
+ "UI_SMB_GORE3D_CamadaVersao": "SMB GORE 3D bu oturumda kapalı: Viewpoint'in bu sürümü SMB GORE'un tanıdığı sürüm değil, bu yüzden kesikler ve yaralar 3D görünümde çizilmiyor. İzometrik gore normal çalışmaya devam eder. Viewpoint'i ve SMB GORE'u güncelle; ikisi de zaten günceldeyse bir SMB GORE güncellemesini bekle.",
+ "UI_SMB_GORE3D_CamadaOutroMod": "SMB GORE 3D bu oturumda kapalı: başka bir mod Viewpoint'in karakterleri çizme biçimini değiştirdi, bu yüzden kesikler ve yaralar 3D görünümde çizilmiyor. İzometrik gore normal çalışmaya devam eder. Görmek için Viewpoint karakter çizimini değiştiren modu kapat ve oyunu yeniden başlat."
+}

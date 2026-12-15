@@ -2508,6 +2508,8 @@ public final class GoreCorteLivre {
                 + (ultimaFalha.isEmpty() ? "" : " corte_livre_ultima_falha=" + ultimaFalha);
     }
 
+    static final String JANELA_DO_SHADER = "UI_SMB_GORE_CorteForaDoShader";
+
     public static String shader(String codigo, String arquivo) {
         if (codigo == null || arquivo == null) {
             return codigo;
@@ -2527,7 +2529,10 @@ public final class GoreCorteLivre {
             SHADERS.merge(nome, 1, Integer::sum);
             return novo;
         } catch (Throwable erro) {
-            falhar(erro);
+            contar(erro);
+            GoreRegistro.janela(JANELA_DO_SHADER);
+            GoreRegistro.avisarUmaVez("corte_shader:" + arquivo, "corte nao entrou no shader " + arquivo + " (" + GoreRegistro.motivo(erro)
+                    + "); com este shader os cortes e as feridas nao aparecem");
             return codigo;
         }
     }
@@ -4365,8 +4370,13 @@ public final class GoreCorteLivre {
         return HelperFunctions.getPosition(osso, new Vector3f());
     }
 
-    private static void falhar(Throwable erro) {
+    private static void contar(Throwable erro) {
         falhas++;
         ultimaFalha = erro.getClass().getSimpleName() + ":" + erro.getMessage();
+    }
+
+    private static void falhar(Throwable erro) {
+        contar(erro);
+        GoreRegistro.avisarUmaVez("corte_livre:" + ultimaFalha, "falha no corte: " + GoreRegistro.motivo(erro));
     }
 }

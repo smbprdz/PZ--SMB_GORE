@@ -19,6 +19,9 @@ public final class GoreVigia {
     static final String SANGUE = "sangue";
     static final String PZOPT = "pzopt";
     static final String OUTRO = "outro";
+    static final String VIEWPOINT = "viewpoint";
+    static final String CAMADA = "camada";
+    static final String QUEM_DESENHA_NO_3D = "viewpoint.models.";
     private static final Map<Object, Corte> CORTADOS = new ConcurrentHashMap<>();
     private static final ThreadLocal<int[]> PINTADAS = ThreadLocal.withInitial(() -> new int[1]);
     private static volatile String aviso = "";
@@ -212,11 +215,28 @@ public final class GoreVigia {
         if (!aviso.isEmpty()) {
             return;
         }
-        String origem = chamadorPzopt() ? PZOPT : OUTRO;
+        boolean viewpoint = chamadorViewpoint();
+        String origem = viewpoint && CORTE.equals(efeito) && GoreCamada3D.desligadaNaSessao() ? CAMADA
+                : origem(efeito, chamadorPzopt(), viewpoint, GoreCamada3D.semCamada());
         aviso = efeito + "|" + origem;
         CORTADOS.clear();
         System.out.println("[SMB GORE] vigia: " + efeito + " do GORE nao esta passando pelo desenho do jogo; quem desenha no lugar: " + origem
                 + " (" + contagem() + ")");
+    }
+
+    static String origem(String efeito, boolean pzopt, boolean viewpoint, boolean semCamada) {
+        if (pzopt) {
+            return PZOPT;
+        }
+        return CORTE.equals(efeito) && viewpoint && semCamada ? VIEWPOINT : OUTRO;
+    }
+
+    static boolean chamadorViewpoint() {
+        try {
+            return StackWalker.getInstance().walk(s -> s.anyMatch(f -> f.getClassName().startsWith(QUEM_DESENHA_NO_3D)));
+        } catch (Throwable erro) {
+            return false;
+        }
     }
 
     static boolean chamadorPzopt() {

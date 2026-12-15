@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.3.1-ff1b8d">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.3.3-ff1b8d">
   <img alt="Game" src="https://img.shields.io/badge/Project%20Zomboid-42.22.2%20%7C%2042.23-3a3a3a">
   <img alt="Requires" src="https://img.shields.io/badge/requires-ZombieBuddy%202.3.4%2B-6a5acd">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0-2fb4ff">
@@ -196,7 +196,7 @@ Both jars in `Contents/` can be rebuilt from `source/` and come out **byte-for-b
 
 | File | SHA-256 | Built by |
 |---|---|---|
-| `Contents/mods/SMB_GORE/42/media/java/SMB_GORE.jar` | `B7F1EEA9F8473E3C4F73AA0C11C521CC7885C891B263C52350116E458B38B031` | `source/Tools/build_gore.py` |
+| `Contents/mods/SMB_GORE/42/media/java/SMB_GORE.jar` | `3864F0275CCBEB80EB7D54BCA82B924D4D1C179BDA3138C4AEC56CC18766917C` | `source/Tools/build_gore.py` |
 | `Contents/mods/SMB_GORE3D/42/media/java/client/SMB_GORE3D.jar` | `3CAF13589D72CCC92C1A829E88E89819D469C3792138C74C326851EAC0EA52D2` | `source/Tools/build_gore.py` |
 
 **What you need**

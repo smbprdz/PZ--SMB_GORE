@@ -1,0 +1,6 @@
+{
+ "UI_SMB_GORE3D_JarRecusado": "SMB GORE 3Dはこのセッションではオフです。ZombieBuddyがそのJavaファイルを読み込まなかったため、Viewpointの3Dビューでゴアが描かれません。表示するには、ゲーム起動時にZombieBuddyが確認してきたらSMB GORE 3Dを許可してください。以前に拒否した場合は、ZombieBuddyのMOD承認ファイルからその回答を削除して、ゲームを再起動してください。アイソメトリックのゴアは通常どおり動作します。",
+ "UI_SMB_GORE3D_CamadaDesligada": "SMB GORE 3Dはこのセッションではオフなので、Viewpointの3Dビューでは切断と傷が描かれません。アイソメトリックのゴアは通常どおり動作します。ゲームを再起動してください。また起きる場合は、Zomboidフォルダのconsole.txtファイルをSMB GOREのページに投稿してください。",
+ "UI_SMB_GORE3D_CamadaVersao": "SMB GORE 3Dはこのセッションではオフです。このバージョンのViewpointはSMB GOREが把握しているものではないため、3Dビューでは切断と傷が描かれません。アイソメトリックのゴアは通常どおり動作します。ViewpointとSMB GOREを更新してください。どちらも最新なら、SMB GOREの更新をお待ちください。",
+ "UI_SMB_GORE3D_CamadaOutroMod": "SMB GORE 3Dはこのセッションではオフです。別のMODがViewpointのキャラクター描画を変更したため、3Dビューでは切断と傷が描かれません。アイソメトリックのゴアは通常どおり動作します。表示するには、Viewpointのキャラクター描画を変更しているMODをオフにして、ゲームを再起動してください。"
+}

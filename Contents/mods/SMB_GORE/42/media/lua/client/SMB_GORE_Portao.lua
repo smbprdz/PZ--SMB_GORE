@@ -5,9 +5,8 @@
 
 local SMB_GORE_PORTAO_MOD = "SMB_GORE" -- Mod do produto: os avisos so aparecem quando ele esta ativo.
 local SMB_GORE_PORTAO_DADOS_DO_SERVIDOR = "SMB_GOREServerJava" -- ModData global que o servidor preenche dizendo se a parte Java dele rodou.
-local SMB_GORE_PORTAO_LARGURA = 520 -- Largura da janela de aviso em pixels.
-local SMB_GORE_PORTAO_ALTURA = 220 -- Altura da janela de aviso da parte Java parada.
-local SMB_GORE_PORTAO_ALTURA_HOSPEDAR = 190 -- Altura do aviso curto do botao Hospedar.
+local SMB_GORE_PORTAO_LARGURA = 450 -- Largura da janela de aviso, a do aviso vanilla do save (MainScreen.displayCheckSavefileModal).
+local SMB_GORE_PORTAO_ALTURA = 120 -- Altura inicial da janela de aviso, a do mesmo aviso vanilla; a janela cresce pelo texto e fica no meio.
 local SMB_GORE_PORTAO_ATRASO_FALA_MS = 3000 -- Espera para a fala nao sair atras da tela de carregamento.
 local SMB_GORE_PORTAO_CONFERIR_MS = 2000 -- Intervalo entre perguntas ao Java se os @Patch estao agindo.
 local SMB_GORE_PORTAO_AVISO_MOSTRADO = false -- A janela da parte Java parada aparece uma vez por ciclo do Lua.
@@ -49,8 +48,9 @@ local function smbGorePortaoProblema()
     return nil
 end
 
-local function smbGorePortaoJanela(texto, altura)
-    local largura = SMB_GORE_PORTAO_LARGURA
+local function smbGorePortaoJanela(texto)
+    local largura = math.min(SMB_GORE_PORTAO_LARGURA, getCore():getScreenWidth() - 40)
+    local altura = SMB_GORE_PORTAO_ALTURA
     local janela = ISModalRichText:new(
         getCore():getScreenWidth() / 2 - largura / 2,
         getCore():getScreenHeight() / 2 - altura / 2,
@@ -70,7 +70,7 @@ local function smbGorePortaoAvisoParado()
     end
     SMB_GORE_PORTAO_AVISO_MOSTRADO = true
     smbGorePortaoJanela(" <SIZE:medium> SMB GORE <LINE> <SIZE:small> <LINE> " .. getText("UI_SMB_GORE_JavaOff_Title")
-        .. " <LINE> <LINE> " .. problema, SMB_GORE_PORTAO_ALTURA)
+        .. " <LINE> <LINE> " .. problema)
     print("[SMB GORE] aviso da parte Java parada na tela: " .. problema)
     return true
 end
@@ -84,8 +84,7 @@ local function smbGorePortaoAvisoHospedar()
         return false
     end
     SMB_GORE_PORTAO_HOSPEDAR_MOSTRADO = true
-    smbGorePortaoJanela(" <SIZE:medium> SMB GORE <LINE> <SIZE:small> <LINE> " .. getText("UI_SMB_GORE_HostNotSupported"),
-        SMB_GORE_PORTAO_ALTURA_HOSPEDAR)
+    smbGorePortaoJanela(" <SIZE:medium> SMB GORE <LINE> <SIZE:small> <LINE> " .. getText("UI_SMB_GORE_HostNotSupported"))
     print("[SMB GORE] aviso do botao Hospedar na tela: o servidor nao tem a parte Java do SMB GORE")
     return true
 end

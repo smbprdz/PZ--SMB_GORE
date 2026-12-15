@@ -360,6 +360,14 @@ public final class GoreCamada3D {
         return estado == 1;
     }
 
+    static boolean semCamada() {
+        return estado == 0;
+    }
+
+    static boolean desligadaNaSessao() {
+        return estado == -1;
+    }
+
     static boolean ativa() {
         return chave && estado == 1 && GoreChave.ligado();
     }
@@ -408,8 +416,17 @@ public final class GoreCamada3D {
             estado = -1;
             motivo = porque.replace(' ', '_');
             tipo = tipoDoMotivo(porque);
+            GoreRegistro.janela(janelaDoTipo(tipo));
             System.out.println("[SMB GORE] camada 3D desligada: " + porque);
         }
+    }
+
+    static String janelaDoTipo(String tipoDoMotivo) {
+        return switch (tipoDoMotivo) {
+            case "versao" -> "UI_SMB_GORE_VigiaCorteCamadaVersao";
+            case "outro_mod" -> "UI_SMB_GORE_VigiaCorteCamadaOutroMod";
+            default -> "UI_SMB_GORE_VigiaCorteCamadaFalha";
+        };
     }
 
     static String tipoDoMotivo(String porque) {
@@ -1026,6 +1043,9 @@ public final class GoreCamada3D {
                 }
             }
             Arrays.fill(donos, inicio[0], fim, dono);
+            if (fim > inicio[0]) {
+                GoreVigia.desenhado(dono);
+            }
             if (valores != null) {
                 GoreConserto3D.capturou(desenhos, (float[]) valores.get(desenhos), (ModelInstance[]) instancias.get(desenhos), inicio[0], fim);
             }
@@ -1498,5 +1518,6 @@ public final class GoreCamada3D {
     private static void falhar(Throwable erro) {
         falhas++;
         ultimaFalha = erro.getClass().getSimpleName() + ":" + String.valueOf(erro.getMessage()).replace(' ', '_');
+        GoreRegistro.avisarUmaVez("camada3d:" + ultimaFalha, "falha na camada 3D: " + GoreRegistro.motivo(erro));
     }
 }

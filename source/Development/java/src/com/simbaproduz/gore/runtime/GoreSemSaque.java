@@ -11,6 +11,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import zombie.FliesSound;
 import zombie.characters.IsoZombie;
+import zombie.characters.WornItems.WornItems;
 import zombie.core.skinnedmodel.visual.ItemVisual;
 import zombie.inventory.InventoryItem;
 import zombie.inventory.InventoryItemFactory;
@@ -33,6 +34,7 @@ public final class GoreSemSaque {
     private static final Map<IsoZombie, List<Object[]>> DO_TRONCO = Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<IsoDeadBody, Boolean> ANTIGAS = Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<IsoZombie, Boolean> FECHADOS = Collections.synchronizedMap(new WeakHashMap<>());
+    private static final Map<IsoZombie, List<Object[]>> AO_CHAO = Collections.synchronizedMap(new WeakHashMap<>());
     private static volatile Field campoDaReanimacao;
     private static volatile Field campoDoFalsoMorto;
     private static volatile long ultimaMigracaoMs;
@@ -46,6 +48,9 @@ public final class GoreSemSaque {
     private static volatile long guardadosParaOTronco;
     private static volatile long entreguesAoTronco;
     private static volatile long vestidosTiradosDoTronco;
+    private static volatile long caidosTiradosDoTronco;
+    private static volatile long caidosPerdidos;
+    private static volatile long puladosPeloChao;
     private static volatile long troncoNoChao;
     private static volatile long antigasSemSaque;
     private static volatile long antigasComItem;
@@ -61,7 +66,8 @@ public final class GoreSemSaque {
     static String contagem() {
         return "pecas_sem_saque=" + pecasSemSaque + " cheiros_decididos=" + cheirosDecididos + " cheiros_que_contam=" + cheirosQueContam
                 + " cheiros_poupados=" + cheirosPoupados + " tronco_guardados=" + guardadosParaOTronco + " tronco_entregues=" + entreguesAoTronco
-                + " tronco_vestidos_tirados=" + vestidosTiradosDoTronco + " tronco_no_chao=" + troncoNoChao + " tronco_entregues_no_fim=" + entreguesNoFim
+                + " tronco_vestidos_tirados=" + vestidosTiradosDoTronco + " tronco_caidos_tirados=" + caidosTiradosDoTronco + " tronco_caidos_perdidos=" + caidosPerdidos
+                + " tronco_pulados_pelo_chao=" + puladosPeloChao + " tronco_no_chao=" + troncoNoChao + " tronco_entregues_no_fim=" + entreguesNoFim
                 + " tronco_orfaos=" + troncoOrfaos + " antigas_sem_saque=" + antigasSemSaque
                 + " antigas_com_item=" + antigasComItem + " antigas_itens_no_chao=" + antigasItensNoChao + " esqueletos_sem_saque=" + esqueletosSemSaque
                 + " falsos_mortos_recusados=" + falsosMortosRecusados + " reanimacoes_recusadas=" + reanimacoesRecusadas + " sem_saque_falhas=" + falhas;
@@ -387,6 +393,7 @@ public final class GoreSemSaque {
             ItemContainer inventario = zumbi.getInventory();
             Set<String> feitos = new HashSet<>();
             Set<String> tiposReais = new HashSet<>();
+            int doChao = marcarOQueCaiu(zumbi, feitos, tiposReais);
             synchronized (lista) {
                 for (Object[] e : lista) {
                     if (e[0] instanceof InventoryItem item) {
@@ -408,6 +415,9 @@ public final class GoreSemSaque {
                     }
                     String local = e[2] instanceof String l ? l : null;
                     if (local != null ? !feitos.add(local) : tiposReais.contains(visual.getItemType())) {
+                        if (doChao > 0) {
+                            puladosPeloChao++;
+                        }
                         continue;
                     }
                     InventoryItem vestido = vestidoIgual(zumbi, visual, local);
@@ -429,6 +439,94 @@ public final class GoreSemSaque {
         } catch (Throwable erro) {
             falhas++;
         }
+    }
+
+    static int marcarOQueCaiu(IsoZombie zumbi, Set<String> feitos, Set<String> tiposReais) {
+        List<Object[]> caidos = AO_CHAO.get(zumbi);
+        if (caidos == null) {
+            return 0;
+        }
+        int n = 0;
+        synchronized (caidos) {
+            for (Object[] e : caidos) {
+                if (!(e[0] instanceof InventoryItem existente) || !GoreChapeu.existe(existente)) {
+                    continue;
+                }
+                if (e[2] instanceof String local) {
+                    feitos.add(local);
+                } else if (e[1] instanceof ItemVisual v && v.getItemType() != null) {
+                    tiposReais.add(v.getItemType());
+                } else if (e[0] instanceof InventoryItem i) {
+                    tiposReais.add(i.getFullType());
+                }
+                n++;
+            }
+        }
+        return n;
+    }
+
+    public static void fecharOQueCaiu(Object personagem) {
+        try {
+            if (GameClient.client || !(personagem instanceof IsoZombie zumbi)) {
+                return;
+            }
+            List<Object[]> caidos = AO_CHAO.remove(zumbi);
+            if (caidos != null) {
+                tirarOQueCaiu(zumbi, caidos);
+            }
+        } catch (Throwable erro) {
+            falhas++;
+        }
+    }
+
+    static void paraOChao(IsoZombie zumbi, InventoryItem item) {
+        ItemVisual visual = null;
+        String local = null;
+        try {
+            visual = item == null ? null : item.getVisual();
+            local = visual == null ? null : GoreCorte.local(visual);
+        } catch (Throwable erro) {
+            falhas++;
+        }
+        paraOChao(zumbi, item, visual, local);
+    }
+
+    static void paraOChao(IsoZombie zumbi, InventoryItem item, ItemVisual visual, String local) {
+        if (zumbi == null || GameClient.client || item == null && visual == null) {
+            return;
+        }
+        AO_CHAO.computeIfAbsent(zumbi, k -> Collections.synchronizedList(new ArrayList<>())).add(new Object[] {item, visual, local});
+    }
+
+    static int tirarOQueCaiu(IsoZombie zumbi, List<Object[]> lista) {
+        WornItems vestidos = zumbi.getWornItems();
+        ItemContainer inventario = zumbi.getInventory();
+        if (vestidos == null || lista == null) {
+            return 0;
+        }
+        int tirados = 0;
+        synchronized (lista) {
+            for (Object[] e : lista) {
+                InventoryItem item = e[0] instanceof InventoryItem i ? i : null;
+                ItemVisual visual = e[1] instanceof ItemVisual v ? v : null;
+                String local = e[2] instanceof String l ? l : null;
+                if (!GoreChapeu.existe(item)) {
+                    caidosPerdidos++;
+                    continue;
+                }
+                InventoryItem vestido = item != null && vestidos.contains(item) ? item : vestidoIgual(zumbi, visual, local);
+                if (vestido == null) {
+                    continue;
+                }
+                vestidos.remove(vestido);
+                if (inventario != null && inventario.contains(vestido)) {
+                    inventario.Remove(vestido);
+                }
+                tirados++;
+            }
+        }
+        caidosTiradosDoTronco += tirados;
+        return tirados;
     }
 
     static InventoryItem vestidoIgual(IsoZombie zumbi, ItemVisual visual, String local) {
@@ -454,6 +552,7 @@ public final class GoreSemSaque {
             troncoOrfaos += lista.size();
         }
         FECHADOS.remove(zumbi);
+        AO_CHAO.remove(zumbi);
     }
 
     static long orfaos() {

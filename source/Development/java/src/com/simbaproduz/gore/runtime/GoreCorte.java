@@ -47,7 +47,6 @@ import zombie.network.packets.INetworkPacket;
 import zombie.network.packets.hit.VehicleHit;
 import zombie.scripting.objects.Item;
 import zombie.scripting.objects.ItemBodyLocation;
-import zombie.util.Pool;
 import zombie.vehicles.BaseVehicle;
 
 public final class GoreCorte {
@@ -1561,9 +1560,10 @@ public final class GoreCorte {
                 GoreMetadeBaixo.recusar("sem_quadrado");
                 return false;
             }
-            IsoDeadBody parte = new IsoDeadBody(duble(zumbi), true, false);
+            IsoZombie dubleDaParte = duble(zumbi);
+            IsoDeadBody parte = new IsoDeadBody(dubleDaParte, true, false);
             campo("characterOnlineId").setShort(parte, (short) -1);
-            Pool.tryRelease(parte.animationPlayer);
+            dubleDaParte.releaseAnimationPlayer();
             parte.animationPlayer = null;
             parte.setFakeDead(false);
             parte.setReanimateTime(-1.0f);
@@ -3135,6 +3135,9 @@ public final class GoreCorte {
         }
         ItemVisual v = visuais.get(i);
         GoreVisual.mudar(zumbi, GoreVisual.EVENTO_CHAPEU, null, v, () -> visuais.remove(v));
+        if (!GameServer.server) {
+            GoreChapeu.tiradoNaHora(zumbi, v);
+        }
         Item script = v.getScriptItem();
         InventoryItem item = script == null ? null : zombie.inventory.InventoryItemFactory.CreateItem(script.getFullName());
         if (item != null && item.getVisual() != null) {
@@ -3197,6 +3200,14 @@ public final class GoreCorte {
         }
     }
 
+    static void tirarVisualNaHora(IsoZombie zumbi, ItemVisual v) {
+        ItemVisuals visuais = zumbi.getItemVisuals();
+        if (visuais != null && visuais.remove(v)) {
+            zumbi.resetModelNextFrame();
+            zumbi.onWornItemsChanged();
+        }
+    }
+
     static boolean estatico(ItemVisual visual) {
         zombie.core.skinnedmodel.population.ClothingItem item = visual.getClothingItem();
         return item != null && (item.isStatic || item.isHat());
@@ -3232,10 +3243,11 @@ public final class GoreCorte {
                                     float deY) throws ReflectiveOperationException {
         long relogioDoGore = GoreTempo.comecar();
         try {
-            IsoDeadBody parte = new IsoDeadBody(duble(zumbi), true, false);
+            IsoZombie dubleDaParte = duble(zumbi);
+            IsoDeadBody parte = new IsoDeadBody(dubleDaParte, true, false);
             campo("ragdollFall").setBoolean(parte, false);
             campo("characterOnlineId").setShort(parte, (short) -1);
-            Pool.tryRelease(parte.animationPlayer);
+            dubleDaParte.releaseAnimationPlayer();
             parte.animationPlayer = null;
             parte.setFakeDead(false);
             parte.setReanimateTime(-1.0f);
@@ -3546,10 +3558,11 @@ public final class GoreCorte {
                 GoreChapeu.soltarPendente(zumbi);
                 return;
             }
-            IsoDeadBody parte = new IsoDeadBody(duble(zumbi), true, false);
+            IsoZombie dubleDaParte = duble(zumbi);
+            IsoDeadBody parte = new IsoDeadBody(dubleDaParte, true, false);
             campo("ragdollFall").setBoolean(parte, false);
             campo("characterOnlineId").setShort(parte, (short) -1);
-            Pool.tryRelease(parte.animationPlayer);
+            dubleDaParte.releaseAnimationPlayer();
             parte.animationPlayer = null;
             parte.setFakeDead(false);
             parte.setReanimateTime(-1.0f);
@@ -3637,10 +3650,11 @@ public final class GoreCorte {
                                      float deY, float[] rumo) throws ReflectiveOperationException {
         long relogioDoGore = GoreTempo.comecar();
         try {
-            IsoDeadBody parte = new IsoDeadBody(duble(zumbi), true, false);
+            IsoZombie dubleDaParte = duble(zumbi);
+            IsoDeadBody parte = new IsoDeadBody(dubleDaParte, true, false);
             campo("ragdollFall").setBoolean(parte, false);
             campo("characterOnlineId").setShort(parte, (short) -1);
-            Pool.tryRelease(parte.animationPlayer);
+            dubleDaParte.releaseAnimationPlayer();
             parte.animationPlayer = null;
             parte.setFakeDead(false);
             parte.setReanimateTime(-1.0f);
@@ -3695,10 +3709,11 @@ public final class GoreCorte {
         if (marca == null) {
             return;
         }
-        IsoDeadBody parte = new IsoDeadBody(duble(zumbi), true, false);
+        IsoZombie dubleDaParte = duble(zumbi);
+        IsoDeadBody parte = new IsoDeadBody(dubleDaParte, true, false);
         campo("ragdollFall").setBoolean(parte, false);
         campo("characterOnlineId").setShort(parte, (short) -1);
-        Pool.tryRelease(parte.animationPlayer);
+        dubleDaParte.releaseAnimationPlayer();
         parte.animationPlayer = null;
         parte.setFakeDead(false);
         parte.setReanimateTime(-1.0f);

@@ -27,7 +27,6 @@ import zombie.iso.IsoDirections;
 import zombie.iso.IsoWorld;
 import zombie.iso.objects.IsoDeadBody;
 import zombie.network.GameServer;
-import zombie.util.Pool;
 
 public final class GoreAquecimento {
     static final String PACOTE = "com.simbaproduz.gore.runtime.";
@@ -252,7 +251,7 @@ public final class GoreAquecimento {
             IsoZombie duble = new IsoZombie(IsoWorld.instance.currentCell, new SurvivorDesc(), 1);
             duble.setHealth(0.0f);
             IsoDeadBody parte = new IsoDeadBody(duble, true, false);
-            Pool.tryRelease(parte.animationPlayer);
+            duble.releaseAnimationPlayer();
             parte.animationPlayer = null;
             parte("peca", inicio, 1L);
         } catch (Throwable erro) {

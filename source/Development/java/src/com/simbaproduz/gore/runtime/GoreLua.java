@@ -163,6 +163,7 @@ public final class GoreLua {
             return false;
         }
         GoreVivo.tiqueCliente();
+        GoreOpcoes.conferirCortes();
         GorePegada.tique();
         GoreCadaver.tique();
         GoreVigia.tique();
@@ -232,6 +233,11 @@ public final class GoreLua {
     @LuaMethod(name = "smbGoreItemDaParte", global = true)
     public String itemDaParte(Object corpo) {
         return GoreChave.ligado() ? GoreParte.tipoDaParte(corpo) : null;
+    }
+
+    @LuaMethod(name = "smbGorePedacoEscondido", global = true)
+    public boolean pedacoEscondido(Object corpo) {
+        return GoreChave.ligado() && GoreCorteVisivel.pedacoEscondido(corpo);
     }
 
     @LuaMethod(name = "smbGoreAvisoDaCamada3D", global = true)

@@ -12,6 +12,7 @@ import com.simbaproduz.gore.runtime.GoreCorObjeto;
 import com.simbaproduz.gore.runtime.GoreCorpo;
 import com.simbaproduz.gore.runtime.GoreCorte;
 import com.simbaproduz.gore.runtime.GoreCorteLivre;
+import com.simbaproduz.gore.runtime.GoreCorteVisivel;
 import com.simbaproduz.gore.runtime.GoreDesenho;
 import com.simbaproduz.gore.runtime.GoreEsperaMorte;
 import com.simbaproduz.gore.runtime.GoreEvento;
@@ -75,7 +76,8 @@ public final class GoreEncaixe {
         "trecho", "poseDaFaixa", "lerp", "raiz", "faixa", "compactar", "chave", "soma", "fimDoAtaque", "sangueDoGolpe", "chegada",
         "zumbiDaRede", "zumbiCriado", "mapaDeZumbis", "objetoDaRede", "shader", "uniformes", "teto", "criador", "texturaDoCorpo",
         "calculo", "composta", "pintura", "decalque", "sprite", "salvar", "decalqueSalvo", "carregar", "sobreOModelo", "limpeza",
-        "porta", "portaSincronizada", "falhas"};
+        "porta", "portaSincronizada", "roupaDoPersonagem", "roupaDoAnimado", "unidadeDoShader", "programaDoShader",
+        "logDoShader", "falhas"};
     static final int[] EXIGIDOS_CLIENTE = {ponto("esqueleto"), ponto("tocar"), ponto("atualizar"), ponto("poseDaFaixa"), ponto("desenho"),
         ponto("texturas"), ponto("uniformes"), ponto("criador"), ponto("pintura"), ponto("tiles"), ponto("sombrasDoMundo"), ponto("faixa"),
         ponto("texturaDoCorpo")};
@@ -848,13 +850,14 @@ public final class GoreEncaixe {
         return true;
     }
 
-    public static void sombraEntra(Object corpo) {
+    public static boolean sombraEntra(Object corpo) {
         contar(59);
         Marca m = abrir(M_SOMBRA);
         if (m != null) {
             m.a = corpo;
             m.c = GoreNatural.sombraDoPedaco(corpo);
         }
+        return GoreCorteVisivel.esconderSombra(corpo);
     }
 
     public static void sombraSai() {
@@ -870,13 +873,14 @@ public final class GoreEncaixe {
         return s;
     }
 
-    public static void cadaverDesenhoEntra(Object corpo) {
+    public static boolean cadaverDesenhoEntra(Object corpo) {
         contar(61);
         GoreDesenho.chamado(corpo);
         Marca m = abrir(M_CADAVER);
         if (m != null) {
             m.a = corpo;
         }
+        return GoreCorteVisivel.esconderPedaco(corpo);
     }
 
     public static void cadaverDesenhoSai() {
@@ -1158,9 +1162,16 @@ public final class GoreEncaixe {
         }
     }
 
-    public static String shader(String codigo, String arquivo) {
+    public static String shader(String codigo, String arquivo, Object unidade) {
         contar(89);
-        return GoreCorteLivre.shader(codigo, arquivo);
+        if (GoreCorteVisivel.semOGoreNoPrograma(unidade)) {
+            return codigo;
+        }
+        String novo = GoreCorteLivre.shader(codigo, arquivo);
+        if (novo != codigo) {
+            GoreCorteVisivel.unidadeInjetada(unidade);
+        }
+        return novo;
     }
 
     public static void uniformes(Object efeito, Object fatia, Object dados) {
@@ -1309,6 +1320,31 @@ public final class GoreEncaixe {
     public static void portaSincronizada(Object porta) {
         contar(105);
         GoreObjetos.portaSincronizada(porta);
+    }
+
+    public static boolean roupaDoPersonagem(Object visual) {
+        contar(106);
+        return GoreCorteVisivel.esconderRoupa(visual);
+    }
+
+    public static boolean roupaDoAnimado(Object visual) {
+        contar(107);
+        return GoreCorteVisivel.esconderRoupa(visual);
+    }
+
+    public static void unidadeDoShader(Object unidade) {
+        contar(108);
+        GoreCorteVisivel.unidadeCompilada(unidade);
+    }
+
+    public static void programaDoShader(Object programa) {
+        contar(109);
+        GoreCorteVisivel.programaCompilado(programa);
+    }
+
+    public static void logDoShader(String log) {
+        contar(110);
+        GoreCorteVisivel.logDoPrograma(log);
     }
 
     static synchronized String conferirAgindo() {

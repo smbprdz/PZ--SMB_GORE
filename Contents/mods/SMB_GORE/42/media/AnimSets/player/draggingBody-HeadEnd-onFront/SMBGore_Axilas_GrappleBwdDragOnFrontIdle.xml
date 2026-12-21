@@ -41,6 +41,11 @@
 		<m_Time>Start</m_Time>
 		<m_ParameterValue>isAnimatingBackwards</m_ParameterValue>
 	</m_Events>
+	<m_Events x_name="2c125902-01b9-4a38-8b21-d5227c91724e">
+		<m_EventName>FlagWhileAlive</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>isDraggingCorpse</m_ParameterValue>
+	</m_Events>
 	<m_SubStateBoneWeights>
 		<boneName>Bip01_Spine1</boneName>
 	</m_SubStateBoneWeights>

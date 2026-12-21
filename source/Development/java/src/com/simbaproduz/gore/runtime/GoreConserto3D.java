@@ -98,28 +98,27 @@ public final class GoreConserto3D {
         return valor == null || !"false".equalsIgnoreCase(valor.trim());
     }
 
-    static boolean conferida(String versaoLida) {
-        return GoreCamada3D.VERSAO_DO_VIEWPOINT.equals(versaoLida);
-    }
-
     static boolean versaoConferida() {
         int v = versao;
         if (v != 0) {
             return v == 1;
         }
-        String texto;
-        try {
-            texto = String.valueOf(Class.forName("viewpoint.platform.Build").getField("VERSION").get(null));
-        } catch (Throwable erro) {
-            texto = "ausente";
-        }
+        String texto = GoreViewpointConferido.versaoParaORegistro();
         lida = texto.replace(' ', '_');
-        if (conferida(texto)) {
+        String diferente;
+        try {
+            Class.forName(GoreViewpointConferido.CLASSE_DA_VERSAO);
+            diferente = GoreViewpointConferido.diferente();
+        } catch (Throwable erro) {
+            diferente = "classe " + GoreViewpointConferido.CLASSE_DA_VERSAO + " ausente";
+        }
+        if (diferente == null) {
             versao = 1;
-            System.out.println("[SMB GORE] conserto do Viewpoint conferido: Viewpoint " + texto + " (tinta do registro e cadaver no quadro em que nasce)");
+            System.out.println("[SMB GORE] conserto do Viewpoint conferido por conteudo: Viewpoint " + texto + " (versao so para o registro), "
+                    + GoreViewpointConferido.CLASSES.size() + " classes iguais as conferidas (tinta do registro e cadaver no quadro em que nasce)");
             return true;
         }
-        recusar("Viewpoint " + texto + " nao conferido (conferido: " + GoreCamada3D.VERSAO_DO_VIEWPOINT + ")");
+        recusar("Viewpoint " + texto + " nao conferido: " + diferente);
         return false;
     }
 

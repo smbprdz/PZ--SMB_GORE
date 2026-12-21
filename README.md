@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.3.3-ff1b8d">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.3.4-ff1b8d">
   <img alt="Game" src="https://img.shields.io/badge/Project%20Zomboid-42.22.2%20%7C%2042.23-3a3a3a">
   <img alt="Requires" src="https://img.shields.io/badge/requires-ZombieBuddy%202.3.4%2B-6a5acd">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0-2fb4ff">
@@ -74,8 +74,8 @@ SMB GORE uses only what ZombieBuddy offers to every Java mod:
 
 - **`Main`** (`com.simbaproduz.gore.Main`): ZombieBuddy calls it once when the game starts. It loads the game classes
   the mod changes and checks that every method and field it needs exists.
-- **`@Patch`**: 125 small classes named `GorePatch*` (one file each). ZombieBuddy adds them at the start or end of
-  124 methods in 54 game classes. The full list is below.
+- **`@Patch`**: 131 small classes named `GorePatch*` (one file each). ZombieBuddy adds them at the start or end of
+  130 methods in 57 game classes. The full list is below.
 - **`@LuaMethod`**: functions the mod's Lua calls to turn the Java part on, read its state and pass Sandbox settings.
 
 What it touches outside the game's memory:
@@ -83,7 +83,9 @@ What it touches outside the game's memory:
 - **No network code of its own.** In multiplayer it uses the game's own messages: the server sends cut and death
   events to nearby players as game server commands, and adds its data to the game's own zombie packets.
 - **Reads** its data tables from the mod's own `media` folder, through the game's file system, and its own jar (to
-  list its `GorePatch` classes).
+  list its `GorePatch` classes). When Viewpoint is loaded, it also reads the bytes of 26 Viewpoint classes through
+  Viewpoint's own class loader and compares their SHA-256 with the list in the source, to confirm it is a Viewpoint
+  the mod was checked with. If one differs, SMB GORE draws no cuts in that session and shows a window saying so.
 - **The Java part writes no files.** The blood on the ground is saved inside your save by the game's own save and load
   code.
 - **Changes a few of the game's internal values directly.** Some things the mod needs are not reachable through the
@@ -100,7 +102,7 @@ instead of failing silently. On a server it confirms only the death and corpse p
 not run the drawing code.
 
 <details>
-<summary><b>Game methods changed by SMB GORE</b> (124 methods in 54 classes)</summary>
+<summary><b>Game methods changed by SMB GORE</b> (130 methods in 57 classes)</summary>
 
 | Game class | Methods |
 |---|---|
@@ -117,13 +119,14 @@ not run the drawing code.
 | `zombie.characters.NetworkCharacterAI` | `onDied` |
 | `zombie.characters.NetworkCharacterAI$PostponedPacket` | `isNextServerSquareIndex` |
 | `zombie.characters.animals.IsoAnimal` | `hitConsequences` |
-| `zombie.core.opengl.ShaderUnit` | `loadShaderFile` |
+| `zombie.core.opengl.ShaderProgram` | `compile`, `getLogInfo` |
+| `zombie.core.opengl.ShaderUnit` | `compile`, `loadShaderFile` |
 | `zombie.core.skinnedmodel.BaseGrappleable` | `getBearingFromGrappledTarget` |
 | `zombie.core.skinnedmodel.DeadBodyAtlas` | `getBodyKey` |
 | `zombie.core.skinnedmodel.DeadBodyAtlas$BodyTexture` | `render` |
 | `zombie.core.skinnedmodel.DeadBodyAtlas$Checksummer` | `checksumToString` |
 | `zombie.core.skinnedmodel.advancedanimation.AnimNode` | `getRandomAnim` |
-| `zombie.core.skinnedmodel.advancedanimation.AnimatedModel` | `DrawCharSingular`, `getAnimationPlayer`, `renderMain` |
+| `zombie.core.skinnedmodel.advancedanimation.AnimatedModel` | `DrawCharSingular`, `addClothingItem`, `getAnimationPlayer`, `renderMain` |
 | `zombie.core.skinnedmodel.advancedanimation.LiveAnimNode` | `selectRandomAnim` |
 | `zombie.core.skinnedmodel.animation.AnimationPlayer` | `Update`, `UpdateSkinTransforms`, `onReleased`, `play`, `updateAnimation_SharedSkeleTrack`, `updateModelTransformsInternal` |
 | `zombie.core.skinnedmodel.animation.AnimationTrack` | `get`, `getDeferredMovementFrameAt`, `getKeyframeSpan`, `startClip` |
@@ -131,6 +134,7 @@ not run the drawing code.
 | `zombie.core.skinnedmodel.model.ModelInstanceTextureCreator` | `createFullCharacterTexture`, `createFullItemTexture`, `init`, `isSimpleTexture`, `render` |
 | `zombie.core.skinnedmodel.model.ModelMesh` | `Draw` |
 | `zombie.core.skinnedmodel.model.jassimp.ImportedSkeleton` | `processAnimation` |
+| `zombie.core.skinnedmodel.population.PopTemplateManager` | `addClothingItem` |
 | `zombie.core.skinnedmodel.shader.Shader` | `setMatrixBlood1`, `startCharacter` |
 | `zombie.core.textures.SmartTexture` | `calculate` |
 | `zombie.inventory.InventoryItem` | `isHumanCorpse` |
@@ -148,6 +152,7 @@ not run the drawing code.
 | `zombie.iso.objects.IsoThumpable` | `load` |
 | `zombie.iso.objects.IsoZombieGiblets` | `update` |
 | `zombie.iso.sprite.IsoSprite` | `render`, `renderBloodSplat` |
+| `zombie.network.CoopMaster` | `getGarbageCollector` |
 | `zombie.network.GameClient` | `receiveBloodSplatter` |
 | `zombie.network.PacketTypes$PacketType` | `send` |
 | `zombie.network.id.ObjectID` | `getObject` |
@@ -188,7 +193,7 @@ not run the drawing code.
 - The **Host** button does not run the GORE server side yet (see Multiplayer above).
 - Other gore, blood or ragdoll mods conflict with it.
 - Running zombies over with a car is off by default in Sandbox.
-- Tested on Project Zomboid **42.22.2** and **42.23** with ZombieBuddy **2.3.4**, and SMB GORE 3D with Viewpoint **0.1.7**.
+- Tested on Project Zomboid **42.22.2** and **42.23** with ZombieBuddy **2.3.4**, and SMB GORE 3D with Viewpoint **0.1.7** and the Viewpoint update for 42.23.
 
 ## Verify it yourself
 
@@ -196,7 +201,7 @@ Both jars in `Contents/` can be rebuilt from `source/` and come out **byte-for-b
 
 | File | SHA-256 | Built by |
 |---|---|---|
-| `Contents/mods/SMB_GORE/42/media/java/SMB_GORE.jar` | `3864F0275CCBEB80EB7D54BCA82B924D4D1C179BDA3138C4AEC56CC18766917C` | `source/Tools/build_gore.py` |
+| `Contents/mods/SMB_GORE/42/media/java/SMB_GORE.jar` | `142FFB9240588A6D62C54817B43436E09272343338857C0BE877FBE88FA031A0` | `source/Tools/build_gore.py` |
 | `Contents/mods/SMB_GORE3D/42/media/java/client/SMB_GORE3D.jar` | `3CAF13589D72CCC92C1A829E88E89819D469C3792138C74C326851EAC0EA52D2` | `source/Tools/build_gore.py` |
 
 **What you need**
@@ -237,7 +242,7 @@ Contents/                              exactly what the Steam Workshop delivers 
   mods/SMB_GORE3D/42/media/java/client/  SMB_GORE3D.jar, the optional Viewpoint layer
 source/
   Development/java/src/                  the Java source of SMB_GORE.jar
-  Development/java/mesa/                 the table proofs the build runs (not shipped)
+  Development/java/mesa/                 the two table proofs the build runs and unit tests it does not run (not shipped)
   Development/gore3d/src/                the Java source of SMB_GORE3D.jar
   Tools/build_gore.py                    the build script above
 ```

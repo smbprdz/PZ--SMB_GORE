@@ -32,7 +32,7 @@ public final class GoreEntrada {
     static final String PREFIXO = "[SMB GORE] ";
     static final String PACOTE = "com/simbaproduz/gore/";
     static final Set<String> SO_DO_CLIENTE = Set.of("zombie.core.skinnedmodel.advancedanimation.AnimatedModel",
-            "zombie.core.skinnedmodel.model.ModelMesh", "zombie.core.skinnedmodel.shader.Shader", "zombie.core.opengl.ShaderUnit",
+            "zombie.core.skinnedmodel.model.ModelMesh", "zombie.core.skinnedmodel.shader.Shader", "zombie.core.opengl.ShaderUnit", "zombie.core.opengl.ShaderProgram",
             "zombie.core.skinnedmodel.model.ModelInstanceTextureCreator", "zombie.core.textures.SmartTexture", "zombie.iso.fboRenderChunk.FBORenderCell",
             "zombie.iso.fboRenderChunk.FBORenderShadows", "zombie.iso.sprite.IsoSprite", "zombie.core.skinnedmodel.DeadBodyAtlas",
             "zombie.core.skinnedmodel.DeadBodyAtlas$BodyTexture", "zombie.core.skinnedmodel.DeadBodyAtlas$Checksummer", "zombie.network.GameClient",

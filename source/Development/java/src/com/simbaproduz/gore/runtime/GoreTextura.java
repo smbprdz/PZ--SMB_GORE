@@ -187,12 +187,16 @@ public final class GoreTextura {
                 + (ultimaFalha.isEmpty() ? "" : " textura_ultima_falha=" + ultimaFalha);
     }
 
+    static boolean ativa() {
+        return ligado && GoreCorteVisivel.podeDesenhar();
+    }
+
     static int assinatura(List<GoreCorteLivre.Pedido> pedidos, Object dono) {
         return 31 * pedidos.hashCode() + GoreFeridaVisivel.de(dono).hashCode();
     }
 
     static boolean naTextura(Object dono, List<GoreCorteLivre.Pedido> pedidos) {
-        if (!ligado || dono == null) {
+        if (!ativa() || dono == null) {
             return false;
         }
         Object[] pintada = PINTADOS.get(dono);
@@ -213,7 +217,7 @@ public final class GoreTextura {
     }
 
     static void recompor(IsoGameCharacter personagem) {
-        if (ligado && GoreChave.ligado() && personagem != null && !GameServer.server && PENDENTES.putIfAbsent(personagem, System.currentTimeMillis()) != null) {
+        if (ativa() && GoreChave.ligado() && personagem != null && !GameServer.server && PENDENTES.putIfAbsent(personagem, System.currentTimeMillis()) != null) {
             recomposicoesJuntadas++;
         }
     }
@@ -265,7 +269,7 @@ public final class GoreTextura {
 
     public static void iniciou(Object criador, Object visual, Object instancia, Object naoProntas) {
         try {
-            if (GameServer.server || !ligado || !GoreChave.ligado() || criador == null) {
+            if (GameServer.server || !ativa() || !GoreChave.ligado() || criador == null) {
                 return;
             }
             if (!(visual instanceof HumanVisual humano) || !(instancia instanceof ModelInstance modelo)) {
@@ -289,7 +293,7 @@ public final class GoreTextura {
     }
 
     static void aquecer() {
-        if (aquecido || !ligado || GameServer.server || desistiu) {
+        if (aquecido || !ativa() || GameServer.server || desistiu) {
             return;
         }
         aquecido = true;
@@ -699,6 +703,9 @@ public final class GoreTextura {
             if (programa > 0) {
                 return true;
             }
+            if (GoreOpenGL.abaixoDa33()) {
+                return false;
+            }
             int v = compilar(GL20.GL_VERTEX_SHADER, VERTICE);
             int f = compilar(GL20.GL_FRAGMENT_SHADER, FRAGMENTO);
             if (v == 0 || f == 0) {
@@ -764,6 +771,9 @@ public final class GoreTextura {
             VertexBufferObject vb = desenho.mesh.vb;
             GoreCorteLivre.Conjunto conjunto = pedidos.isEmpty() ? null
                     : GoreCorteLivre.conjuntoGuardado(pedidos, pele, esqueleto.getSkinningData(), vb);
+            if (conjunto != null && conjunto.foraDoPedaco()) {
+                return false;
+            }
             int feridas = GoreCorteLivre.dadosDasFeridas(alvo.dono(), desenho, esqueleto, FERIDA, FERIDA_DIR, FERIDA_INFO, FERIDA_EIXO,
                     FERIDA_FORMA);
             int tipo = feridas > 0 ? GoreCorteLivre.tipoDaMalha(pele, esqueleto.getSkinningData()) : 0;

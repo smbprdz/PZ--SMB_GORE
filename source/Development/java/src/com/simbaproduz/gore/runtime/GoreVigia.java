@@ -55,7 +55,12 @@ public final class GoreVigia {
     }
 
     static String paraOAviso() {
-        return aviso;
+        String atual = aviso;
+        return atual.startsWith(CORTE + "|") ? paraOAviso(atual, GoreCorteVisivel.podeDesenhar()) : atual;
+    }
+
+    static String paraOAviso(String atual, boolean podeDesenhar) {
+        return podeDesenhar || !atual.startsWith(CORTE + "|") ? atual : "";
     }
 
     static boolean disparado() {

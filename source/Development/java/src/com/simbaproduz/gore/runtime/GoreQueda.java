@@ -277,7 +277,6 @@ public final class GoreQueda {
     public static void antesDoCadaver(Object personagem) {
         long relogioDoGore = GoreTempo.comecar();
         try {
-            GoreSemSaque.antesDoCadaver(personagem);
             try {
                 if (!GoreChave.ligado() || !(personagem instanceof IsoZombie zumbi)) {
                     return;
@@ -309,7 +308,9 @@ public final class GoreQueda {
                 falhar(erro);
             }
         } finally {
+            GoreChapeu.soltarAntesDoCadaver(personagem);
             GoreSemSaque.fecharTronco(personagem);
+            GoreSemSaque.fecharOQueCaiu(personagem);
             GoreTempo.terminar("morte_queda_antes", relogioDoGore);
         }
     }

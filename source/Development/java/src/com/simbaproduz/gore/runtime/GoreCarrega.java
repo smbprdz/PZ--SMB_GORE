@@ -243,16 +243,23 @@ public final class GoreCarrega {
         if (!GoreSangue.sangueLigado() || !amostra(s, fonte, GoreRede.chave(p), canal, agoraMs, frescor)) {
             return;
         }
+        boolean mudou = false;
         for (BloodBodyPartType parte : partes) {
-            p.addBlood(parte, false, false, false);
+            if (GoreSangueNaRoupa.muda(p, parte)) {
+                p.addBlood(parte, false, false, false);
+                mudou = true;
+            }
         }
         if (fortes != null && frescor > 0.5f && s.sujadas % 2 == 0) {
             for (BloodBodyPartType parte : fortes) {
-                p.addBlood(parte, false, false, false);
+                if (GoreSangueNaRoupa.muda(p, parte)) {
+                    p.addBlood(parte, false, false, false);
+                    mudou = true;
+                }
             }
         }
         sujadas++;
-        if (GameServer.server) {
+        if (mudou && GameServer.server) {
             p.syncVisuals();
             sincronizadas++;
         }

@@ -34,7 +34,6 @@ import zombie.core.skinnedmodel.visual.HumanVisual;
 import zombie.iso.objects.IsoDeadBody;
 
 public final class GoreCamada3D {
-    static final String VERSAO_DO_VIEWPOINT = "0.1.7";
     static final Map<String, String> TEXTOS = Map.of(
             "model.vert", "00b45fed577a76c8631b0cd744b7d59e2dd1fcf459d2daf2cdd414c63ab1b30e",
             "model_gbuffer.frag", "a6856ca03394ee8bb5e24861693189fcbff53971859f1f5e1deb10708d08ea52",
@@ -416,7 +415,11 @@ public final class GoreCamada3D {
             estado = -1;
             motivo = porque.replace(' ', '_');
             tipo = tipoDoMotivo(porque);
-            GoreRegistro.janela(janelaDoTipo(tipo));
+            if (GoreCorteVisivel.CHAVE_VIEWPOINT_NAO_CONFERIDO && "versao".equals(tipo)) {
+                GoreCorteVisivel.podeDesenhar();
+            } else {
+                GoreRegistro.janela(janelaDoTipo(tipo));
+            }
             System.out.println("[SMB GORE] camada 3D desligada: " + porque);
         }
     }
@@ -466,15 +469,27 @@ public final class GoreCamada3D {
         }
     }
 
+    static String shaderDiferente(String nome, String lido, String esperado) {
+        return "shader do Viewpoint ja alterado por outro mod (" + nome + ": lido " + GoreViewpointConferido.curto(lido) + ", esperado "
+                + GoreViewpointConferido.curto(esperado) + ")";
+    }
+
     public static boolean conferir() {
         if (estado != 0) {
             return estado == 1;
         }
+        if (GoreOpenGL.abaixoDa33()) {
+            estado = -1;
+            motivo = GoreOpenGL.AVISO;
+            tipo = GoreOpenGL.AVISO;
+            return false;
+        }
         try {
-            Class<?> versao = Class.forName("viewpoint.platform.Build");
-            String lida = String.valueOf(versao.getField("VERSION").get(null));
-            if (!VERSAO_DO_VIEWPOINT.equals(lida)) {
-                desligar("Viewpoint " + lida + " nao conferido (conferido: " + VERSAO_DO_VIEWPOINT + ")");
+            Class.forName(GoreViewpointConferido.CLASSE_DA_VERSAO);
+            String lida = GoreViewpointConferido.versaoParaORegistro();
+            String diferente = GoreViewpointConferido.diferente();
+            if (diferente != null) {
+                desligar("Viewpoint " + lida + " nao conferido: " + diferente);
                 return false;
             }
             Method ler = Class.forName("viewpoint.platform.Shaders").getDeclaredMethod("read", String.class);
@@ -482,9 +497,9 @@ public final class GoreCamada3D {
             CONFERINDO.set(Boolean.TRUE);
             try {
                 for (Map.Entry<String, String> e : TEXTOS.entrySet()) {
-                    String texto = (String) ler.invoke(null, e.getKey());
-                    if (!e.getValue().equals(hash(texto))) {
-                        desligar("shader do Viewpoint ja alterado por outro mod (" + e.getKey() + ")");
+                    String lido = hash((String) ler.invoke(null, e.getKey()));
+                    if (!e.getValue().equals(lido)) {
+                        desligar(shaderDiferente(e.getKey(), lido, e.getValue()));
                         return false;
                     }
                 }
@@ -492,7 +507,8 @@ public final class GoreCamada3D {
                 CONFERINDO.set(Boolean.FALSE);
             }
             estado = 1;
-            System.out.println("[SMB GORE] camada 3D conferida: Viewpoint " + lida + ", " + TEXTOS.size() + " shaders de modelo intactos");
+            System.out.println("[SMB GORE] camada 3D conferida por conteudo: Viewpoint " + lida + " (versao so para o registro), "
+                    + GoreViewpointConferido.CLASSES.size() + " classes e " + TEXTOS.size() + " shaders de modelo iguais aos conferidos");
             return true;
         } catch (ClassNotFoundException erro) {
             estado = -2;
@@ -520,8 +536,9 @@ public final class GoreCamada3D {
             return texto;
         }
         try {
-            if (!TEXTOS.get(nome).equals(hash(texto))) {
-                desligar("shader do Viewpoint ja alterado por outro mod (" + nome + ")");
+            String lido = hash(texto);
+            if (!TEXTOS.get(nome).equals(lido)) {
+                desligar(shaderDiferente(nome, lido, TEXTOS.get(nome)));
                 return texto;
             }
             String novo = editar(nome, texto);

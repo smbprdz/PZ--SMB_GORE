@@ -61,6 +61,11 @@
 		<m_Time>Start</m_Time>
 		<m_ParameterValue>CorpseDragging</m_ParameterValue>
 	</m_Events>
+	<m_Events x_name="b6ba05d8-8663-4712-a782-ed4940482b17">
+		<m_EventName>FlagWhileAlive</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>isDraggingCorpse</m_ParameterValue>
+	</m_Events>
 	<m_SubStateBoneWeights>
 		<boneName>Bip01_Spine1</boneName>
 	</m_SubStateBoneWeights>

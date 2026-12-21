@@ -2376,6 +2376,7 @@ public final class GoreCorteLivre {
     private static final Map<String, String> MALHAS = new ConcurrentSkipListMap<>();
     private static final Map<Integer, Locais> LOCAIS = new ConcurrentHashMap<>();
     private static final int CONJUNTOS_POR_MALHA = 256;
+    private static final Conjunto FORA_DO_PEDACO = foraDoPedaco();
     private static volatile long conjuntosDescartados;
     private static volatile long vagasCheias;
     private static final Map<Object, Object[]> GEOMETRIAS = Collections.synchronizedMap(new java.util.WeakHashMap<>());
@@ -2407,6 +2408,7 @@ public final class GoreCorteLivre {
     private static volatile long comCelula;
     private static volatile long comPedido;
     private static volatile long semPlano;
+    private static volatile long malhasForaDoPedaco;
     private static volatile long falhas;
     private static volatile long marcados;
     private static volatile long avisosEnviados;
@@ -2439,7 +2441,7 @@ public final class GoreCorteLivre {
     }
 
     record Conjunto(List<Plano> planos, FloatBuffer ossos, FloatBuffer bind, boolean parte, FloatBuffer corte, FloatBuffer centro,
-            FloatBuffer ossoA, FloatBuffer ossoB, FloatBuffer perfil, FloatBuffer rasgo) {
+            FloatBuffer ossoA, FloatBuffer ossoB, FloatBuffer perfil, FloatBuffer rasgo, boolean foraDoPedaco) {
     }
 
     private record Lido(List<String> marcas, boolean feminino, List<Pedido> pedidos) {
@@ -2501,22 +2503,22 @@ public final class GoreCorteLivre {
                 + " atlas_cadaver_desenhos=" + atlasDoCadaver + " atlas_dono_antigo_divergente=" + atlasDivergentes + " " + GoreCorpo.contagem()
                 + " quadros_com_ferida=" + quadrosComFerida
                 + " corte_livre_chamadas=" + chamadas + " corte_livre_com_pedido=" + comPedido + " corte_livre_sem_plano="
-                + semPlano + " corte_livre_vagas_cheias=" + vagasCheias + " corte_livre_sem_pele=" + semPele + " corte_livre_falhas=" + falhas
+                + semPlano + " corte_livre_malhas_fora_do_pedaco=" + malhasForaDoPedaco + " corte_livre_vagas_cheias=" + vagasCheias + " corte_livre_sem_pele=" + semPele + " corte_livre_falhas=" + falhas
                 + " corte_livre_malhas=" + MALHAS.toString().replace(" ", "")
                 + " " + GoreMalha.contagem()
                 + (ultimoPlano.isEmpty() ? "" : " corte_livre_plano=" + ultimoPlano)
                 + (ultimaFalha.isEmpty() ? "" : " corte_livre_ultima_falha=" + ultimaFalha);
     }
 
-    static final String JANELA_DO_SHADER = "UI_SMB_GORE_CorteForaDoShader";
-
     public static String shader(String codigo, String arquivo) {
-        if (codigo == null || arquivo == null) {
+        if (codigo == null || arquivo == null || GoreOpenGL.abaixoDa33() || GoreCorteVisivel.voltarAoShaderDoJogo()) {
             return codigo;
         }
         try {
-            String nome = arquivo.replace('\\', '/');
-            nome = nome.substring(nome.lastIndexOf('/') + 1).toLowerCase(Locale.ROOT);
+            String nome = doJogo(arquivo);
+            if (nome == null) {
+                return codigo;
+            }
             String novo = switch (nome) {
                 case "basiceffect.vert" -> injetar(codigo, VERTICE_DECLARA, "", VERTICE_CORPO);
                 case "basiceffect_static.vert" -> injetar(codigo, ESTATICO_DECLARA, "", ESTATICO_CORPO);
@@ -2530,11 +2532,18 @@ public final class GoreCorteLivre {
             return novo;
         } catch (Throwable erro) {
             contar(erro);
-            GoreRegistro.janela(JANELA_DO_SHADER);
-            GoreRegistro.avisarUmaVez("corte_shader:" + arquivo, "corte nao entrou no shader " + arquivo + " (" + GoreRegistro.motivo(erro)
-                    + "); com este shader os cortes e as feridas nao aparecem");
+            GoreCorteVisivel.shaderRecusado("o desenho do corte nao entrou no shader " + arquivo + " (edicao do texto: " + GoreRegistro.motivo(erro) + ")");
             return codigo;
         }
+    }
+
+    static String doJogo(String arquivo) {
+        String caminho = arquivo.replace('\\', '/').toLowerCase(Locale.ROOT);
+        return switch (caminho) {
+            case "media/shaders/basiceffect.vert", "media/shaders/basiceffect_static.vert", "media/shaders/basiceffect.frag" ->
+                    caminho.substring(caminho.lastIndexOf('/') + 1);
+            default -> null;
+        };
     }
 
     static String injetar(String codigo, String declaracao, String comeco, String fim) {
@@ -3105,9 +3114,9 @@ public final class GoreCorteLivre {
                     return;
                 }
                 GoreTextura.aquecer();
-                boolean tampa = malhaDoGore(desenho);
-                List<Pedido> pedidos = tampa ? List.of() : pedidosDoPersonagem;
-                Object dono = tampa ? null : donoDoPersonagem;
+                boolean semCorte = malhaDoGore(desenho) || !GoreCorteVisivel.podeDesenhar();
+                List<Pedido> pedidos = semCorte ? List.of() : pedidosDoPersonagem;
+                Object dono = semCorte ? null : donoDoPersonagem;
                 int programa = shader.getShaderProgram().getShaderID();
                 Locais locais = LOCAIS.computeIfAbsent(programa, Locais::new);
                 if (locais.estado < 0 || locais.corte < 0 || locais.ossos < 0 || locais.bind < 0 || locais.centro < 0) {
@@ -3135,9 +3144,9 @@ public final class GoreCorteLivre {
                     medirTampa(dados, esqueleto, desenho, dono, pedidos, conjunto);
                 }
                 boolean naTextura = GoreTextura.naTextura(dono, pedidos);
-                int feridas = conjunto == null && GoreFeridaVisivel.de(dono).isEmpty() ? 0
+                int feridas = conjunto == null && GoreFeridaVisivel.de(dono).isEmpty() || conjunto != null && conjunto.foraDoPedaco() ? 0
                         : subirFeridas(locais, dono, desenho, esqueleto, naTextura);
-                FloatBuffer celulas = tampa || desenho == null || desenho.mesh == null ? null
+                FloatBuffer celulas = semCorte || desenho == null || desenho.mesh == null ? null
                         : GorePreFratura.ficha(GorePreFratura.doCorpo(dono), desenho.mesh.skinningData);
                 if (conjunto == null && feridas == 0 && celulas == null) {
                     if (!locais.zerado) {
@@ -3757,8 +3766,14 @@ public final class GoreCorteLivre {
             }
         }
         bind.position(0);
-        if (vaga == 0) {
+        boolean doPedaco = pedidos.size() == 1 && pedidos.get(0).parte();
+        boolean semMembro = vaga == 0;
+        if (semMembro && !doPedaco) {
             return null;
+        }
+        if (semMembro) {
+            malhasForaDoPedaco++;
+            return FORA_DO_PEDACO;
         }
         FloatBuffer corte = BufferUtils.createFloatBuffer(CORTES_MAX * 4);
         FloatBuffer centro = BufferUtils.createFloatBuffer(CORTES_MAX * 4);
@@ -3779,8 +3794,19 @@ public final class GoreCorteLivre {
                 perfil.put(c * GoreMalha.PERFIL + k, p == null || p.perfil() == null ? 0.0f : p.perfil()[k]);
             }
         }
-        return new Conjunto(List.copyOf(planos), ossos, bind, pedidos.size() == 1 && pedidos.get(0).parte(), corte, centro, ossoA,
-                ossoB, perfil, rasgo);
+        return new Conjunto(List.copyOf(planos), ossos, bind, doPedaco, corte, centro, ossoA, ossoB, perfil, rasgo, false);
+    }
+
+    static Conjunto foraDoPedaco() {
+        FloatBuffer centro = BufferUtils.createFloatBuffer(CORTES_MAX * 4);
+        for (int c = 0; c < CORTES_MAX; c++) {
+            centro.put(c * 4 + 3, -1.0f);
+        }
+        Plano plano = new Plano(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1, new float[8], Set.of(), "fora_do_pedaco", null);
+        return new Conjunto(List.of(plano), BufferUtils.createFloatBuffer(OSSOS), BufferUtils.createFloatBuffer(VAGAS * 16), true,
+                BufferUtils.createFloatBuffer(CORTES_MAX * 4), centro, BufferUtils.createFloatBuffer(CORTES_MAX * 4),
+                BufferUtils.createFloatBuffer(CORTES_MAX * 4), BufferUtils.createFloatBuffer(CORTES_MAX * GoreMalha.PERFIL),
+                BufferUtils.createFloatBuffer(RASGO), true);
     }
 
     static int varianteDaBorda(long semente) {

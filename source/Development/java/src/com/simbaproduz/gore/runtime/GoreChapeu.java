@@ -57,6 +57,8 @@ public final class GoreChapeu {
     private static final Set<IsoZombie> JA_CAIU = Collections.newSetFromMap(Collections.synchronizedMap(new WeakHashMap<>()));
     private static final Map<IsoGameCharacter, Object[]> NA_TROCA = Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<Object, Object[]> NO_AR = Collections.synchronizedMap(new WeakHashMap<>());
+    private static final Set<InventoryItem> CAINDO = Collections.newSetFromMap(Collections.synchronizedMap(new WeakHashMap<>()));
+    private static final Map<IsoZombie, ItemVisual> NA_HORA = Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<Integer, Object[]> CHAPEUS = Collections.synchronizedMap(new java.util.HashMap<>());
     private static final Map<Integer, Object[]> ESPERANDO_ORIGEM = Collections.synchronizedMap(new java.util.HashMap<>());
     private static final Map<IsoGameCharacter, Object[]> AGUARDANDO_PLANO = Collections.synchronizedMap(new WeakHashMap<>());
@@ -64,6 +66,7 @@ public final class GoreChapeu {
     private static Field campoDoTimer;
     private static Method largar;
     private static volatile long caem;
+    private static volatile long soltosNaHora;
     private static volatile long ficaram;
     private static volatile long segundos;
     private static volatile long comCabeca;
@@ -105,7 +108,7 @@ public final class GoreChapeu {
     }
 
     static String contagem() {
-        return "chapeu_caem=" + caem + " chapeu_ficaram_na_cabeca=" + ficaram + " chapeu_segundo_recusado=" + segundos + " chapeu_com_a_cabeca="
+        return "chapeu_caem=" + caem + " chapeu_soltos_na_hora=" + soltosNaHora + " chapeu_ficaram_na_cabeca=" + ficaram + " chapeu_segundo_recusado=" + segundos + " chapeu_com_a_cabeca="
                 + comCabeca + " chapeu_sem_cabeca=" + semCabeca + " chapeu_planos=" + planejados + " chapeu_enviados=" + enviados + " chapeu_recebidos="
                 + recebidos + " chapeu_soltos_na_troca=" + soltosNaTroca + " chapeu_soltos_sem_troca=" + soltosSemTroca + " chapeu_soltos_sem_zumbi="
                 + soltosSemZumbi + " chapeu_sem_visual=" + semVisual + " chapeu_vanilla_quadros=" + vanillaQuadros + " chapeu_amostras=" + amostras + " chapeu_quadros_medidos=" + quadrosMedidos
@@ -131,6 +134,23 @@ public final class GoreChapeu {
         JA_CAIU.remove(zumbi);
         NA_TROCA.remove(zumbi);
         AGUARDANDO_PLANO.remove(zumbi);
+        NA_HORA.remove(zumbi);
+    }
+
+    static void tiradoNaHora(IsoZombie zumbi, ItemVisual visual) {
+        if (zumbi != null && visual != null) {
+            NA_HORA.put(zumbi, visual);
+        }
+    }
+
+    public static void soltarAntesDoCadaver(Object personagem) {
+        try {
+            if (!GameClient.client && personagem instanceof IsoGameCharacter p) {
+                naTroca(p);
+            }
+        } catch (Throwable erro) {
+            falhar(erro);
+        }
     }
 
     static boolean fica(boolean preso, boolean cabecaInteira) {
@@ -221,6 +241,11 @@ public final class GoreChapeu {
             caem++;
             GoreVisual.mudar(zumbi, GoreVisual.EVENTO_CHAPEU, null, zumbi::onWornItemsChanged);
             GoreVisual.trocar(zumbi, GoreVisual.EVENTO_CHAPEU);
+            try {
+                GoreSemSaque.paraOChao(zumbi, item);
+            } catch (Throwable erro) {
+                falhar(erro);
+            }
             return true;
         } catch (Throwable erro) {
             falhar(erro);
@@ -250,6 +275,10 @@ public final class GoreChapeu {
         } catch (Throwable erro) {
             falhar(erro);
         }
+    }
+
+    static boolean existe(InventoryItem item) {
+        return item != null && (item.getWorldItem() != null || CAINDO.contains(item));
     }
 
     static boolean adiar(boolean servidor, boolean eventoAberto) {
@@ -333,6 +362,14 @@ public final class GoreChapeu {
                 enviados++;
             } else {
                 esperarATroca(zumbi, plano, item, lx, ly, andar, GoreRede.chave(zumbi), SOLO, texto, System.currentTimeMillis(), item.getID(), -1, emTexto(v));
+                ItemVisual naHora = NA_HORA.remove(zumbi);
+                if (naHora != null) {
+                    soltosNaHora++;
+                    naTroca(zumbi);
+                    if (existe(item)) {
+                        GoreCorte.tirarVisualNaHora(zumbi, naHora);
+                    }
+                }
             }
             if (GoreRegistro.ligado()) {
                 GoreRegistro.anotar("srv_chapeu_plano", "z=" + zumbi.getOnlineID() + "|zumbi_em=" + emMetros(zumbi.getX(), zumbi.getY()) + "|item="
@@ -1129,6 +1166,7 @@ public final class GoreChapeu {
             }
             IsoFallingClothing caindo = new IsoFallingClothing(celula, plano.sx() + erro[0], plano.sy() + erro[1],
                     (plano.sz() + erro[2]) / GoreBalistica.ANDAR, 0.0f, 0.0f, item);
+            CAINDO.add(item);
             caindo.targetX = (Float) espera[2];
             caindo.targetY = (Float) espera[3];
             caindo.targetZ = (Float) espera[4];

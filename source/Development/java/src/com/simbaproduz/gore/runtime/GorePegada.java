@@ -1344,9 +1344,12 @@ public final class GorePegada {
         if (!GoreSangue.sangueLigado()) {
             return;
         }
-        j.addBlood(PARTE[lado], false, false, false);
+        boolean muda = GoreSangueNaRoupa.muda(j, PARTE[lado]);
+        if (muda) {
+            j.addBlood(PARTE[lado], false, false, false);
+        }
         e.visto[lado] = visivelDoPe(j, lado);
-        if (GameServer.server) {
+        if (muda && GameServer.server) {
             synchronized (SINCRONIA) {
                 long[] s = SINCRONIA.get(j);
                 if (s == null) {

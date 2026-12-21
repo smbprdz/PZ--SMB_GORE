@@ -15,6 +15,8 @@ local SMB_GORE_VIGIA_PZOPT = "pzopt" -- Origem reconhecida pelo nome de quem cha
 local SMB_GORE_VIGIA_VIEWPOINT = "viewpoint" -- Origem do corte desenhado pela camera 3D do Viewpoint sem o SMB GORE 3D; ganha o texto que pede a camada.
 local SMB_GORE_VIGIA_CAMADA = "camada" -- Origem do corte no 3D com a camada desligada; a janela da propria camada ja explicou, o vigia fica calado.
 local SMB_GORE_VigiaAvisado = false -- Se o aviso de efeito que nao aparece ja saiu nesta sessao.
+local SMB_GORE_MOD_ID = "SMB_GORE" -- Mod ID que o jogo usa para achar a pasta do mod em mod_storage (42.23); na 42.22.2 o arquivo fica em Zomboid/Lua.
+local SMB_GORE_UMA_VEZ = {UI_SMB_GORE_OpenGL = "SMB_GORE_janela_opengl.txt"} -- Janela de condicao permanente deste computador: aparece uma vez so; o arquivo guarda que ja apareceu.
 
 function smbGoreClienteDoServidor(modulo, comando, args)
     if modulo ~= SMB_GORE_MODULO or args == nil then
@@ -53,8 +55,72 @@ function smbGoreClienteFalhas()
     return true
 end
 
+function smbGoreClienteLoja()
+    if type(getModStorage) ~= "function" then
+        return nil
+    end
+    local ok, loja = pcall(getModStorage, SMB_GORE_MOD_ID)
+    if not ok or loja == nil or type(loja.reader) ~= "function" or type(loja.writer) ~= "function" then
+        return nil
+    end
+    return loja
+end
+
+function smbGoreClienteAbrir(loja, comLoja, semLoja, ...)
+    if loja ~= nil then
+        local ok, aberto = pcall(loja[comLoja], loja, ...)
+        return ok and aberto or nil, "mod_storage"
+    end
+    if type(semLoja) ~= "function" then
+        return nil, "nenhum"
+    end
+    local ok, aberto = pcall(semLoja, ...)
+    return ok and aberto or nil, "lua"
+end
+
+function smbGoreClienteJaMostrada(arquivo)
+    local loja = smbGoreClienteLoja()
+    local leitor
+    if loja ~= nil then
+        leitor = smbGoreClienteAbrir(loja, "reader", nil, arquivo)
+    else
+        leitor = smbGoreClienteAbrir(nil, "reader", getFileReader, arquivo, false)
+    end
+    if leitor == nil or type(leitor.readLine) ~= "function" or type(leitor.close) ~= "function" then
+        return false
+    end
+    local lido, linha = pcall(leitor.readLine, leitor)
+    pcall(leitor.close, leitor)
+    return lido and linha == "mostrada"
+end
+
+function smbGoreClienteMarcarMostrada(arquivo)
+    local loja = smbGoreClienteLoja()
+    local escritor, onde
+    if loja ~= nil then
+        escritor, onde = smbGoreClienteAbrir(loja, "writer", nil, arquivo)
+    else
+        escritor, onde = smbGoreClienteAbrir(nil, "writer", getFileWriter, arquivo, true, false)
+    end
+    if escritor == nil or type(escritor.write) ~= "function" or type(escritor.close) ~= "function" then
+        return false, onde
+    end
+    local gravou = pcall(escritor.write, escritor, "mostrada")
+    pcall(escritor.close, escritor)
+    return gravou, onde
+end
+
 function smbGoreClienteJanelaDeFalha(chave)
+    local arquivo = SMB_GORE_UMA_VEZ[chave]
+    if arquivo ~= nil and smbGoreClienteJaMostrada(arquivo) then
+        print("SMB_GORE janela=" .. chave .. " ja_mostrada_neste_computador")
+        return nil
+    end
     print("SMB_GORE janela=" .. chave)
+    if arquivo ~= nil then
+        local gravou, onde = smbGoreClienteMarcarMostrada(arquivo)
+        print("SMB_GORE janela_guardada=" .. tostring(gravou) .. " em=" .. tostring(onde))
+    end
     return smbGoreClienteJanelaDoAviso(getText(chave))
 end
 
@@ -108,6 +174,9 @@ function smbGoreClienteGotas()
 end
 
 function smbGoreClienteAgarrar(player, worldobjects, subMenuGrab, corpse)
+    if corpse ~= nil and type(smbGorePedacoEscondido) == "function" and smbGorePedacoEscondido(corpse) then
+        return nil
+    end
     local antes = subMenuGrab.numOptions
     local resposta = SMB_GORE_AgarrarVanilla(player, worldobjects, subMenuGrab, corpse)
     local item = corpse ~= nil and smbGoreItemDaParte(corpse) or nil

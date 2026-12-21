@@ -15,6 +15,14 @@ public final class GoreIdentidade {
     }
 
     public static void reciclado(Object objeto) {
+        if (objeto instanceof IsoZombie velho) {
+            try {
+                GoreSemSaque.esquecer(velho);
+                GoreChapeu.esquecer(velho);
+            } catch (Throwable erro) {
+                falhas++;
+            }
+        }
         if (!GoreChave.ligado() || !(objeto instanceof IsoZombie zumbi)) {
             return;
         }

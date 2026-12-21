@@ -26,6 +26,10 @@ function smbGoreChaoCorpoDoItem(item)
     return nil
 end
 
+function smbGoreChaoEscondido(corpo)
+    return type(smbGorePedacoEscondido) == "function" and smbGorePedacoEscondido(corpo) == true
+end
+
 function smbGoreChaoAlcanca(jogador, daqui, casa)
     if casa == nil or casa ~= daqui and daqui ~= nil and not daqui:canReachTo(casa) then
         return false
@@ -38,7 +42,7 @@ function smbGoreChaoDaCasa(casa, chao, antes, itens, corpos)
     for i = 0, objetos:size() - 1 do
         local corpo = objetos:get(i)
         local tipo = nil
-        if instanceof(corpo, "IsoDeadBody") and corpo:getContainer() == nil and not corpo:isAnimal() then
+        if instanceof(corpo, "IsoDeadBody") and corpo:getContainer() == nil and not corpo:isAnimal() and not smbGoreChaoEscondido(corpo) then
             tipo = smbGoreItemDaParte(corpo)
         end
         local item = tipo ~= nil and antes[corpo] or nil

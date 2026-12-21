@@ -22,6 +22,8 @@ public final class GoreOpcoes {
     private static volatile int forcaDoCorte = FORCA_PADRAO;
     private static volatile int quantidadeDeManchas = MANCHAS_PADRAO;
     private static volatile float volumeDoBaque = 1.0f;
+    private static volatile boolean desmembramentoPedido = true;
+    private static volatile boolean aplicado;
 
     private GoreOpcoes() {
     }
@@ -35,18 +37,31 @@ public final class GoreOpcoes {
     }
 
     static void aplicar(boolean comQuedas, boolean comDesmembramento, boolean comSangue, boolean comReacao) {
+        boolean comCortes = cortesNesteComputador(comDesmembramento, GoreRede.solo(), !GoreCorteVisivel.podeDesenhar());
+        desmembramentoPedido = comDesmembramento;
+        aplicado = true;
         quedas = comQuedas;
-        desmembramento = comDesmembramento;
+        desmembramento = comCortes;
         sangue = comSangue;
         reacao = comReacao;
         GoreGolpe.ligarQuedaAnimada(comQuedas);
-        GoreCorte.desligar(!comDesmembramento);
-        GorePendurado.ligar(comDesmembramento && membros);
-        GoreTextura.ligado = comDesmembramento;
+        GoreCorte.desligar(!comCortes);
+        GorePendurado.ligar(comCortes && membros);
+        GoreTextura.ligado = comCortes;
         GoreSangue.desligar(!comSangue);
         GoreManchas.ligar(comSangue);
         GoreGotas.ligar(comSangue);
         GoreImpacto.ligar(comReacao);
+    }
+
+    static boolean cortesNesteComputador(boolean comDesmembramento, boolean solo, boolean semDesenhoDoCorte) {
+        return comDesmembramento && !(solo && semDesenhoDoCorte);
+    }
+
+    static void conferirCortes() {
+        if (aplicado && cortesNesteComputador(desmembramentoPedido, GoreRede.solo(), !GoreCorteVisivel.podeDesenhar()) != desmembramento) {
+            aplicar(quedas, desmembramentoPedido, sangue, reacao);
+        }
     }
 
     static void aplicarSandbox(KahluaTable t) {

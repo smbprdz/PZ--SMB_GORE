@@ -39,8 +39,8 @@ ZOMBIEBUDDY_PIN = "EB79B9876332010733A8E0D7CE4FE0377846059A9E28859029E2A0FB449F6
 VIEWPOINT_PIN = "8D0D5A73227D3BA0724CAB076F621435EBAED8ED2C73BFAF7D32A90B0A249E1F"
 DATE_3D = "2026-11-16T00:00:00Z"
 PATCHES_3D = 19
-PATCHES = 126
-VERSAO = "0.3.3"
+PATCHES = 131
+VERSAO = "0.3.4"
 DATE = "2026-07-28T00:00:00Z"
 FORBIDDEN = [b"java/lang/instrument", b"Instrumentation", b"ClassFileTransformer", b"g_instrumentation", b"retransformClasses",
              b"redefineClasses", b"addTransformer", b"java/lang/classfile", b"objectweb/asm", b"ClassWriter", b"smbruntime"]

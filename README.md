@@ -58,9 +58,10 @@ like in the base game.
 
 - **Dedicated server:** install ZombieBuddy on the server as well (on Linux it is a `-javaagent` launch option, see its
   guide) and add `ZombieBuddy` and `SMB_GORE` to the mod list. Every player needs the same mods.
-- **Host button:** ZombieBuddy does not run Java mods on the server started by the in-game **Host** button yet. In that
-  case the game shows a short message and zombies fall and bleed like in the base game. Solo and dedicated servers work
-  normally.
+- **Host button:** the game starts the Host server without ZombieBuddy. SMB GORE adds the ZombieBuddy you already use
+  to that server, with only the SMB approvals you already made; Java mods by other authors do not run there. If it
+  cannot do that safely, the server starts the way it always did, the game shows a short message and zombies fall and
+  bleed like in the base game.
 - `SMB_GORE3D` runs only on the player's PC (`media/java/client/`). Turn it on in the main menu before joining.
 
 ## How the Java part works
@@ -190,7 +191,7 @@ not run the drawing code.
 
 ## Known limits
 
-- The **Host** button does not run the GORE server side yet (see Multiplayer above).
+- With the **Host** button, only the SMB Java mods you already approved run on that server (see Multiplayer above).
 - Other gore, blood or ragdoll mods conflict with it.
 - Running zombies over with a car is off by default in Sandbox.
 - Tested on Project Zomboid **42.22.2** and **42.23** with ZombieBuddy **2.3.4**, and SMB GORE 3D with Viewpoint **0.1.7** and the Viewpoint update for 42.23.

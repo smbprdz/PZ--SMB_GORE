@@ -62,14 +62,7 @@ public final class GoreCorpo {
     static void fotografar(AnimatedModel animado) {
         try {
             Object dono = donoDoModelo(animado);
-            if (estadoPrincipal == null) {
-                MethodHandles.Lookup dentro = MethodHandles.privateLookupIn(AnimatedModel.class, MethodHandles.lookup());
-                Class<?> estado = Class.forName(AnimatedModel.class.getName() + "$StateInfo");
-                MethodHandles.Lookup doEstado = MethodHandles.privateLookupIn(estado, MethodHandles.lookup());
-                dadosDoEstado = doEstado.findGetter(estado, "instData", java.util.ArrayList.class);
-                prontosDoEstado = doEstado.findGetter(estado, "readyData", java.util.ArrayList.class);
-                estadoPrincipal = dentro.findVirtual(AnimatedModel.class, "stateInfoMain", MethodType.methodType(estado));
-            }
+            abrirEstado();
             Object estado = estadoPrincipal.invoke(animado);
             Foto foto = dono instanceof IsoDeadBody ? new Foto(dono, animado.getHumanVisual()) : null;
             for (Object dados : (List<?>) dadosDoEstado.invoke(estado)) {
@@ -84,6 +77,24 @@ public final class GoreCorpo {
         } catch (Throwable erro) {
             fotoFalhas++;
         }
+    }
+
+    private static void abrirEstado() throws ReflectiveOperationException {
+        if (estadoPrincipal != null) {
+            return;
+        }
+        MethodHandles.Lookup dentro = MethodHandles.privateLookupIn(AnimatedModel.class, MethodHandles.lookup());
+        Class<?> estado = Class.forName(AnimatedModel.class.getName() + "$StateInfo");
+        MethodHandles.Lookup doEstado = MethodHandles.privateLookupIn(estado, MethodHandles.lookup());
+        dadosDoEstado = doEstado.findGetter(estado, "instData", java.util.ArrayList.class);
+        prontosDoEstado = doEstado.findGetter(estado, "readyData", java.util.ArrayList.class);
+        estadoPrincipal = dentro.findVirtual(AnimatedModel.class, "stateInfoMain", MethodType.methodType(estado));
+    }
+
+    static List<?> dadosDoQuadro(AnimatedModel animado) throws Throwable {
+        abrirEstado();
+        Object estado = estadoPrincipal.invoke(animado);
+        return (List<?>) dadosDoEstado.invoke(estado);
     }
 
     static void guardar(Object dados, Foto foto) {
@@ -106,6 +117,14 @@ public final class GoreCorpo {
         if (jogador != null && modelo instanceof AnimatedModel animado) {
             MODELOS.put(jogador, animado);
         }
+    }
+
+    public static boolean vinculado(Object modelo, Object jogador) {
+        return MODELOS.get(jogador) == modelo;
+    }
+
+    static AnimatedModel modelo(AnimationPlayer jogador) {
+        return MODELOS.get(jogador);
     }
 
     public static void soltar(AnimationPlayer jogador) {

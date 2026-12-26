@@ -6,11 +6,11 @@ import me.zed_0xff.zombie_buddy.Patch;
 public final class GorePatchForaDoMundo {
     @Patch.OnEnter
     public static void entrar(@Patch.This Object corpo) {
-        GoreEncaixe.mundoEntra(corpo);
+        GoreEncaixe.foraDoMundoEntra(corpo);
     }
 
     @Patch.OnExit(onThrowable = Throwable.class)
     public static void sair(@Patch.This Object corpo) {
-        GoreEncaixe.mundoSai();
+        GoreEncaixe.foraDoMundoSai(corpo);
     }
 }

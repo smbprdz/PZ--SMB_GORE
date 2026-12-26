@@ -54,27 +54,27 @@ public final class GoreCamada3D {
     static final int REGISTRO_DO_VIEWPOINT = 17;
     static final int ESTADO = 0;
     static final int CORTE = 1;
-    static final int CENTRO = 5;
-    static final int OSSO_A = 9;
-    static final int OSSO_B = 13;
-    static final int PERFIL = 17;
-    static final int OSSOS = 33;
-    static final int BIND = 48;
-    static final int FERIDAS = 144;
-    static final int FERIDA = 145;
-    static final int FERIDA_DIR = 157;
-    static final int FERIDA_INFO = 169;
-    static final int FERIDA_EIXO = 181;
-    static final int FERIDA_FORMA = 193;
-    static final int CELULA = 205;
+    static final int CENTRO = CORTE + GoreCorteLivre.CORTES_MAX;
+    static final int OSSO_A = CENTRO + GoreCorteLivre.CORTES_MAX;
+    static final int OSSO_B = OSSO_A + GoreCorteLivre.CORTES_MAX;
+    static final int PERFIL = OSSO_B + GoreCorteLivre.CORTES_MAX;
+    static final int OSSOS = PERFIL + GoreCorteLivre.CORTES_MAX * GoreMalha.PERFIL / 4;
+    static final int BIND = OSSOS + 15;
+    static final int FERIDAS = BIND + GoreCorteLivre.VAGAS * 4;
+    static final int FERIDA = FERIDAS + 1;
+    static final int FERIDA_DIR = FERIDA + 12;
+    static final int FERIDA_INFO = FERIDA_DIR + 12;
+    static final int FERIDA_EIXO = FERIDA_INFO + 12;
+    static final int FERIDA_FORMA = FERIDA_EIXO + 12;
+    static final int CELULA = FERIDA_FORMA + 12;
     static final int RAIO = CELULA + GorePreFratura.TEXELS;
-    static final int RASGO = RAIO + 1;
+    static final int RASGO = RAIO + (GoreCorteLivre.CORTES_MAX + 3) / 4;
     static final int TEXELS = RASGO + GoreCorteLivre.RASGO / 4;
     static final String ACESSO_VERTICE = "uniform samplerBuffer uGoreFicha;\nuniform int uGoreLigado;\n"
-            + GoreCorteLivre.VARIAVEIS.replace("float smb", "out float smb").replace("vec3 smb", "out vec3 smb")
+            + GoreCorteLivre.VARIAVEIS.replace("float smb", "out float smb").replace("vec2 smb", "out vec2 smb").replace("vec3 smb", "out vec3 smb")
                     .replace("vec4 smb", "out vec4 smb")
-            + "flat out int smbFicha;\nflat out int smbDesenho;\nflat out int smbPaleta;\nint smbBase = 0;\n\n"
-            + "float smbRaio(int c)\n{\n\treturn texelFetch(uGoreFicha, smbBase + " + RAIO + ")[c];\n}\n\n"
+            + GoreCorteLivre.SOLTAS + GoreCorteLivre.EMPACOTAR + "flat out int smbFicha;\nflat out int smbDesenho;\nflat out int smbPaleta;\nint smbBase = 0;\n\n"
+            + "float smbRaio(int c)\n{\n\treturn texelFetch(uGoreFicha, smbBase + " + RAIO + " + c / 4)[c - (c / 4) * 4];\n}\n\n"
             + "vec4 smbEstado()\n{\n\treturn texelFetch(uGoreFicha, smbBase + " + ESTADO + ");\n}\n\n"
             + "vec4 smbFeridas()\n{\n\treturn texelFetch(uGoreFicha, smbBase + " + FERIDAS + ");\n}\n\n"
             + "vec4 smbCorte(int c)\n{\n\treturn texelFetch(uGoreFicha, smbBase + " + CORTE + " + c);\n}\n\n"
@@ -91,9 +91,9 @@ public final class GoreCamada3D {
     static final String VERTICE = MARCA + ACESSO_VERTICE
             + "vec4 smbGoreVertice(int desenho, int paleta, mat4 modelo, vec4 smbP)\n{\n"
             + "\tsmbDesenho = desenho;\n\tsmbPaleta = paleta;\n"
-            + "\tsmbLado = 0.0;\n\tsmbMembro = 0.0;\n\tsmbAtivo = 0.0;\n\tsmbCorpo = 0.0;\n\tsmbCorteN = 0.0;\n\tsmbPos = aPos;\n"
+            + "\tsmbLado = 0.0;\n\tsmbMembro = 0.0;\n\tsmbAtivo = 0.0;\n\tsmbCorpo = 0.0;\n\tsmbCorteN = 0.0;\n\tsmbPos = aPos;\n" + GoreCorteLivre.LADOS_ZERADOS
             + "\tsmbOlho = vec4(0.0, 0.0, 1.0, 0.0);\n\tsmbNormal = vec3(0.0, 1.0, 0.0);\n\tsmbFicha = -1;\n"
-            + "\tsmbTangente = vec3(1.0, 0.0, 0.0);\n\tsmbBitangente = vec3(0.0, 0.0, 1.0);\n\tsmbVista = vec3(0.0, 0.0, 1.0);\n"
+            + "\tsmbTangente = vec3(1.0, 0.0, 0.0);\n\tsmbBitangente = vec3(0.0, 0.0, 1.0);\n\tsmbVista = vec4(0.0, 0.0, 1.0, -1.0);\n"
             + "\tsmbEixoX = vec3(1.0, 0.0, 0.0);\n\tsmbEixoY = vec3(0.0, 1.0, 0.0);\n\tsmbEixoZ = vec3(0.0, 0.0, 1.0);\n"
             + "\tsmbCelVert = -1.0;\n\tsmbCelRegiao = 0.0;\n\tsmbCelPos = aPos;\n"
             + "\tif (uGoreLigado == 0)\n\t\treturn smbP;\n"
@@ -106,7 +106,7 @@ public final class GoreCamada3D {
             + "\t\tmat4 smbM = modelo * transpose(mat4(uPalettes[smbAt], uPalettes[smbAt + 1], "
             + "uPalettes[smbAt + 2], vec4(0.0, 0.0, 0.0, 1.0)));\n"
             + "\t\tsmbOlho = vec4((inverse(smbM) * vec4(uEye, 1.0)).xyz, 1.0);\n"
-            + "\t\tsmbNormal = normalize(mat3(smbM) * smbPlano.xyz) * (smbEstado().y > 0.5 ? -1.0 : 1.0);\n"
+            + "\t\tsmbNormal = normalize(mat3(smbM) * smbPlano.xyz) * (abs(smbEstado().y - 1.0 - smbCorteN) < 0.5 ? -1.0 : 1.0);\n"
             + "\t\tvec3 smbU = normalize(cross(smbPlano.xyz, abs(smbPlano.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(0.0, 0.0, 1.0)));\n"
             + "\t\tsmbTangente = normalize(mat3(smbM) * smbU);\n\t\tsmbBitangente = normalize(mat3(smbM) * cross(smbPlano.xyz, smbU));\n"
             + "\t\tsmbEixoX = normalize(mat3(smbM)[0]);\n\t\tsmbEixoY = normalize(mat3(smbM)[1]);\n\t\tsmbEixoZ = normalize(mat3(smbM)[2]);\n"
@@ -131,8 +131,9 @@ public final class GoreCamada3D {
             + "\t\tsmbOlho = vec4((inverse(smbMF) * vec4(uEye, 1.0)).xyz, 1.0);\n"
             + "\t\tsmbEixoX = normalize(mat3(smbMF)[0]);\n\t\tsmbEixoY = normalize(mat3(smbMF)[1]);\n\t\tsmbEixoZ = normalize(mat3(smbMF)[2]);\n\t}\n\treturn smbP;\n}\n\n";
     static final String ACESSO_FRAGMENTO = "uniform samplerBuffer uGoreFicha;\n"
-            + GoreCorteLivre.VARIAVEIS.replace("float smb", "in float smb").replace("vec3 smb", "in vec3 smb").replace("vec4 smb", "in vec4 smb")
-            + "flat in int smbFicha;\nflat in int smbDesenho;\nflat in int smbPaleta;\nint smbBase = 0;\n\n"
+            + GoreCorteLivre.VARIAVEIS.replace("float smb", "in float smb").replace("vec2 smb", "in vec2 smb").replace("vec3 smb", "in vec3 smb")
+            .replace("vec4 smb", "in vec4 smb")
+            + GoreCorteLivre.SOLTAS + GoreCorteLivre.DESEMPACOTAR + "flat in int smbFicha;\nflat in int smbDesenho;\nflat in int smbPaleta;\nint smbBase = 0;\n\n"
             + BLOCOS_DO_MODELO + "\n"
             + "vec4 smbEstado()\n{\n\treturn texelFetch(uGoreFicha, smbBase + " + ESTADO + ");\n}\n\n"
             + "vec4 smbCorte(int c)\n{\n\treturn texelFetch(uGoreFicha, smbBase + " + CORTE + " + c);\n}\n\n"
@@ -153,18 +154,18 @@ public final class GoreCamada3D {
             + "vec4 smbFeridaEixo(int i)\n{\n\treturn texelFetch(uGoreFicha, smbBase + " + FERIDA_EIXO + " + i);\n}\n\n"
             + "vec4 smbFeridaForma(int i)\n{\n\treturn texelFetch(uGoreFicha, smbBase + " + FERIDA_FORMA + " + i);\n}\n\n"
             + "vec4 smbCelula(int i)\n{\n\treturn texelFetch(uGoreFicha, smbBase + " + CELULA + " + i);\n}\n\n" + GoreCorteLivre.CELULA_FUNCOES;
-    static final String FRAGMENTO = MARCA + ACESSO_FRAGMENTO + GoreCorteLivre.MARCAS + GoreCorteLivre.COMUM_FRAGMENTO
-            + "bool smbGoreTampaSolida()\n{\n\tif (smbFicha < 0 || smbLado <= 0.0)\n\t\treturn false;\n\tsmbBase = smbFicha;\n"
+    static final String FRAGMENTO = MARCA + ACESSO_FRAGMENTO + GoreCorteLivre.SUMIR + GoreCorteLivre.MARCAS + GoreCorteLivre.COMUM_FRAGMENTO
+            + "bool smbGoreTampaSolida()\n{\n\tif (smbFicha < 0 || !smbSumir())\n\t\treturn false;\n\tsmbBase = smbFicha;\n\tsmbDesempacotar();\n"
             + "\tvec4 smbPl = smbCorte(int(smbCorteN + 0.5));\n\treturn abs(dot(smbPos, smbPl.xyz) - smbPl.w) <= 1.0e-4;\n}\n\n"
             + "void smbGoreFragmento(vec3 face, inout vec4 albedo, inout vec3 normal)\n{\n"
             + "\tif (smbFicha < 0)\n\t\treturn;\n"
-            + "\tsmbBase = smbFicha;\n"
+            + "\tsmbBase = smbFicha;\n\tsmbDesempacotar();\n"
             + "\tbool smbFora = !seenFromBehind(normalize(vNormal), face, vPos, uEye);\n"
             + GoreCorteLivre.PEDACO_COMECO
             + "\t\tif (!smbFora)\n\t\t{\n\t\t\talbedo.rgb = smbCarneDoPedaco(smbCelPos);\n\t\t\talbedo.a = roughnessMaterial(smbAspero);\n\t\t\treturn;\n\t\t}\n"
             + GoreCorteLivre.PEDACO_FRENTE
             + "\tsmbModo = smbFeridas().z > 0.5 ? 1.0 : 0.0;\n"
-            + "\tif (smbLado > 0.0)\n\t{\n"
+            + "\tif (smbSumir())\n\t{\n"
             + "\t\tif (smbAtivo < 0.5 || smbCorpo < 0.5 || smbFora && abs(dot(smbPos, smbCorte(int(smbCorteN + 0.5)).xyz) - smbCorte(int(smbCorteN + 0.5)).w) > 1.0e-4)\n\t\t\tdiscard;\n"
             + "\t\tint smbR = smbRolha();\n\t\tif (smbR < 0)\n\t\t\tdiscard;\n"
             + "\t\talbedo.rgb = smbTampaDaMalha(smbR, albedo.rgb);\n\t\tnormal.xyz = smbNormalDaTampa();\n\t\talbedo.a = roughnessMaterial(smbAspero);\n"
@@ -187,15 +188,17 @@ public final class GoreCamada3D {
             + "\tif (smbSangue > 0.05)\n\t\talbedo.a = roughnessMaterial(mix(0.9, 0.22, smbSangue));\n"
             + "\tif (smbMarca.a > 0.05)\n\t\tnormal.xyz = smbNormalDaMarca(normal.xyz);\n"
             + "\tif (smbMarca.a > 0.05 && smbAspero >= 0.0)\n\t\talbedo.a = roughnessMaterial(mix(0.9, smbAspero, smbMarca.a));\n}\n\n";
-    static final String SO_O_CORTE = MARCA + "in float smbLado;\nin float smbCelVert;\nflat in int smbFicha;\n";
-    static final String DESCARTE = "  if (smbFicha >= 0 && (smbLado > 0.0 || smbCelVert > 0.0)) discard;\n";
+    static final String SO_O_CORTE = MARCA + GoreCorteLivre.LADOS.replace("float smb", "in float smb").replace("vec2 smb", "in vec2 smb")
+            .replace("vec3 smb", "in vec3 smb").replace("vec4 smb", "in vec4 smb") + "in vec4 smbPacoteB;\nflat in int smbFicha;\n"
+            + GoreCorteLivre.SUMIR;
+    static final String DESCARTE = "  if (smbFicha >= 0 && (smbSumir() || smbPacoteB.y > 0.0)) discard;\n";
     static final String CHAO = MARCA + "float smbGoreMolhado() {\n"
             + "  return vFamily == FAMILY_DECAL && vTint.g <= 0.0 && vTint.b > 0.0 ? mix(1.0, " + GoreCorChao.RUGOSO_MOLHADO
             + ", clamp(vTint.b / " + GoreCorChao.AZUL_DO_MOLHADO + ", 0.0, 1.0)) : 1.0;\n}\n";
     static final String[][] ANCORAS = {
         {"model.vert", "out vec2 vUv;\n", VERTICE + "out vec2 vUv;\n"},
         {"model.vert", "  vec4 stand = uDraws[record + STAND];\n",
-            "  p = smbGoreVertice(record / RECORD, palette, model, p);\n  vec4 stand = uDraws[record + STAND];\n"},
+            "  p = smbGoreVertice(record / RECORD, palette, model, p);\n  smbEmpacotar();\n  vec4 stand = uDraws[record + STAND];\n"},
         {"model_gbuffer.frag", "#include \"lib/face_side.glsl\"\n", "#include \"lib/face_side.glsl\"\n" + FRAGMENTO},
         {"model_gbuffer.frag", "  if (uWireframe == 0 && cut) discard;\n", "  if (uWireframe == 0 && cut && !smbGoreTampaSolida()) discard;\n"},
         {"model_gbuffer.frag", "  gNormal = gNormalPack(n, vLight.a >= 1.0 ? 1.0 : 0.0);\n",
@@ -332,9 +335,28 @@ public final class GoreCamada3D {
                 + " camada3d_chao_religado=" + f[2] + " camada3d_chao_sem_a_camada_depois=" + f[3];
     }
 
+    static final int[][] LIMITES = {{0x8B4B, 0}, {0x9122, 0}, {0x9123, 0}, {0x9124, 0}, {0x9125, 0}, {0x8B4A, 0}, {0x8B49, 0}, {0x8DDF, 0},
+        {0x8872, 0}, {0x8B4C, 0}, {0x8B4D, 0}, {0x8C29, 0}, {0x8869, 0}, {0x8A30, 0}};
+    static final String[] NOMES_DOS_LIMITES = {"varying_componentes", "vertice_saida_componentes", "geometria_entrada_componentes",
+        "geometria_saida_componentes", "fragmento_entrada_componentes", "vertice_uniformes_componentes", "fragmento_uniformes_componentes",
+        "geometria_uniformes_componentes", "fragmento_texturas", "vertice_texturas", "texturas_no_total", "geometria_texturas", "atributos",
+        "bloco_uniforme_bytes"};
+    private static volatile String limites = "";
+
+    static String limitesDaPlaca() {
+        StringBuilder s = new StringBuilder();
+        s.append("placa=").append(String.valueOf(GL11.glGetString(GL11.GL_RENDERER)).replace(' ', '_'))
+                .append(" glsl=").append(String.valueOf(GL11.glGetString(GL20.GL_SHADING_LANGUAGE_VERSION)).replace(' ', '_'));
+        for (int i = 0; i < LIMITES.length; i++) {
+            int valor = GL11.glGetInteger(LIMITES[i][0]);
+            s.append(' ').append(NOMES_DOS_LIMITES[i]).append('=').append(GL11.glGetError() == GL11.GL_NO_ERROR ? Integer.toString(valor) : "sem_leitura");
+        }
+        return s.toString();
+    }
+
     static String contagem() {
         return "camada3d=" + (estado == 1 ? "ligada" : estado < 0 ? "desligada" : "sem_viewpoint")
-                + (motivo.isEmpty() ? "" : " camada3d_motivo=" + motivo) + " camada3d_chave=" + (chave ? "ligada" : "desligada")
+                + (motivo.isEmpty() ? "" : " camada3d_motivo=" + motivo) + (limites.isEmpty() ? "" : " camada3d_limites=" + limites.replace(' ', ',')) + " camada3d_chave=" + (chave ? "ligada" : "desligada")
                 + " " + releitura() + " camada3d_injetados=" + injetados + " camada3d_quadros=" + quadros
                 + " camada3d_desenhos_com_gore=" + desenhosComGore + " camada3d_pedacos_girados=" + pedacosGirados
                 + " camada3d_programas_com_a_ficha=" + LIGADOS.size() + " camada3d_blocos_vivos=" + blocosVivos + " camada3d_blocos_escritos="
@@ -580,6 +602,8 @@ public final class GoreCamada3D {
             }
             provado = true;
             long inicio = System.nanoTime();
+            limites = limitesDaPlaca();
+            System.out.println("[SMB GORE] limites da placa na camada 3D: " + limites);
             Class<?> shaders = Class.forName("viewpoint.platform.Shaders", false, programa.getClass().getClassLoader());
             Method carregar = shaders.getDeclaredMethod("load", String.class, pacote.getClass());
             carregar.setAccessible(true);
@@ -1260,9 +1284,15 @@ public final class GoreCamada3D {
                         naTextura = GoreTextura.naTextura(dono, pedidos);
                         doDono = BLOCOS.get(dono);
                     }
-                    if (base != null && paleta[i] >= 0 && malha[i] != null && malha[i].skinningData != null
-                            && !(instancia[i] != null && GoreCorteLivre.malhaDoGore(instancia[i].model))) {
-                        Bloco b = bloco(dono, doDono, malha[i], pedidos, base, naTextura);
+                    boolean doGore = GorePeca.doGore(instancia[i]);
+                    boolean superada = doGore && GorePeca.tocoEscondido(instancia[i], pedidos, dono);
+                    if (doGore) {
+                        GoreTocosDesenhados.anotar(dono, instancia[i], !superada);
+                    }
+                    if (base != null && paleta[i] >= 0 && malha[i] != null && malha[i].skinningData != null && (!doGore || superada)) {
+                        Bloco b = bloco(dono, doDono, malha[i], superada ? GoreCorteLivre.FORA_DO_PEDACO
+                                : pedidos.isEmpty() ? null : GoreCorteLivre.conjuntoGuardado(pedidos, malha[i].skinningData, base, malha[i].vb), base,
+                                pintadaNoDesenho(dono, naTextura, instancia[i]));
                         if (b != null) {
                             if (doDono == null) {
                                 doDono = BLOCOS.get(dono);
@@ -1294,8 +1324,11 @@ public final class GoreCamada3D {
         }
     }
 
-    static Bloco bloco(Object dono, List<Bloco> doDono, ModelMesh malha, List<GoreCorteLivre.Pedido> pedidos, SkinningData base, boolean naTextura) {
-        GoreCorteLivre.Conjunto conjunto = pedidos.isEmpty() ? null : GoreCorteLivre.conjuntoGuardado(pedidos, malha.skinningData, base, malha.vb);
+    static boolean pintadaNoDesenho(Object dono, boolean naTextura, ModelInstance peca) {
+        return naTextura && !(dono instanceof IsoZombie || dono instanceof IsoDeadBody && peca == null);
+    }
+
+    static Bloco bloco(Object dono, List<Bloco> doDono, ModelMesh malha, GoreCorteLivre.Conjunto conjunto, SkinningData base, boolean naTextura) {
         List<GoreFeridaVisivel.Ferida> feridas = GoreFeridaVisivel.de(dono);
         int tipo = feridas.isEmpty() ? 0 : GoreCorteLivre.tipoDaMalha(malha.skinningData, base);
         FloatBuffer celulas = GorePreFratura.ficha(GorePreFratura.doCorpo(dono), malha.skinningData);
@@ -1430,14 +1463,14 @@ public final class GoreCamada3D {
         ficha.put(at, ZEROS_DO_BLOCO, 0, TEXELS * 4);
         if (conjunto != null) {
             ficha.put(at, conjunto.planos().size()).put(at + 1, conjunto.parte() ? 1.0f : 0.0f);
-            ficha.put(at + CORTE * 4, conjunto.corte(), 0, 16);
-            ficha.put(at + CENTRO * 4, conjunto.centro(), 0, 16);
+            ficha.put(at + CORTE * 4, conjunto.corte(), 0, GoreCorteLivre.CORTES_MAX * 4);
+            ficha.put(at + CENTRO * 4, conjunto.centro(), 0, GoreCorteLivre.CORTES_MAX * 4);
             for (int c = 0; c < GoreCorteLivre.CORTES_MAX; c++) {
                 ficha.put(at + RAIO * 4 + c, GoreCorteLivre.raio(conjunto, c));
             }
-            ficha.put(at + OSSO_A * 4, conjunto.ossoA(), 0, 16);
-            ficha.put(at + OSSO_B * 4, conjunto.ossoB(), 0, 16);
-            ficha.put(at + PERFIL * 4, conjunto.perfil(), 0, 64);
+            ficha.put(at + OSSO_A * 4, conjunto.ossoA(), 0, GoreCorteLivre.CORTES_MAX * 4);
+            ficha.put(at + OSSO_B * 4, conjunto.ossoB(), 0, GoreCorteLivre.CORTES_MAX * 4);
+            ficha.put(at + PERFIL * 4, conjunto.perfil(), 0, GoreCorteLivre.CORTES_MAX * GoreMalha.PERFIL);
             ficha.put(at + RASGO * 4, conjunto.rasgo(), 0, GoreCorteLivre.RASGO);
             ficha.put(at + OSSOS * 4, conjunto.ossos(), 0, 60);
             ficha.put(at + BIND * 4, conjunto.bind(), 0, GoreCorteLivre.VAGAS * 16);

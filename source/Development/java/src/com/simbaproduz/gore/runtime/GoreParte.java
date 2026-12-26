@@ -15,6 +15,7 @@ public final class GoreParte {
     static final String DA_PARTE = "_parte_";
     static final String ITEM_DO_PEDACO = "PartePedaco";
     static final String ITEM_DO_CRANIO = "ParteCranio";
+    static final String CHAVE_DO_ITEM = "SMBGORE_item";
     static final Map<String, String> ITEM_DO_COTO = Map.of("pescoco", "ParteCabeca", "cotovelo_E", "ParteAntebraco", "cotovelo_D",
             "ParteAntebraco", "punho_E", "ParteMao", "punho_D", "ParteMao", "joelho_E", "ParteCanela", "joelho_D", "ParteCanela",
             "tornozelo_E", "PartePe", "tornozelo_D", "PartePe");
@@ -194,8 +195,17 @@ public final class GoreParte {
         String item = itemDoPedaco(corpo);
         if (item == null && corpo instanceof IsoDeadBody cadaver) {
             item = itemDaParte(cadaver.getHumanVisual());
+            String doCorte = item == null ? null : itemDoCorte(cadaver);
+            if (doCorte != null) {
+                item = doCorte;
+            }
         }
         return item == null ? null : MODULO_DO_ITEM + item;
+    }
+
+    static String itemDoCorte(IsoDeadBody cadaver) {
+        Object valor = cadaver.hasModData() ? cadaver.getModData().rawget(CHAVE_DO_ITEM) : null;
+        return valor instanceof String item && ITEM_DO_COTO.containsValue(item) ? item : null;
     }
 
     public static String tipoDoItem(String doJogo, Object corpo) {

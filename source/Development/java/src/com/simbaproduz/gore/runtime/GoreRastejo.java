@@ -241,6 +241,10 @@ public final class GoreRastejo {
         registrar(rastejo, chave, NATO_DO_CORPO);
     }
 
+    static void ficaComoEsta(IsoDeadBody corpo) {
+        NATOS_NO_CORPO.remove(corpo);
+    }
+
     public static void noCorpo(Object objeto) {
         try {
             if (GameClient.client || !GoreChave.ligado() || !(objeto instanceof IsoDeadBody corpo)) {

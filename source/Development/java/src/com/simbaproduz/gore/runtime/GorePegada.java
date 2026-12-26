@@ -154,6 +154,7 @@ public final class GorePegada {
     private static volatile long lavadas;
     private static volatile long gravadas;
     private static volatile long sincronizadas;
+    private static volatile long repostas;
     private static volatile long falhas;
     private static volatile String ultimaFalha = "";
     private static final Teto TETO_DE_ZUMBI = new Teto();
@@ -366,7 +367,7 @@ public final class GorePegada {
                 + " pegada_recebidas=" + recebidas + " pegada_recusadas=" + recusadas + " pegada_sem_chao=" + semChao + " pegada_pegas=" + pegas
                 + " pegada_plantadas=" + plantadas + " pegada_de_zumbi=" + deZumbi + " pegada_limite_do_zumbi=" + limiteDoZumbi
                 + " pegada_orcamento=" + orcamento + " pegada_teto=" + teto + " pegada_lavadas=" + lavadas + " pegada_gravadas=" + gravadas
-                + " pegada_sincronizadas=" + sincronizadas + " pegada_imediatas=" + imediatas + " pegada_previstas=" + previstas
+                + " pegada_sincronizadas=" + sincronizadas + " pegada_repostas=" + repostas + " pegada_imediatas=" + imediatas + " pegada_previstas=" + previstas
                 + " pegada_confirmadas=" + confirmadas + " pegada_desfeitas=" + desfeitas + " pegada_volta_ms_media="
                 + (confirmadas > 0 ? voltaSomaMs / confirmadas : 0L) + " pegada_volta_ms_maxima=" + voltaMaximaMs + " pegada_envio_ms_media="
                 + (envios > 0 ? envioSomaMs / envios : 0L) + " pegada_envio_ms_maximo=" + envioMaximoMs + " pegada_recusadas_alcance=" + recusadasPorAlcance
@@ -1047,7 +1048,7 @@ public final class GorePegada {
         }
         GorePegadaSola.Estado e = estado(quem);
         double agoraHoras = GameTime.getInstance().getWorldAgeHours();
-        if (quem instanceof IsoPlayer j && GorePegadaSola.lavou(e, lado, visivelDoPe(j, lado))) {
+        if (quem instanceof IsoPlayer j && !reporPendente(j, e) && GorePegadaSola.lavou(e, lado, visivelDoPe(j, lado))) {
             lavadas++;
             gravarEstado(quem, e);
         }
@@ -1353,12 +1354,38 @@ public final class GorePegada {
             synchronized (SINCRONIA) {
                 long[] s = SINCRONIA.get(j);
                 if (s == null) {
-                    s = new long[2];
+                    s = new long[3];
                     SINCRONIA.put(j, s);
                 }
-                s[1] = 1L;
+                s[1] = s[2] == idDoSapato(j) ? s[1] : 0L;
+                s[2] = idDoSapato(j);
+                s[1] |= 1L << lado;
             }
         }
+    }
+
+    static long idDoSapato(IsoPlayer j) {
+        InventoryItem sapato = j.getWornItem(ItemBodyLocation.SHOES);
+        return sapato == null ? 0L : sapato.getID();
+    }
+
+    static boolean reporPendente(IsoPlayer j, GorePegadaSola.Estado e) {
+        long[] s = SINCRONIA.get(j);
+        if (s == null || s[1] == 0L || s[2] != idDoSapato(j)) {
+            return false;
+        }
+        for (int lado = 0; lado < 2; lado++) {
+            if ((s[1] & 1L << lado) != 0L && visivelDoPe(j, lado) < e.visto[lado]) {
+                InventoryItem sapato = j.getWornItem(ItemBodyLocation.SHOES);
+                if (sapato != null && sapato.getVisual() != null) {
+                    sapato.getVisual().setBlood(PARTE[lado], e.visto[lado]);
+                } else if (sapato == null && j.getHumanVisual() != null) {
+                    j.getHumanVisual().setBlood(PARTE[lado], e.visto[lado]);
+                }
+                repostas++;
+            }
+        }
+        return true;
     }
 
     static void sincronizar(long agoraMs) {
@@ -1367,7 +1394,8 @@ public final class GorePegada {
             while (it.hasNext()) {
                 Map.Entry<IsoPlayer, long[]> e = it.next();
                 long[] s = e.getValue();
-                if (s[1] == 1L && (agoraMs - s[0] >= SINCRONIZAR_A_CADA_MS || agoraMs < s[0])) {
+                if (s[1] != 0L && (agoraMs - s[0] >= SINCRONIZAR_A_CADA_MS || agoraMs < s[0])) {
+                    reporPendente(e.getKey(), estado(e.getKey()));
                     e.getKey().syncVisuals();
                     s[0] = agoraMs;
                     s[1] = 0L;

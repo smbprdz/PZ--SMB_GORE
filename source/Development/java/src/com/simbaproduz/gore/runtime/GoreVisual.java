@@ -195,7 +195,7 @@ public final class GoreVisual {
                 + " troca_visual_aquecidas=" + aquecidas + " troca_visual_aquecidos_presos=" + aquecidosPresos + " troca_visual_aquecer_ms=" + aquecerMs
                 + " troca_visual_aquecer_pronto_ms=" + aquecerProntoMs + " troca_visual_aquecer_heap_mb=" + aquecerHeapMb
                 + " troca_visual_esperaram_queda=" + esperaramQueda + " troca_visual_com_a_queda=" + soltasComAQueda
-                + " troca_visual_aquecer_texturas=" + texturasAquecidas + " troca_visual_esperaram_textura=" + esperaramTextura
+                + GoreTocoDoCorpo.contagem() + " troca_visual_aquecer_texturas=" + texturasAquecidas + " troca_visual_esperaram_textura=" + esperaramTextura
                 + " troca_visual_esperaram_malha=" + esperaramMalha + " troca_visual_esperaram_preso=" + esperaramPreso
                 + " troca_visual_cargas_pedidas=" + cargasPedidas + " troca_visual_reset_no_quadro=" + resetsNoQuadro
                 + " troca_visual_recusados_na_captura=" + recusadosNaCaptura + " troca_visual_esperaram_cabelo=" + esperaramCabelo
@@ -236,7 +236,14 @@ public final class GoreVisual {
     }
 
     static void aquecer() {
-        if (aquecido || GameServer.server || ModelManager.instance == null || ScriptManager.instance == null) {
+        if (aquecido) {
+            GoreTocoDoCorpo.tique();
+            return;
+        }
+        if (GameServer.server || ModelManager.instance == null || ScriptManager.instance == null) {
+            return;
+        }
+        if (!GoreTocoDoCorpo.podeAquecer()) {
             return;
         }
         aquecido = true;

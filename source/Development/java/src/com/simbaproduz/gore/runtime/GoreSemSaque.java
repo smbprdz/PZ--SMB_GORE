@@ -12,6 +12,7 @@ import java.util.WeakHashMap;
 import zombie.FliesSound;
 import zombie.characters.IsoZombie;
 import zombie.characters.WornItems.WornItems;
+import zombie.core.skinnedmodel.visual.HumanVisual;
 import zombie.core.skinnedmodel.visual.ItemVisual;
 import zombie.inventory.InventoryItem;
 import zombie.inventory.InventoryItemFactory;
@@ -171,12 +172,25 @@ public final class GoreSemSaque {
         }
     }
 
+    static final ThreadLocal<Boolean> COPIANDO = new ThreadLocal<>();
+
+    static boolean semCabeca(Object corpo) {
+        HumanVisual visual = corpo instanceof IsoDeadBody c ? c.getHumanVisual() : null;
+        for (int i = 0; visual != null && i < visual.getBodyVisuals().size(); i++) {
+            String marca = GorePeca.marca(visual.getBodyVisuals().get(i));
+            if (marca != null && GoreVivo.letal(marca)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static boolean falsoMorto(boolean pedido, Object corpo) {
         if (!pedido) {
             return false;
         }
         try {
-            if (GoreParte.ehParte(corpo)) {
+            if (GoreParte.ehParte(corpo) || semCabeca(corpo)) {
                 falsosMortosRecusados++;
                 return false;
             }
@@ -191,7 +205,7 @@ public final class GoreSemSaque {
             return horas;
         }
         try {
-            if (GoreParte.ehParte(corpo)) {
+            if (GoreParte.ehParte(corpo) || semCabeca(corpo)) {
                 reanimacoesRecusadas++;
                 return -1.0f;
             }
@@ -203,8 +217,17 @@ public final class GoreSemSaque {
 
     public static void carregou(Object corpo) {
         try {
-            if (!(corpo instanceof IsoDeadBody c) || !GoreParte.ehParte(c)) {
+            boolean parte = GoreParte.ehParte(corpo);
+            if (!(corpo instanceof IsoDeadBody c) || !parte && !semCabeca(c)) {
                 return;
+            }
+            if (parte) {
+                GoreCorte.converterPedacoAntigo(c);
+                GoreCorte.herdadasDoPedacoSalvo(c);
+                GoreCorte.fixosDoPedacoSalvo(c);
+                GorePedaco.posarSePerdeu(c);
+            } else if (COPIANDO.get() == null) {
+                GoreCorte.fixosDoCorpoSalvo(c);
             }
             Field falso = campo("fakeDead");
             if (falso.getBoolean(c)) {
@@ -215,6 +238,9 @@ public final class GoreSemSaque {
             if (reanimacao.getFloat(c) > 0.0f) {
                 reanimacao.setFloat(c, -1.0f);
                 reanimacoesRecusadas++;
+            }
+            if (!parte) {
+                return;
             }
             decidir(c);
             ItemContainer conteiner = c.getContainer();

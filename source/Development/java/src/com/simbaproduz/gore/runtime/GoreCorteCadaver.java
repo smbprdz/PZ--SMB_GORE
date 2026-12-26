@@ -30,8 +30,6 @@ public final class GoreCorteCadaver {
     private static final int TENTATIVAS_GUARDADAS = 4096;
     private static final Map<Object, Long> ULTIMO = Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<Long, Integer> TENTATIVAS = new HashMap<>();
-    private static final float CABECA_POR_PLANO = 0.6f;
-    private static final List<String> PLANOS = List.copyOf(new java.util.TreeSet<>(GoreCabeca.PLANOS.keySet()));
     private static volatile long pedidos;
     private static volatile long cortados;
     private static volatile long semCorte;
@@ -42,7 +40,12 @@ public final class GoreCorteCadaver {
     private static volatile long feridos;
     private static volatile long noAr;
     private static volatile long foraDoAlcance;
+    private static volatile long avisosSemCorpo;
     private static volatile String ultimaRecusa = "";
+    private static volatile String corteFixo;
+    private static volatile String ultimoFixo = "";
+    private static volatile long fixosUsados;
+    private static volatile long fixosRecusados;
 
     record Ferida(String osso, float fracao, float angulo, int tipo, float dano, float giro, float escala) {
     }
@@ -57,7 +60,8 @@ public final class GoreCorteCadaver {
         return "cadaver_pedidos=" + pedidos + " cadaver_cortados=" + cortados + " cadaver_sem_corte=" + semCorte
                 + " cadaver_recusados=" + recusados + (ultimaRecusa.isEmpty() ? "" : " cadaver_ultima_recusa=" + ultimaRecusa)
                 + " cadaver_avisos=" + avisos + " cadaver_cabecas=" + cabecas + " cadaver_no_chao=" + noChao + " cadaver_feridos=" + feridos
-                + " cadaver_golpe_no_ar=" + noAr + " cadaver_fora_do_alcance=" + foraDoAlcance;
+                + " cadaver_golpe_no_ar=" + noAr + " cadaver_fora_do_alcance=" + foraDoAlcance + " cadaver_aviso_sem_corpo=" + avisosSemCorpo
+                + GoreSangueDeQuemBate.contagem();
     }
 
     static boolean lamina(HandWeapon arma) {
@@ -100,6 +104,7 @@ public final class GoreCorteCadaver {
         }
         GoreRede.pedirAoServidor(jogador, PEDIDO, tabela);
         pedidos++;
+        GoreSangueDeQuemBate.golpeAceito(jogador, alvo);
         return true;
     }
 
@@ -118,8 +123,7 @@ public final class GoreCorteCadaver {
                     continue;
                 }
                 for (IsoMovingObject objeto : q.getStaticMovingObjects()) {
-                    if (!(objeto instanceof IsoDeadBody corpo) || corpo.isAnimal() || !corpo.isZombie() || GoreCorte.ehParte(corpo)
-                            || jogador.DistToSquared(corpo) > PERTO_PARA_O_JOGO) {
+                    if (!(objeto instanceof IsoDeadBody corpo) || !alvoAceito(corpo) || jogador.DistToSquared(corpo) > PERTO_PARA_O_JOGO) {
                         continue;
                     }
                     float[][] pontos = GoreEmpurrao.pontosDeMira(corpo);
@@ -178,6 +182,10 @@ public final class GoreCorteCadaver {
         return meu.getTransparentWallTo(dele) == null || arma.canAttackPierceTransparentWall(jogador, arma);
     }
 
+    static boolean alvoAceito(IsoDeadBody corpo) {
+        return corpo != null && !corpo.isAnimal() && corpo.isZombie() && !GoreParte.ehParte(corpo);
+    }
+
     static List<String> livres(List<String> feitos) {
         List<String> livres = new ArrayList<>();
         for (String corte : GoreCorte.CORTES) {
@@ -188,11 +196,84 @@ public final class GoreCorteCadaver {
         return livres;
     }
 
-    static String planoNoCadaver(String corte, long semente) {
-        if (!"pescoco".equals(corte) || GoreSemente.uniforme(semente, 702) >= CABECA_POR_PLANO) {
+    static GoreCabecaEtapas.Golpe golpeNaCabeca(IsoDeadBody cadaver, List<String> feitos, long semente) {
+        return GoreCabecaEtapas.golpe(GoreCabecaEtapas.NO_CADAVER, GoreCorteLivre.pedidosDoVisual(cadaver.getHumanVisual()),
+                feitos.contains("pescoco"), semente);
+    }
+
+    static String decidirCorte(IsoDeadBody cadaver, long semente) {
+        List<String> feitos = GoreCorte.cortesFeitosNoCadaver(cadaver);
+        String corte = escolher(livres(feitos), semente);
+        if (!GoreOpcoes.corteLiberado(corte)) {
             return null;
         }
-        return PLANOS.get(Math.min(PLANOS.size() - 1, (int) (GoreSemente.uniforme(semente, 703) * PLANOS.size())));
+        if (!"pescoco".equals(corte)) {
+            return corte;
+        }
+        GoreCabecaEtapas.Golpe golpe = golpeNaCabeca(cadaver, feitos, semente);
+        if (golpe == null) {
+            return null;
+        }
+        return golpe.plano() != null ? GoreCabeca.NA_MARCA + "_" + golpe.plano() : corte;
+    }
+
+    static boolean nomeDeCorte(String nome) {
+        if (nome == null) {
+            return false;
+        }
+        String plano = GoreCorteLivre.planoDoNome(nome);
+        return plano != null ? GoreCabeca.PLANOS.containsKey(plano) : java.util.Arrays.asList(GoreCorte.CORTES).contains(nome);
+    }
+
+    static String fixarProximo(String nome) {
+        if (nome == null || nome.isEmpty() || "padrao".equals(nome)) {
+            corteFixo = null;
+            return estadoDoFixo();
+        }
+        if (!nomeDeCorte(nome)) {
+            return "desconhecido=" + nome + " " + estadoDoFixo();
+        }
+        corteFixo = nome;
+        return estadoDoFixo();
+    }
+
+    static String estadoDoFixo() {
+        String fixo = corteFixo;
+        return "fixo=" + (fixo == null ? "-" : fixo) + " ultimo=" + (ultimoFixo.isEmpty() ? "-" : ultimoFixo) + " usados=" + fixosUsados
+                + " recusados=" + fixosRecusados;
+    }
+
+    static String fixoValido(String fixo, List<String> feitos, List<GoreCorteLivre.Pedido> doCorpo) {
+        if (!nomeDeCorte(fixo)) {
+            return null;
+        }
+        List<String> livres = livres(feitos);
+        String plano = GoreCorteLivre.planoDoNome(fixo);
+        if (plano == null) {
+            return livres.contains(fixo) ? fixo : null;
+        }
+        if (!livres.contains("pescoco")) {
+            return null;
+        }
+        GoreCabecaEtapas.Etapa etapa = GoreCabecaEtapas.proxima(GoreCabecaEtapas.NO_CADAVER, doCorpo, feitos.contains("pescoco"));
+        return etapa != null && etapa.dePlano() && etapa.planos().contains(plano) ? fixo : null;
+    }
+
+    static String usarFixo(IsoDeadBody cadaver) {
+        String fixo = corteFixo;
+        if (fixo == null) {
+            return null;
+        }
+        corteFixo = null;
+        String aceito = fixoValido(fixo, GoreCorte.cortesFeitosNoCadaver(cadaver), GoreCorteLivre.pedidosDoVisual(cadaver.getHumanVisual()));
+        if (aceito == null) {
+            fixosRecusados++;
+            ultimoFixo = "recusado:" + fixo;
+            return null;
+        }
+        fixosUsados++;
+        ultimoFixo = "usado:" + fixo;
+        return aceito;
     }
 
     static String escolher(List<String> livres, long semente) {
@@ -224,7 +305,7 @@ public final class GoreCorteCadaver {
         }
         try {
             Object id = tabela.rawget("id");
-            if (GoreRede.inteiro(tabela, "id", 0, Short.MAX_VALUE) == null
+            if (GoreCadaver.numero(tabela) == null
                     || GoreRede.numero(tabela, "x", -GoreRede.COORDENADA_MAXIMA, GoreRede.COORDENADA_MAXIMA, 0.0f) == null
                     || GoreRede.numero(tabela, "y", -GoreRede.COORDENADA_MAXIMA, GoreRede.COORDENADA_MAXIMA, 0.0f) == null
                     || GoreRede.numero(tabela, "f", 0.0f, 1.0f, 0.0f) == null || GoreRede.numero(tabela, "p", 0.0f, 1.0f, 0.0f) == null) {
@@ -241,7 +322,7 @@ public final class GoreCorteCadaver {
                 return recusar("rapido_demais");
             }
             IsoDeadBody cadaver = tabela.rawget("cadaver") instanceof IsoDeadBody proprio ? proprio : GoreCadaver.achar(numero.longValue());
-            if (cadaver == null || cadaver.isAnimal() || !cadaver.isZombie() || GoreCorte.ehParte(cadaver)) {
+            if (!alvoAceito(cadaver)) {
                 return recusar("cadaver_ausente");
             }
             float dx = jogador.getX() - cadaver.getX();
@@ -322,22 +403,34 @@ public final class GoreCorteCadaver {
     }
 
     private static String cortar(IsoDeadBody cadaver, long semente) throws java.io.IOException, ReflectiveOperationException {
-        List<String> livres = livres(GoreCorte.cortesDoCadaver(cadaver));
-        if (GoreCorte.cabecaCortada(cadaver)) {
-            livres.remove("pescoco");
-        }
-        String corte = escolher(livres, semente);
+        String fixo = usarFixo(cadaver);
+        String corte = fixo != null ? fixo : decidirCorte(cadaver, semente);
         if (corte == null) {
             return null;
         }
-        String plano = planoNoCadaver(corte, semente);
+        String plano = GoreCorteLivre.planoDoNome(corte);
         if (plano != null) {
             GoreCorte.cortarCabecaDoCadaver(cadaver, plano, semente);
             cabecas++;
-            return GoreCabeca.NA_MARCA + "_" + plano;
+            semFingir(cadaver, true);
+            return corte;
         }
-        GoreCorte.cortarCadaver(cadaver, new GoreCorte.Decisao(corte, false), semente);
+        if (!GoreCorte.cortarCadaver(cadaver, new GoreCorte.Decisao(corte, false), semente)) {
+            return null;
+        }
+        semFingir(cadaver, "pescoco".equals(corte));
+        if (cadaver.isFakeDead() && (corte.startsWith("joelho") || corte.startsWith("tornozelo"))) {
+            cadaver.setCrawling(true);
+        }
         return corte;
+    }
+
+    static void semFingir(IsoDeadBody cadaver, boolean cabeca) {
+        if (cabeca && cadaver.isFakeDead()) {
+            GoreRastejo.ficaComoEsta(cadaver);
+            cadaver.setFakeDead(false);
+            cadaver.setReanimateTime(-1.0f);
+        }
     }
 
     static void aplicarNoChao(IsoDeadBody cadaver, String osso, float wx, float wy, float energia, long semente, Ferida f, boolean transicao) {
@@ -355,11 +448,11 @@ public final class GoreCorteCadaver {
         String osso = GoreRede.texto(tabela, "o", 48);
         Float wx = GoreRede.numero(tabela, "dx", -1.5f, 1.5f);
         Float wy = GoreRede.numero(tabela, "dy", -1.5f, 1.5f);
-        Float energia = GoreRede.numero(tabela, "e", 0.0f, 10.0f);
+        Float energia = GoreRede.numero(tabela, "e", 0.0f, Float.MAX_VALUE);
         if (osso == null || !GoreEmpurrao.CANDIDATOS.contains(osso) || wx == null || wy == null || energia == null) {
             return null;
         }
-        return new Empurrao(osso, wx, wy, energia);
+        return new Empurrao(osso, wx, wy, Math.min(GoreEmpurrao.ENERGIA_MAXIMA, energia));
     }
 
     static Ferida lerFerida(KahluaTable tabela) {
@@ -388,7 +481,7 @@ public final class GoreCorteCadaver {
         Object corte = tabela.rawget("corte");
         Object s = tabela.rawget("s");
         String nome = "".equals(corte) ? "" : GoreRede.texto(tabela, "corte", 64);
-        if (GoreRede.inteiro(tabela, "id", 0, Short.MAX_VALUE) == null || nome == null || GoreRede.semente(tabela, "s", 0L) == null) {
+        if (GoreCadaver.numero(tabela) == null || nome == null || GoreRede.semente(tabela, "s", 0L) == null) {
             GoreRede.invalido("cadaver_aviso");
             return recusar("aviso_ilegivel");
         }
@@ -409,18 +502,20 @@ public final class GoreCorteCadaver {
         }
         IsoDeadBody cadaver = tabela.rawget("cadaver") instanceof IsoDeadBody proprio ? proprio : GoreCadaver.achar(numero.longValue());
         if (cadaver == null) {
+            avisosSemCorpo += nome.isEmpty() ? 0 : 1;
             return false;
         }
         long semente = s instanceof String texto ? Long.parseLong(texto) : 0L;
         if (plano != null) {
             GoreCorte.cabecaNoCadaverCliente(cadaver, plano, semente);
         } else if (!nome.isEmpty()) {
-            GoreCorte.aplicarNoCadaverCliente(cadaver, new GoreCorte.Decisao(nome, false), semente);
+            GoreCorte.corteDoCadaverNoCliente(cadaver, nome, semente);
         }
         if (empurrao != null) {
             aplicarNoChao(cadaver, empurrao.osso(), empurrao.wx(), empurrao.wy(), empurrao.energia(), semente, f, true);
         }
         avisos++;
+        GoreSangueDeQuemBate.servidorRespondeu();
         return true;
     }
 

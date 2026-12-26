@@ -26,6 +26,7 @@ public final class GoreEmpurrao {
     static final float FOLGA_DO_ENVELOPE = 0.25f;
     static final float FOLGA_DO_CHAO = 0.002f;
     static final float TILE_POR_MODELO = 1.5f;
+    static final float ENERGIA_MAXIMA = 10.0f;
     static final long SUBIDA_MS = 70L;
     static final long ASSENTA_MS = 380L;
     static final float AMORTECE = 5.0f;
@@ -81,7 +82,7 @@ public final class GoreEmpurrao {
 
     static float energia(float dano, String categoria, boolean pisao) {
         float forca = pisao ? FORCA_DE_REFERENCIA : GoreImpacto.forcaDaArma(categoria);
-        return Math.max(0.0f, dano) * forca / FORCA_DE_REFERENCIA;
+        return Math.min(ENERGIA_MAXIMA, Math.max(0.0f, dano) * forca / FORCA_DE_REFERENCIA);
     }
 
     static float[] mat(float[] q) {
@@ -438,7 +439,7 @@ public final class GoreEmpurrao {
         Vector3f s = new Vector3f();
         for (int i = 0; i < ossos.length; i++) {
             ossos[i].getPRS(p, q, s);
-            rot[i] = new float[] {q.x, q.y, q.z, q.w};
+            rot[i] = new float[] {-q.x, -q.y, -q.z, q.w};
             pos[i] = new float[] {p.x, p.y, p.z};
         }
         return new float[][][] {rot, pos};
@@ -450,20 +451,20 @@ public final class GoreEmpurrao {
         Vector3f s = new Vector3f();
         for (int i = 0; i < ossos.length; i++) {
             ossos[i].getPRS(p, q, s);
-            q.set(rot[i][0], rot[i][1], rot[i][2], rot[i][3]);
+            q.set(-rot[i][0], -rot[i][1], -rot[i][2], rot[i][3]);
             ossos[i].set(p, q, s);
         }
     }
 
     static float[] doMundo(float wx, float wy, float angulo) {
-        float[] m = GoreImpacto.paraOModelo(wx, wy, angulo);
+        float[] m = GoreImpacto.paraOModelo(wx, wy, angulo + (float) (Math.PI / 2.0));
         return new float[] {m[0], m[2]};
     }
 
     static String ossoAtingido(IsoDeadBody cadaver, float px, float py) {
         try {
             TwistableBoneTransform[] ossos = cadaver.getDiedBoneTransforms();
-            Esqueleto e = esqueleto(GorePose.esqueletoDoJogo());
+            Esqueleto e = esqueleto(GorePose.esqueletoDaPose(cadaver));
             if (ossos == null || e == null || ossos.length != e.pais().length) {
                 return null;
             }
@@ -480,7 +481,7 @@ public final class GoreEmpurrao {
         List<float[]> pontos = new ArrayList<>();
         try {
             TwistableBoneTransform[] ossos = cadaver.getDiedBoneTransforms();
-            Esqueleto e = esqueleto(GorePose.esqueletoDoJogo());
+            Esqueleto e = esqueleto(GorePose.esqueletoDaPose(cadaver));
             if (ossos != null && e != null && ossos.length == e.pais().length) {
                 float[][][] pose = lerPose(ossos);
                 float[][] pos = posicoes(pose[0], pose[1], e.pais());
@@ -502,22 +503,6 @@ public final class GoreEmpurrao {
         return pontos.toArray(new float[0][]);
     }
 
-    static float[] deslocamentoDosOssos(IsoDeadBody cadaver, String[] nomes) {
-        try {
-            TwistableBoneTransform[] ossos = cadaver.getDiedBoneTransforms();
-            Esqueleto e = esqueleto(GorePose.esqueletoDoJogo());
-            if (ossos == null || e == null || ossos.length != e.pais().length) {
-                return null;
-            }
-            float[][][] pose = lerPose(ossos);
-            float[] m = media(posicoes(pose[0], pose[1], e.pais()), e, nomes);
-            return m == null ? null : aoMundo(m[0], m[2], cadaver.getAngle());
-        } catch (Throwable erro) {
-            falhar(erro);
-            return null;
-        }
-    }
-
     private static float[] media(float[][] pos, Esqueleto e, String[] nomes) {
         float[] soma = new float[3];
         int n = 0;
@@ -535,8 +520,8 @@ public final class GoreEmpurrao {
     }
 
     static float[] aoMundo(float mx, float mz, float angulo) {
-        float c = (float) Math.cos(angulo);
-        float s = (float) Math.sin(angulo);
+        float c = (float) Math.cos(angulo + Math.PI / 2.0);
+        float s = (float) Math.sin(angulo + Math.PI / 2.0);
         float x = -mx;
         return new float[] {(x * c - mz * s) * TILE_POR_MODELO, (x * s + mz * c) * TILE_POR_MODELO};
     }
@@ -545,7 +530,7 @@ public final class GoreEmpurrao {
                                    boolean transicao) {
         try {
             TwistableBoneTransform[] ossos = cadaver == null ? null : cadaver.getDiedBoneTransforms();
-            Esqueleto e = esqueleto(GorePose.esqueletoDoJogo());
+            Esqueleto e = esqueleto(GorePose.esqueletoDaPose(cadaver));
             if (ossos == null || e == null || ossos.length != e.pais().length) {
                 semPose++;
                 return false;

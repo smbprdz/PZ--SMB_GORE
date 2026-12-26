@@ -8,8 +8,10 @@ import zombie.core.skinnedmodel.ModelManager;
 import zombie.core.skinnedmodel.animation.AnimationClip;
 import zombie.core.skinnedmodel.animation.Keyframe;
 import zombie.core.skinnedmodel.animation.TwistableBoneTransform;
+import zombie.core.skinnedmodel.model.Model;
 import zombie.core.skinnedmodel.model.ModelMesh;
 import zombie.core.skinnedmodel.model.SkinningData;
+import zombie.core.skinnedmodel.visual.HumanVisual;
 import zombie.iso.objects.IsoDeadBody;
 import zombie.util.Pool;
 
@@ -49,6 +51,8 @@ public final class GorePose {
     static final String OSSOS_DIFERENTES = "ossos_diferentes";
     private static volatile long ossosDiferentes;
     private static volatile long posesNoCorpo;
+    private static volatile long posesDoProprioCorpo;
+    private static volatile long posesSemEsqueleto;
     static final String CLIPE_SOLTO = "clipe_solto";
     static final float PESO_INTEIRO = 0.999f;
     private static volatile long soltas;
@@ -144,7 +148,7 @@ public final class GorePose {
 
     static String contagem() {
         return "poses_da_tabela=" + posadas + " poses_da_tabela_no_cliente=" + posadasNoCliente + " poses_sem_clipe=" + semClipe + " poses_conferidas=" + conferidas
-                + " pose_no_corpo=" + posesNoCorpo + " pose_ossos_diferentes=" + ossosDiferentes + " pose_desvio_max=" + Math.round(desvioMaximo * 10000.0f) / 10000.0f + " pose_desvio_acima_0004=" + acimaDoP95
+                + " pose_no_corpo=" + posesNoCorpo + " pose_do_proprio_corpo=" + posesDoProprioCorpo + " pose_sem_esqueleto=" + posesSemEsqueleto + " pose_ossos_diferentes=" + ossosDiferentes + " pose_desvio_max=" + Math.round(desvioMaximo * 10000.0f) / 10000.0f + " pose_desvio_acima_0004=" + acimaDoP95
                 + " pose_desvio_cm_max=" + Math.round(desvioMaximoCm * 100.0f) / 100.0f + " pose_acima_de_1cm=" + acimaDe1Cm
                 + " pose_angulo_final_max_graus=" + Math.round(anguloMaximo * 100.0f) / 100.0f + " pose_falhas=" + falhas
                 + " pose_posadas_servidor=" + posadasServidor + " pose_posadas_cliente=" + posadasCliente + " pose_sem_marca=" + semMarca
@@ -603,6 +607,58 @@ public final class GorePose {
             maior = Math.max(maior, 1.0f - Math.min(1.0f, ponto));
         }
         return maior;
+    }
+
+    private static SkinningData esqueletoDoVisual(IsoDeadBody corpo) {
+        HumanVisual visual = corpo.getHumanVisual();
+        Model modelo = visual == null ? null : visual.getModel();
+        return modelo == null || modelo.mesh == null ? null : modelo.mesh.skinningData;
+    }
+
+    private static java.util.List<org.lwjgl.util.vector.Matrix4f> emRepouso(SkinningData pele) {
+        java.util.List<org.lwjgl.util.vector.Matrix4f> locais = new java.util.ArrayList<>();
+        for (int i = 0; i < pele.boneOffset.size() && i < pele.skeletonHierarchy.size(); i++) {
+            int pai = pele.skeletonHierarchy.get(i);
+            org.lwjgl.util.vector.Matrix4f noModelo = org.lwjgl.util.vector.Matrix4f.invert(pele.boneOffset.get(i), new org.lwjgl.util.vector.Matrix4f());
+            locais.add(noModelo == null || pai < 0 ? noModelo : org.lwjgl.util.vector.Matrix4f.mul(noModelo, pele.boneOffset.get(pai), new org.lwjgl.util.vector.Matrix4f()));
+        }
+        return locais;
+    }
+
+    static TwistableBoneTransform[] noVisual(TwistableBoneTransform[] doJogo, IsoDeadBody corpo) throws ReflectiveOperationException {
+        SkinningData proprio = esqueletoDoVisual(corpo);
+        SkinningData jogo = esqueleto();
+        if (doJogo == null || proprio == null || jogo == null || proprio == jogo || proprio.boneIndices == null || jogo.boneIndices == null
+                || proprio.boneOffset == null || proprio.skeletonHierarchy == null
+                || mesmaOrdem(jogo.boneIndices, proprio.boneIndices, doJogo.length, proprio.numBones())) {
+            return doJogo;
+        }
+        TwistableBoneTransform[] pose = remapear(doJogo, jogo.boneIndices, proprio.boneIndices, proprio.numBones(), null, emRepouso(proprio));
+        Pool.tryRelease(doJogo);
+        posesNoCorpo++;
+        return pose;
+    }
+
+    static SkinningData esqueletoDaPose(IsoDeadBody corpo) throws ReflectiveOperationException {
+        TwistableBoneTransform[] pose = corpo == null ? null : corpo.getDiedBoneTransforms();
+        if (pose == null) {
+            return null;
+        }
+        SkinningData jogo = esqueleto();
+        if (temOssos(jogo, pose.length)) {
+            return jogo;
+        }
+        SkinningData proprio = esqueletoDoVisual(corpo);
+        if (temOssos(proprio, pose.length)) {
+            posesDoProprioCorpo++;
+            return proprio;
+        }
+        posesSemEsqueleto++;
+        return null;
+    }
+
+    private static boolean temOssos(SkinningData esqueleto, int ossos) {
+        return esqueleto != null && esqueleto.skeletonHierarchy != null && esqueleto.skeletonHierarchy.size() == ossos;
     }
 
     static SkinningData esqueletoDoJogo() throws ReflectiveOperationException {

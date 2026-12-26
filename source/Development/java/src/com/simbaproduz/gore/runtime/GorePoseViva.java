@@ -181,7 +181,7 @@ public final class GorePoseViva {
             if (!GameServer.server || !(pedido instanceof KahluaTable a)) {
                 return false;
             }
-            Integer id = GoreRede.inteiro(a, "id", 0, Short.MAX_VALUE);
+            Integer id = GoreCadaver.numero(a);
             String clipe = GoreRede.texto(a, "c", GoreRede.TEXTO_MAXIMO);
             Integer n = GoreRede.inteiro(a, "n", 1, OSSOS_MAXIMOS);
             if (id == null || clipe == null || n == null) {

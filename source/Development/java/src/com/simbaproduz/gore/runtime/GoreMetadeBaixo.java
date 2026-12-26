@@ -542,6 +542,13 @@ public final class GoreMetadeBaixo {
         return pose;
     }
 
+    private static Matrix4f[] modeloNoTempo(AnimationClip animacao, SkinningData pele, float t, float giro) {
+        TwistableBoneTransform[] pose = poseNoTempo(animacao, pele, t, giro);
+        Matrix4f[] m = GoreVoo3D.ossos(pose, pele);
+        zombie.util.Pool.tryRelease(pose);
+        return m;
+    }
+
     static boolean posar(IsoDeadBody parte, Nascimento n) {
         try {
             SkinningData pele = GorePose.esqueletoDoJogo();
@@ -550,7 +557,7 @@ public final class GoreMetadeBaixo {
                 recusar("sem_pose");
                 return false;
             }
-            GorePose.gravarOssos(parte, poseNoTempo(animacao, pele, animacao.getDuration(), n.giro()));
+            GorePose.gravarOssos(parte, GorePose.noVisual(poseNoTempo(animacao, pele, animacao.getDuration(), n.giro()), parte));
             parte.ragdollFall = true;
             return true;
         } catch (Throwable erro) {
@@ -753,7 +760,7 @@ public final class GoreMetadeBaixo {
         float[] tempos = temposDoIso(q.linha.duracao(), QUADROS_NO_ISO);
         TwistableBoneTransform[][] poses = new TwistableBoneTransform[tempos.length][];
         for (int k = 0; k < tempos.length; k++) {
-            poses[k] = poseNoTempo(animacao, pele, tempos[k], q.linha.giroEmRadianos());
+            poses[k] = GorePose.noVisual(poseNoTempo(animacao, pele, tempos[k], q.linha.giroEmRadianos()), q.corpo);
         }
         q.tempos = tempos;
         q.cartas = GoreCorte.prepararCartasDaQueda(q.corpo, poses);
@@ -856,11 +863,9 @@ public final class GoreMetadeBaixo {
                 return false;
             }
             if (q.modeloFinal == null) {
-                q.modeloFinal = GoreVoo3D.ossos(fim, daPose);
+                q.modeloFinal = modeloNoTempo(animacao, daPose, animacao.getDuration(), q.linha.giroEmRadianos());
             }
-            TwistableBoneTransform[] poseAgora = poseNoTempo(animacao, daPose, t, q.linha.giroEmRadianos());
-            Matrix4f[] agora = GoreVoo3D.ossos(poseAgora, daPose);
-            zombie.util.Pool.tryRelease(poseAgora);
+            Matrix4f[] agora = modeloNoTempo(animacao, daPose, t, q.linha.giroEmRadianos());
             SkinningData doCorpoPele = malha[doCorpo].skinningData;
             org.joml.Matrix4f lugar = new org.joml.Matrix4f().set(valores, doCorpo * porDesenho);
             org.joml.Matrix4f inverso = new org.joml.Matrix4f(lugar).invert();

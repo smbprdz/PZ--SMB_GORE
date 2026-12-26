@@ -236,6 +236,7 @@ public final class GoreCorte {
     private static volatile long colos;
     private static volatile long colosSemReset;
     private static volatile long numerosDoColo;
+    private static volatile long sexosDoColo;
     private static volatile long colosVestidosDoCadaver;
     private static Field campoDoNumero;
     private static volatile long roupasLevadas;
@@ -501,8 +502,9 @@ public final class GoreCorte {
     public static String contagem() {
         return contagemDosPresos() + " golpe_letal_previsoes_certas=" + previsoesCertas + " golpe_letal_previsoes_erradas=" + previsoesErradas
                 + " finalizacoes_adiadas=" + finalizacoesAdiadas + " cabecas_sem_morte=" + cabecasSemMorte + " cortes_decididos=" + decididos + " cortes_aplicados=" + aplicados + " decapitados=" + decapitados
-                + " partes_soltas=" + partes + " pendurados=" + pendurados + " pendurados_soltos=" + penduradosSoltos
-                + " explosoes=" + explosoes + " estouros_no_servidor=" + estourosNoServidor + " pedacos=" + pedacos + " dubles=" + dubles + " colos=" + colos + " colos_sem_reset=" + colosSemReset + " colos_numero_do_cadaver=" + numerosDoColo + " colos_roupa_trocada=" + roupasTrocadasNoColo + " colos_vestidos_do_cadaver=" + colosVestidosDoCadaver + " cadaveres_sem_roupa=" + cadaveresSemRoupa
+                + " partes_soltas=" + partes + " pedacos_antigos_convertidos=" + pedacosAntigosConvertidos
+                + " marcas_do_cadaver_fora_do_pedaco=" + marcasDoCadaverForaDoPedaco + " marcas_da_vida_fora_do_pedaco=" + marcasDaVidaForaDoPedaco + " pendurados=" + pendurados + " pendurados_soltos=" + penduradosSoltos
+                + " explosoes=" + explosoes + " estouros_no_servidor=" + estourosNoServidor + " pedacos=" + pedacos + " dubles=" + dubles + " colos=" + colos + " colos_sem_reset=" + colosSemReset + " colos_numero_do_cadaver=" + numerosDoColo + " colos_sexo_do_cadaver=" + sexosDoColo + " colos_roupa_trocada=" + roupasTrocadasNoColo + " colos_vestidos_do_cadaver=" + colosVestidosDoCadaver + " cadaveres_sem_roupa=" + cadaveresSemRoupa
                 + (ultimoSemRoupa.isEmpty() ? "" : " ultimo_sem_roupa=" + ultimoSemRoupa) + " estouros=" + estouros + " saidas=" + saidas + " chapeus_que_caem=" + chapeusQueCaem + " feridas_alem_do_corte=" + feridasAlemDoCorte + " rastejantes=" + rastejantes + " meios_corpos=" + meiosCorpos + " torax_nos_rastejantes=" + toraxNosRastejantes + " cinturas_vivas=" + cinturasVivas + " cinturas_letais=" + cinturasLetais + " cinturas_vivas_da_letal=" + cinturasVivasDaLetal + " danos_limitados=" + danosLimitados + " limites_recusados=" + limitesRecusados + " cinturas_recusadas=" + CINTURAS_RECUSADAS.toString().replace(" ", "") + " derrubados_sem_perna=" + derrubadosSemPerna + " voos="
                 + voos + " roupas_levadas=" + roupasLevadas + " quadros_escondidos=" + escondidos + " avisos_enviados="
                 + avisosEnviados + " avisos_no_zumbi=" + avisosNoZumbi + " avisos_no_cadaver=" + avisosNoCadaver
@@ -1423,7 +1425,8 @@ public final class GoreCorte {
             return false;
         }
         String raiz = ossoAcimaDoCotovelo(cotovelo);
-        if (complemento || cortesDe(zumbi).contains(cotovelo) || jaCortado(zumbi, osso) || jaCortado(zumbi, raiz)) {
+        boolean cortadoNoAcerto = acerto != null ? jaCortado(zumbi, osso, acerto.fracao()) : jaCortado(zumbi, osso);
+        if (complemento || cortesDe(zumbi).contains(cotovelo) || cortadoNoAcerto || jaCortado(zumbi, raiz)) {
             return true;
         }
         String acessorio = nomeDoPendurado(cotovelo);
@@ -1568,12 +1571,15 @@ public final class GoreCorte {
             parte.setFakeDead(false);
             parte.setReanimateTime(-1.0f);
             parte.setFallOnFront("brucos".equals(n.linha().pose()));
+            marcasDaVidaForaDoPedaco += tirarMarcasDoCadaver(parte.getHumanVisual(), n.marca());
             GoreCorteLivre.colocar(parte.getHumanVisual(), n.marca());
             if (!GoreMetadeBaixo.posar(parte, n)) {
                 return false;
             }
+            GoreCorteLivre.Pedido daParte = new GoreCorteLivre.Pedido(corte.osso(), corte.fracao(), true);
             Roupas roupas = levarRoupas(zumbi, roupasDaCintura(corte.fracao()), true);
-            vestirParte(parte, roupas);
+            vestirParte(parte, roupas, daParte);
+            tirarFixosQueForam(zumbi, daParte);
             entregarAoTronco(zumbi, roupas);
             parte.setX(n.x());
             parte.setY(n.y());
@@ -1586,7 +1592,7 @@ public final class GoreCorte {
             parte.setCurrent(quadrado);
             GoreSemSaque.decidir(parte);
             GoreJogo.porNoChao(quadrado, parte);
-            levarPresos(zumbi, parte, new GoreCorteLivre.Pedido(corte.osso(), corte.fracao(), true));
+            levarPresos(zumbi, parte, daParte);
             if (GameServer.server) {
                 GameServer.sendCorpse(parte);
             }
@@ -1666,6 +1672,7 @@ public final class GoreCorte {
             return;
         }
         usarCartaDaQueda(corpo, cartas[0]);
+        GoreSombra.procurarOsso(corpo);
         devolverCartas(cartas, CARTAS_LIVRES);
     }
 
@@ -1775,7 +1782,7 @@ public final class GoreCorte {
     }
 
     static boolean cabecaParaEstourar(IsoZombie zumbi) {
-        for (GoreCorteLivre.Pedido feito : GoreCorteLivre.pedidosDaDecisao(zumbi)) {
+        for (GoreCorteLivre.Pedido feito : feitosNoZumbi(zumbi)) {
             if (naCabeca(feito.osso()) && !"mandibula".equals(feito.plano())) {
                 return false;
             }
@@ -1930,6 +1937,7 @@ public final class GoreCorte {
             if (GoreRede.autoridade()) {
                 entregarAoTronco(zumbi, levarRoupas(zumbi, ROUPAS.getOrDefault("pescoco", Set.of()), false, false));
                 presosParaOTronco(zumbi, new GoreCorteLivre.Pedido("Bip01_Neck", ESTOURO_NO_PESCOCO, true));
+                tirarFixosQueForam(zumbi, new GoreCorteLivre.Pedido("Bip01_Neck", ESTOURO_NO_PESCOCO, true));
                 GoreManchas.estouro(zumbi, semente, deX, deY);
                 estourarCabeca(zumbi, semente, deX, deY, pedacos, forte, rente);
                 GoreChapeu.soltarPendente(zumbi);
@@ -2128,10 +2136,24 @@ public final class GoreCorte {
             origem[2] + (filho[2] - origem[2]) * fracao};
     }
 
+    static boolean jaCortado(IsoZombie zumbi, String osso, float ponto) {
+        boolean cabeca = naCabeca(osso);
+        java.util.Set<String> feitos = new java.util.HashSet<>();
+        for (GoreCorteLivre.Pedido feito : feitosNoZumbi(zumbi)) {
+            boolean mesmoOsso = feito.osso().equals(osso);
+            if (mesmoOsso && (cabeca || feito.plano() != null || GoreCorteLivre.OSSO_DA_CINTURA.equals(osso) || feito.fracao() <= ponto)
+                    || !mesmoOsso && cabeca && naCabeca(feito.osso())) {
+                return true;
+            }
+            feitos.add(feito.osso());
+        }
+        return GoreCorteLivre.cortadoAcima(osso, feitos);
+    }
+
     static boolean jaCortado(IsoZombie zumbi, String osso) {
         boolean cabeca = naCabeca(osso);
         java.util.Set<String> feitos = new java.util.HashSet<>();
-        for (GoreCorteLivre.Pedido feito : GoreCorteLivre.pedidosDaDecisao(zumbi)) {
+        for (GoreCorteLivre.Pedido feito : feitosNoZumbi(zumbi)) {
             if (feito.osso().equals(osso) || cabeca && naCabeca(feito.osso())) {
                 return true;
             }
@@ -2164,7 +2186,7 @@ public final class GoreCorte {
 
     static void aplicarLivre(IsoZombie zumbi, GoreFerida.Corte corte, Classe classe, boolean explosao, float distancia, long semente,
                              float deX, float deY, IsoGameCharacter matador) {
-        if (jaCortado(zumbi, corte.osso())) {
+        if (jaCortado(zumbi, corte.osso(), corte.fracao())) {
             return;
         }
         boolean cintura = GoreCorteLivre.OSSO_DA_CINTURA.equals(corte.osso());
@@ -3170,6 +3192,9 @@ public final class GoreCorte {
                     if (local != null && locais.contains(local)) {
                         visuais.add(v);
                         GoreVisual.mudar(zumbi, GoreVisual.EVENTO_ROUPA, null, v, () -> doZumbi.remove(v));
+                        if (copiar && !estatico(v) && ossoDoFixo(v) != null) {
+                            copias.add(copia(v));
+                        }
                     } else if (copiar && !estatico(v)) {
                         copias.add(copia(v));
                     }
@@ -3256,8 +3281,10 @@ public final class GoreCorte {
             if (peca.pontaCortada() != null) {
                 parte.getHumanVisual().addBodyVisualFromClothingItemName(nomeDoCoto(peca.pontaCortada(), "corpo", true));
             }
-            vestirParte(parte, roupas);
-            lancarParte(zumbi, parte, decisao, semente, deX, deY, new GoreCorteLivre.Pedido(RAMO.get(peca.parte()), 0.5f, true));
+            GoreCorteLivre.Pedido daParte = new GoreCorteLivre.Pedido(RAMO.get(peca.parte()), 0.5f, true);
+            vestirParte(parte, roupas, daParte);
+            tirarFixosQueForam(zumbi, daParte);
+            lancarParte(zumbi, parte, decisao, semente, deX, deY, daParte);
         } finally {
             GoreTempo.terminar("parte_junta", relogioDoGore);
         }
@@ -3294,7 +3321,8 @@ public final class GoreCorte {
     static String contagemDosPresos() {
         return "presos_levados=" + presosLevados + " presos_no_corpo=" + presosNoCorpo + " presos_no_tronco=" + presosNoTronco + " roupas_no_tronco=" + roupasNoTronco + " cli_presos_saidos="
                 + presosSaidosNoCliente + " cli_presos_ficaram=" + presosFicaramNoCliente + " cli_presos_na_peca=" + presosNaPecaNoCliente
-                + " cli_presos_saidos_do_cadaver=" + presosSaidosDoCadaverNoCliente;
+                + " cli_presos_saidos_do_cadaver=" + presosSaidosDoCadaverNoCliente + " fixos_fora_da_peca=" + fixosForaDaPeca + " fixos_que_foram="
+                + fixosQueForam;
     }
 
     static boolean noRamo(String osso, String raiz) {
@@ -3513,13 +3541,88 @@ public final class GoreCorte {
         }
     }
 
-    static void vestirParte(IsoDeadBody parte, Roupas roupas) {
+    static String ossoDoFixo(ItemVisual visual) {
+        if (visual == null || marcaDoGore(visual.getClothingItemName())) {
+            return null;
+        }
+        zombie.core.skinnedmodel.population.ClothingItem item = visual.getClothingItem();
+        return item == null || item.attachBone == null || item.attachBone.isBlank() || "null".equals(item.attachBone) ? null : item.attachBone;
+    }
+
+    static boolean fixoVaiComAPeca(String osso, GoreCorteLivre.Pedido corte) {
+        if (osso == null || corte == null) {
+            return false;
+        }
+        if (corte.plano() != null) {
+            return noRamo(osso, GoreCabeca.OSSO) && GoreCabeca.ROUPAS.getOrDefault(corte.plano(), Set.of()).contains(LOCAL_DO_CHAPEU);
+        }
+        return noRamo(osso, corte.osso()) && !(osso.equals(corte.osso()) && corte.fracao() > 0.5f);
+    }
+
+    static int fixosSoDaPeca(HumanVisual visual, GoreCorteLivre.Pedido corte) {
+        ItemVisuals corpo = visual == null ? null : visual.getBodyVisuals();
+        if (corpo == null) {
+            return 0;
+        }
+        int antes = corpo.size();
+        corpo.removeIf(v -> {
+            String osso = ossoDoFixo(v);
+            return osso != null && !fixoVaiComAPeca(osso, corte);
+        });
+        return antes - corpo.size();
+    }
+
+    static List<ItemVisual> fixosQueVao(HumanVisual visual, GoreCorteLivre.Pedido corte) {
+        List<ItemVisual> vao = new ArrayList<>();
+        ItemVisuals corpo = visual == null ? null : visual.getBodyVisuals();
+        for (int i = 0; corpo != null && i < corpo.size(); i++) {
+            ItemVisual v = corpo.get(i);
+            if (fixoVaiComAPeca(ossoDoFixo(v), corte)) {
+                vao.add(v);
+            }
+        }
+        return vao;
+    }
+
+    static int tirarFixosQueForam(IsoDeadBody cadaver, GoreCorteLivre.Pedido corte) {
+        HumanVisual visual = cadaver == null ? null : cadaver.getHumanVisual();
+        List<ItemVisual> vao = fixosQueVao(visual, corte);
+        for (ItemVisual v : vao) {
+            visual.getBodyVisuals().remove(v);
+        }
+        fixosQueForam += vao.size();
+        return vao.size();
+    }
+
+    static int tirarFixosQueForam(IsoZombie zumbi, GoreCorteLivre.Pedido corte) {
+        HumanVisual visual = zumbi == null ? null : zumbi.getHumanVisual();
+        List<ItemVisual> vao = fixosQueVao(visual, corte);
+        for (ItemVisual v : vao) {
+            GoreVisual.mudar(zumbi, GoreVisual.EVENTO_ROUPA, null, () -> visual.getBodyVisuals().remove(v));
+        }
+        fixosQueForam += vao.size();
+        return vao.size();
+    }
+
+    static void tirarRoupasPresas(IsoZombie zumbi, Roupas roupas, GoreCorteLivre.Pedido corte) {
+        ItemVisuals doZumbi = zumbi.getItemVisuals();
+        for (ItemVisual v : doZumbi == null ? List.<ItemVisual>of() : new ArrayList<>(doZumbi)) {
+            if (!GoreVisual.saindo(zumbi, v) && !estatico(v) && fixoVaiComAPeca(ossoDoFixo(v), corte)) {
+                roupas.visuais().add(v);
+                GoreVisual.mudar(zumbi, GoreVisual.EVENTO_ROUPA, null, v, () -> doZumbi.remove(v));
+            }
+        }
+    }
+
+    static void vestirParte(IsoDeadBody parte, Roupas roupas, GoreCorteLivre.Pedido corte) {
         if (roupas != null) {
             for (ItemVisual par : roupas.copias()) {
                 parte.getHumanVisual().getBodyVisuals().add(par);
             }
         }
+        fixosForaDaPeca += fixosSoDaPeca(parte.getHumanVisual(), corte);
         GoreSemSaque.semSaque(parte);
+        GorePedacoLimpo.nascer(parte);
     }
 
     static void entregarAoTronco(IsoZombie zumbi, Roupas roupas) {
@@ -3567,12 +3670,16 @@ public final class GoreCorte {
             parte.setFakeDead(false);
             parte.setReanimateTime(-1.0f);
             parte.setFallOnFront(GoreSemente.uniforme(semente, 330) < 0.5f);
+            marcasDaVidaForaDoPedaco += tirarMarcasDoCadaver(parte.getHumanVisual(), marca);
             parte.getHumanVisual().addBodyVisualFromClothingItemName(marca);
             Roupas roupas = levarRoupas(zumbi, decisao.corte());
-            vestirParte(parte, roupas);
+            GoreCorteLivre.Pedido daParte = new GoreCorteLivre.Pedido(corte.osso(), corte.fracao(), true);
+            tirarRoupasPresas(zumbi, roupas, daParte);
+            vestirParte(parte, roupas, daParte);
+            tirarFixosQueForam(zumbi, daParte);
             entregarAoTronco(zumbi, roupas);
             partesLivres++;
-            lancarParte(zumbi, parte, decisao, semente, deX, deY, new GoreCorteLivre.Pedido(corte.osso(), corte.fracao(), true));
+            lancarParte(zumbi, parte, decisao, semente, deX, deY, daParte);
             GoreChapeu.soltarPendente(zumbi);
         } finally {
             GoreTempo.terminar("parte_livre", relogioDoGore);
@@ -3660,12 +3767,13 @@ public final class GoreCorte {
             parte.setReanimateTime(-1.0f);
             parte.setFallOnFront(GoreSemente.uniforme(semente, 330) < 0.5f);
             parte.getModData().rawset(GorePreFratura.CHAVE_DO_PEDACO, texto);
-            if (cratera != null) {
-                parte.getModData().rawset(GoreFeridaVisivel.CHAVE_DO_CADAVER, GoreFeridaVisivel.serializar(List.of(cratera)));
-            } else {
+            if (cratera == null) {
                 tirarMarcas(parte.getHumanVisual());
             }
-            vestirParte(parte, levarRoupas(zumbi, Set.of(), true));
+            vestirParte(parte, levarRoupas(zumbi, Set.of(), true), null);
+            if (cratera != null) {
+                parte.getModData().rawset(GoreFeridaVisivel.CHAVE_DO_CADAVER, GoreFeridaVisivel.serializar(List.of(cratera)));
+            }
             lancarParte(zumbi, parte, new Decisao(regiao, true, false, true), semente, deX, deY, rumo, null);
             if (parte.getSquare() != null && parte.getSquare().getStaticMovingObjects().contains(parte)) {
                 GoreManchas.pedaco(zumbi.getX(), zumbi.getY(), parte.getX(), parte.getY(), parte.getZ(), semente);
@@ -3718,12 +3826,15 @@ public final class GoreCorte {
         parte.setFakeDead(false);
         parte.setReanimateTime(-1.0f);
         parte.setFallOnFront(GoreSemente.uniforme(semente, 330) < 0.5f);
+        marcasDaVidaForaDoPedaco += tirarMarcasDoCadaver(parte.getHumanVisual(), marca);
         parte.getHumanVisual().addBodyVisualFromClothingItemName(marca);
         Roupas roupas = levarRoupas(zumbi, GoreCabeca.ROUPAS.getOrDefault(plano, Set.of()), false);
-        vestirParte(parte, roupas);
+        GoreCorteLivre.Pedido daParte = new GoreCorteLivre.Pedido(GoreCabeca.OSSO, 0.5f, true, plano, zumbi.isFemale());
+        vestirParte(parte, roupas, daParte);
+        tirarFixosQueForam(zumbi, daParte);
         entregarAoTronco(zumbi, roupas);
         partesLivres++;
-        lancarParte(zumbi, parte, decisao, semente, deX, deY, rumo, new GoreCorteLivre.Pedido(GoreCabeca.OSSO, 0.5f, true, plano, zumbi.isFemale()));
+        lancarParte(zumbi, parte, decisao, semente, deX, deY, rumo, daParte);
         GoreChapeu.soltarPendente(zumbi);
     }
 
@@ -3796,7 +3907,7 @@ public final class GoreCorte {
     }
 
     static int assinaturaDoColo(HumanVisual visual, ItemVisuals roupa) {
-        int h = visual == null ? 0 : java.util.Objects.hash(visual.getSkinTexture(), visual.getHairModel(), visual.getBeardModel(), cor(visual.getSkinColor()),
+        int h = visual == null ? 0 : java.util.Objects.hash(visual.isFemale(), visual.getSkinTexture(), visual.getHairModel(), visual.getBeardModel(), cor(visual.getSkinColor()),
                 cor(visual.getHairColor()), cor(visual.getBeardColor()));
         ItemVisuals corpo = visual == null ? null : visual.getBodyVisuals();
         for (ItemVisuals lista : new ItemVisuals[] {corpo, roupa}) {
@@ -3839,6 +3950,9 @@ public final class GoreCorte {
             HumanVisual visual = zumbi.getHumanVisual();
             HumanVisual doCorpo = cadaver.getHumanVisual();
             int antesDoColo = GameServer.server ? SEM_ASSINATURA : assinaturaSegura(visual, zumbi.getItemVisuals());
+            if (sexoDoCadaver(zumbi, cadaver, GameClient.client)) {
+                sexosDoColo++;
+            }
             if (visual != null && doCorpo != null && visual != doCorpo) {
                 if (!GameServer.server) {
                     visual.copyFrom(doCorpo);
@@ -3890,6 +4004,15 @@ public final class GoreCorte {
         }
         boolean trocou = zumbi.getPersistentOutfitID() != numero;
         zumbi.setPersistentOutfitID(numero, cliente || zumbi.isPersistentOutfitInit());
+        return trocou;
+    }
+
+    static boolean sexoDoCadaver(IsoZombie zumbi, IsoDeadBody cadaver, boolean cliente) throws ReflectiveOperationException {
+        if (!cliente || numeroDoCadaver(cadaver) == 0) {
+            return false;
+        }
+        boolean trocou = zumbi.isFemale() != cadaver.isFemale();
+        zumbi.setFemaleEtc(cadaver.isFemale());
         return trocou;
     }
 
@@ -3953,11 +4076,51 @@ public final class GoreCorte {
         return lido == null ? List.of() : lido.cortes();
     }
 
+    static List<String> cortesFeitosNoCadaver(IsoDeadBody cadaver) {
+        List<String> feitos = new ArrayList<>(cortesDoCadaver(cadaver));
+        Map<String, Float> ossos = pontosCortadosEmLivre(cadaver.getHumanVisual());
+        for (String corte : CORTES) {
+            if (!feitos.contains(corte) && cortadoEmLivre(corte, ossos)) {
+                feitos.add(corte);
+            }
+        }
+        return feitos;
+    }
+
+    static Map<String, Float> pontosCortadosEmLivre(HumanVisual visual) {
+        Map<String, Float> pontos = new java.util.HashMap<>();
+        ItemVisuals corpo = visual == null ? null : visual.getBodyVisuals();
+        for (int i = 0; corpo != null && i < corpo.size(); i++) {
+            GoreCorteLivre.Pedido feito = GoreCorteLivre.daMarca(corpo.get(i) == null ? null : corpo.get(i).getClothingItemName());
+            if (feito != null && !feito.parte()) {
+                float ponto = feito.plano() == null ? feito.fracao() : 0.0f;
+                pontos.merge(feito.osso(), ponto, Math::min);
+            }
+        }
+        return pontos;
+    }
+
+    static boolean cortadoEmLivre(String corte, Map<String, Float> pontos) {
+        GoreCorteLivre.Pedido livre = corte == null ? null : LIVRE_NO_CADAVER.get(corte);
+        if (livre == null) {
+            return false;
+        }
+        if (naCabeca(livre.osso())) {
+            return pontos.containsKey(livre.osso());
+        }
+        Float feito = pontos.get(livre.osso());
+        return feito != null && feito <= livre.fracao() || GoreCorteLivre.cortadoAcima(livre.osso(), pontos.keySet());
+    }
+
     static Roupas levarRoupasDoCadaver(IsoDeadBody cadaver, String corte, boolean real) {
         return levarRoupasDoCadaver(cadaver, ROUPAS.getOrDefault(corte, Set.of()), real);
     }
 
     static Roupas levarRoupasDoCadaver(IsoDeadBody cadaver, Set<String> locais, boolean real) {
+        return levarRoupasDoCadaver(cadaver, locais, real, false);
+    }
+
+    static Roupas levarRoupasDoCadaver(IsoDeadBody cadaver, Set<String> locais, boolean real, boolean copiar) {
         List<ItemVisual> copias = new ArrayList<>();
         List<Object[]> itens = new ArrayList<>();
         WornItems vestidos = cadaver.getWornItems();
@@ -3971,9 +4134,22 @@ public final class GoreCorte {
                 String local = onde.toString();
                 if (locais.contains(local)) {
                     vestidos.remove(item);
+                    ItemVisual fixo = copiar ? item.getVisual() : null;
+                    if (fixo != null && !estatico(fixo) && ossoDoFixo(fixo) != null) {
+                        copias.add(copia(fixo));
+                    }
                     if (real) {
                         itens.add(new Object[] {onde, item});
                     }
+                }
+            }
+        }
+        if (copiar) {
+            ItemVisuals restantes = new ItemVisuals();
+            cadaver.getItemVisuals(restantes);
+            for (ItemVisual v : restantes) {
+                if (v != null && !estatico(v)) {
+                    copias.add(copia(v));
                 }
             }
         }
@@ -3981,11 +4157,175 @@ public final class GoreCorte {
         return new Roupas(itens, List.of(), copias);
     }
 
-    static void cortarCadaver(IsoDeadBody cadaver, Decisao decisao, long semente) throws java.io.IOException,
+    static final Map<String, GoreCorteLivre.Pedido> LIVRE_NO_CADAVER = Map.of("pescoco", new GoreCorteLivre.Pedido("Bip01_Neck", 0.5f, false),
+            "cotovelo_E", new GoreCorteLivre.Pedido("Bip01_L_Forearm", 0.1f, false), "cotovelo_D", new GoreCorteLivre.Pedido("Bip01_R_Forearm", 0.1f, false),
+            "punho_E", new GoreCorteLivre.Pedido("Bip01_L_Forearm", 0.9f, false), "punho_D", new GoreCorteLivre.Pedido("Bip01_R_Forearm", 0.9f, false),
+            "joelho_E", new GoreCorteLivre.Pedido("Bip01_L_Calf", 0.1f, false), "joelho_D", new GoreCorteLivre.Pedido("Bip01_R_Calf", 0.1f, false),
+            "tornozelo_E", new GoreCorteLivre.Pedido("Bip01_L_Calf", 0.9f, false), "tornozelo_D", new GoreCorteLivre.Pedido("Bip01_R_Calf", 0.9f, false));
+
+    static String marcaNoCadaver(String corte, boolean parte) {
+        GoreCorteLivre.Pedido livre = corte == null ? null : LIVRE_NO_CADAVER.get(corte);
+        return livre == null ? null : GoreCorteLivre.marca(livre.osso(), livre.fracao(), parte);
+    }
+
+    private static volatile long pedacosAntigosConvertidos;
+    private static volatile long marcasDoCadaverForaDoPedaco;
+    private static volatile long marcasDaVidaForaDoPedaco;
+    static final String LOCAL_DO_CHAPEU = "base:hat";
+    private static volatile long fixosForaDaPeca;
+    private static volatile long fixosQueForam;
+
+    static boolean marcaDoGore(String nome) {
+        return nome != null && (nome.startsWith(PREFIXO) || nome.startsWith(GoreCorteLivre.MARCA));
+    }
+
+    static GoreCorteLivre.Pedido pedidoDaMarca(String nome) {
+        if (nome == null || !nome.startsWith(PREFIXO)) {
+            return GoreCorteLivre.daMarca(nome);
+        }
+        String resto = nome.substring(PREFIXO.length());
+        for (Map.Entry<String, GoreCorteLivre.Pedido> e : LIVRE_NO_CADAVER.entrySet()) {
+            if (resto.startsWith(e.getKey() + "_parte_")) {
+                return new GoreCorteLivre.Pedido(e.getValue().osso(), e.getValue().fracao(), true);
+            }
+            if (resto.startsWith(e.getKey() + "_corpo_") && !resto.endsWith("_pendurado")) {
+                return e.getValue();
+            }
+        }
+        return null;
+    }
+
+    static void trocarCotosPorLivres(HumanVisual visual) {
+        for (ItemVisual v : new ArrayList<>(visual.getBodyVisuals())) {
+            String nome = v == null ? null : v.getClothingItemName();
+            GoreCorteLivre.Pedido p = nome == null || !nome.startsWith(PREFIXO) ? null : pedidoDaMarca(nome);
+            if (p == null || p.parte()) {
+                continue;
+            }
+            String livre = GoreCorteLivre.marca(p.osso(), p.fracao(), false);
+            if (GoreCorteLivre.colocar(visual, livre) || GoreCorteLivre.temMarca(visual, livre)) {
+                visual.getBodyVisuals().remove(v);
+            }
+        }
+    }
+
+    static List<GoreCorteLivre.Pedido> feitosNoZumbi(IsoZombie zumbi) {
+        List<GoreCorteLivre.Pedido> feitos = new ArrayList<>(GoreCorteLivre.pedidosDaDecisao(zumbi));
+        HumanVisual visual = zumbi == null ? null : zumbi.getHumanVisual();
+        ItemVisuals corpo = visual == null ? null : visual.getBodyVisuals();
+        for (int i = 0; corpo != null && i < corpo.size(); i++) {
+            String nome = corpo.get(i) == null ? null : corpo.get(i).getClothingItemName();
+            GoreCorteLivre.Pedido antigo = nome == null || !nome.startsWith(PREFIXO) ? null : pedidoDaMarca(nome);
+            if (antigo != null && !antigo.parte()) {
+                feitos.add(antigo);
+            }
+        }
+        return feitos;
+    }
+
+    static int tirarMarcasDoCadaver(HumanVisual visual, String marcaDaParte) {
+        ItemVisuals corpo = visual == null ? null : visual.getBodyVisuals();
+        if (corpo == null) {
+            return 0;
+        }
+        GoreCorteLivre.Pedido parte = GoreCorteLivre.daMarca(marcaDaParte);
+        int antes = corpo.size();
+        corpo.removeIf(item -> {
+            String nome = item == null ? null : item.getClothingItemName();
+            return marcaDoGore(nome) && !GoreCorteLivre.abaixoDaParte(pedidoDaMarca(nome), parte);
+        });
+        int tiradas = antes - corpo.size();
+        trocarCotosPorLivres(visual);
+        GoreCorteLivre.esquecer(visual);
+        return tiradas;
+    }
+
+    static int tirarHerdadasDoPedacoAntigo(HumanVisual visual) {
+        ItemVisuals corpo = visual == null ? null : visual.getBodyVisuals();
+        if (corpo == null) {
+            return 0;
+        }
+        GoreCorteLivre.Pedido daPeca = null;
+        for (ItemVisual item : corpo) {
+            GoreCorteLivre.Pedido p = item == null ? null : pedidoDaMarca(item.getClothingItemName());
+            daPeca = p != null && p.parte() ? p : daPeca;
+        }
+        GoreCorteLivre.Pedido parte = daPeca;
+        int antes = corpo.size();
+        corpo.removeIf(item -> {
+            String nome = item == null ? null : item.getClothingItemName();
+            return marcaDoGore(nome) && !nome.contains("_parte_") && !GoreCorteLivre.abaixoDaParte(pedidoDaMarca(nome), parte);
+        });
+        int tiradas = antes - corpo.size();
+        trocarCotosPorLivres(visual);
+        GoreCorteLivre.esquecer(visual);
+        return tiradas;
+    }
+
+    static void herdadasDoPedacoSalvo(IsoDeadBody pedaco) {
+        HumanVisual visual = pedaco.getHumanVisual();
+        boolean fragmento = pedaco.hasModData() && pedaco.getModData().rawget(GorePreFratura.CHAVE_DO_PEDACO) != null;
+        List<GoreCorteLivre.Pedido> livres = visual == null || fragmento ? List.of() : GoreCorteLivre.pedidosDoVisual(visual);
+        if (!livres.isEmpty() && livres.get(0).parte()) {
+            marcasDoCadaverForaDoPedaco += tirarHerdadasDoPedacoAntigo(visual);
+        }
+    }
+
+    static String marcaDoPedacoAntigo(IsoDeadBody pedaco) {
+        HumanVisual visual = pedaco == null ? null : pedaco.getHumanVisual();
+        Lido lido = visual == null ? null : ler(pedaco, visual);
+        if (lido == null || lido.parte() == null) {
+            return null;
+        }
+        List<GoreCorteLivre.Pedido> livres = GoreCorteLivre.pedidosDoVisual(visual);
+        if (!livres.isEmpty() && livres.get(0).parte()) {
+            return null;
+        }
+        return marcaNoCadaver(lido.parte(), true);
+    }
+
+    static void fixosDoCorpoSalvo(IsoDeadBody corpo) {
+        HumanVisual visual = corpo.getHumanVisual();
+        for (ItemVisual v : new ArrayList<>(visual.getBodyVisuals())) {
+            tirarFixosQueForam(corpo, pedidoDaMarca(v.getClothingItemName()));
+        }
+    }
+
+    static void fixosDoPedacoSalvo(IsoDeadBody pedaco) {
+        HumanVisual visual = pedaco.getHumanVisual();
+        GoreCorteLivre.Pedido corte = null;
+        for (int i = 0; visual != null && i < visual.getBodyVisuals().size(); i++) {
+            GoreCorteLivre.Pedido p = pedidoDaMarca(visual.getBodyVisuals().get(i).getClothingItemName());
+            corte = p != null && p.parte() ? p : corte;
+        }
+        fixosForaDaPeca += fixosSoDaPeca(visual, corte);
+    }
+
+    static boolean converterPedacoAntigo(IsoDeadBody pedaco) {
+        try {
+            String marca = marcaDoPedacoAntigo(pedaco);
+            if (marca == null || !GoreCorteLivre.colocar(pedaco.getHumanVisual(), marca)) {
+                return false;
+            }
+            marcasDoCadaverForaDoPedaco += tirarHerdadasDoPedacoAntigo(pedaco.getHumanVisual());
+            pedacosAntigosConvertidos++;
+            return true;
+        } catch (Throwable erro) {
+            falhar(erro);
+            return false;
+        }
+    }
+
+    static boolean cortarCadaver(IsoDeadBody cadaver, Decisao decisao, long semente) throws java.io.IOException,
             ReflectiveOperationException {
-        cadaver.getHumanVisual().addBodyVisualFromClothingItemName(nomeDoCoto(decisao.corte(), "corpo", decisao.destruido()));
-        soltarDoCadaver(cadaver, nomeDoCoto(decisao.corte(), "parte", decisao.destruido()), levarRoupasDoCadaver(cadaver, decisao.corte(),
-                true), semente, new GoreCorteLivre.Pedido(RAMO.get(decisao.corte()), 0.5f, true));
+        String corpo = marcaNoCadaver(decisao.corte(), false);
+        String parte = marcaNoCadaver(decisao.corte(), true);
+        if (corpo == null || parte == null || !GoreCorteLivre.colocar(cadaver.getHumanVisual(), corpo)) {
+            return false;
+        }
+        soltarDoCadaver(cadaver, parte, levarRoupasDoCadaver(cadaver, ROUPAS.getOrDefault(decisao.corte(), Set.of()), true, true), semente,
+                new GoreCorteLivre.Pedido(RAMO.get(decisao.corte()), 0.5f, true), GoreParte.ITEM_DO_COTO.get(decisao.corte()));
+        return true;
     }
 
     static void cortarCabecaDoCadaver(IsoDeadBody cadaver, String plano, long semente) throws java.io.IOException,
@@ -3994,39 +4334,37 @@ public final class GoreCorte {
         GoreCorteLivre.esquecer(cadaver.getHumanVisual());
         soltarDoCadaver(cadaver, GoreCorteLivre.marcaDaCabeca(plano, true),
                 levarRoupasDoCadaver(cadaver, GoreCabeca.ROUPAS.getOrDefault(plano, Set.of()), true), semente,
-                new GoreCorteLivre.Pedido(GoreCabeca.OSSO, 0.5f, true, plano, cadaver.isFemale()));
+                new GoreCorteLivre.Pedido(GoreCabeca.OSSO, 0.5f, true, plano, cadaver.isFemale()), null);
     }
 
-    static boolean cabecaCortada(IsoDeadBody cadaver) {
-        if (cortesDoCadaver(cadaver).contains("pescoco")) {
-            return true;
-        }
-        for (GoreCorteLivre.Pedido feito : GoreCorteLivre.pedidosDoVisual(cadaver.getHumanVisual())) {
-            if (naCabeca(feito.osso())) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static void soltarDoCadaver(IsoDeadBody cadaver, String marcaDaParte, Roupas roupas, long semente, GoreCorteLivre.Pedido corte)
-            throws java.io.IOException, ReflectiveOperationException {
+    private static void soltarDoCadaver(IsoDeadBody cadaver, String marcaDaParte, Roupas roupas, long semente, GoreCorteLivre.Pedido corte,
+                                        String item) throws java.io.IOException, ReflectiveOperationException {
         java.nio.ByteBuffer dados = java.nio.ByteBuffer.allocate(1 << 20);
         cadaver.save(dados, false);
         dados.flip();
         dados.get();
         dados.get();
         IsoDeadBody parte = new IsoDeadBody(IsoWorld.instance.currentCell);
-        parte.load(dados, IsoWorld.getWorldVersion(), false);
+        GoreSemSaque.COPIANDO.set(Boolean.TRUE);
+        try {
+            parte.load(dados, IsoWorld.getWorldVersion(), false);
+        } finally {
+            GoreSemSaque.COPIANDO.remove();
+        }
         parte.getObjectID().reset();
         campo("characterOnlineId").setShort(parte, (short) -1);
         parte.setFakeDead(false);
         parte.setReanimateTime(-1.0f);
-        parte.getHumanVisual().addBodyVisualFromClothingItemName(marcaDaParte);
-        for (ItemVisual par : roupas.copias()) {
-            parte.getHumanVisual().getBodyVisuals().add(par);
+        marcasDoCadaverForaDoPedaco += tirarMarcasDoCadaver(parte.getHumanVisual(), marcaDaParte);
+        if (!GoreCorteLivre.colocar(parte.getHumanVisual(), marcaDaParte)) {
+            return;
         }
-        GoreSemSaque.semSaque(parte);
+        if (item != null) {
+            parte.getModData().rawset(GoreParte.CHAVE_DO_ITEM, item);
+        }
+        vestirParte(parte, roupas, corte);
+        GorePedaco.assentar(parte);
+        tirarFixosQueForam(cadaver, corte);
         float ang = (float) (2.0 * Math.PI * GoreSemente.uniforme(semente, 340));
         float distancia = 0.35f + 0.4f * GoreSemente.uniforme(semente, 341);
         float x = cadaver.getX() + (float) Math.cos(ang) * distancia;
@@ -4062,7 +4400,9 @@ public final class GoreCorte {
     static void cabecaNoCadaverCliente(IsoDeadBody cadaver, String plano, long semente) {
         GoreCorteLivre.colocar(cadaver.getHumanVisual(), GoreCorteLivre.marcaDaCabeca(plano, false));
         levarRoupasDoCadaver(cadaver, GoreCabeca.ROUPAS.getOrDefault(plano, Set.of()), false);
-        tirarPresosDoCadaver(cadaver, new GoreCorteLivre.Pedido(GoreCabeca.OSSO, 0.5f, true, plano, cadaver.isFemale()));
+        GoreCorteLivre.Pedido daParte = new GoreCorteLivre.Pedido(GoreCabeca.OSSO, 0.5f, true, plano, cadaver.isFemale());
+        tirarPresosDoCadaver(cadaver, daParte);
+        tirarFixosQueForam(cadaver, daParte);
         GoreCadaver.redesenhar(cadaver);
         aplicados++;
         if (GoreSangue.sangueLigado()) {
@@ -4075,8 +4415,22 @@ public final class GoreCorte {
         if (!cortesDoCadaver(cadaver).contains(decisao.corte())) {
             cadaver.getHumanVisual().addBodyVisualFromClothingItemName(nomeDoCoto(decisao.corte(), "corpo", decisao.destruido()));
         }
-        levarRoupasDoCadaver(cadaver, decisao.corte(), false);
-        tirarPresosDoCadaver(cadaver, new GoreCorteLivre.Pedido(RAMO.get(decisao.corte()), 0.5f, true));
+        depoisDoCorteNoCadaverCliente(cadaver, decisao.corte(), semente);
+    }
+
+    static void corteDoCadaverNoCliente(IsoDeadBody cadaver, String corte, long semente) {
+        String marca = marcaNoCadaver(corte, false);
+        if (marca != null) {
+            GoreCorteLivre.colocar(cadaver.getHumanVisual(), marca);
+        }
+        depoisDoCorteNoCadaverCliente(cadaver, corte, semente);
+    }
+
+    private static void depoisDoCorteNoCadaverCliente(IsoDeadBody cadaver, String corte, long semente) {
+        levarRoupasDoCadaver(cadaver, corte, false);
+        GoreCorteLivre.Pedido daParte = new GoreCorteLivre.Pedido(RAMO.get(corte), 0.5f, true);
+        tirarPresosDoCadaver(cadaver, daParte);
+        tirarFixosQueForam(cadaver, daParte);
         GoreCadaver.redesenhar(cadaver);
         aplicados++;
         if (GoreSangue.sangueLigado()) {
@@ -4538,6 +4892,7 @@ public final class GoreCorte {
             List<GoreCorteLivre.Pedido> livresDoDono = GoreCorteLivre.pedidosDoVisual(visual);
             if (!livresDoDono.isEmpty()) {
                 esconderLivre(jogador, livresDoDono, dono);
+                GoreSombra.desenhado(jogador, dono, livresDoDono.get(0), livresDoDono);
             }
             Lido lido = ler(dono, visual);
             if (!livresDoDono.isEmpty() || lido != null && !lido.cortes().isEmpty()) {
@@ -4597,6 +4952,7 @@ public final class GoreCorte {
                         }
                     }
                 }
+                GoreSombra.desenhado(jogador, dono, pedidoDaMarca(PREFIXO + lido.parte() + "_parte_"));
                 escondidos++;
                 return;
             }
@@ -4624,6 +4980,76 @@ public final class GoreCorte {
         }
     }
 
+    static boolean planoCorta() {
+        return !GameServer.server && GoreCorteVisivel.podeDesenhar() && (!GoreCorteVisivel.viewpointPresente() || GoreCamada3D.ativa());
+    }
+
+    static final float PERTO_DA_JUNTA_NO_CORPO = 0.25f;
+
+    static boolean endireita(GoreCorteLivre.Pedido pedido) {
+        return GoreCorteLivre.pertoDaJunta(pedido) && (pedido.parte() || pedido.fracao() <= PERTO_DA_JUNTA_NO_CORPO);
+    }
+
+    static void endireitar(AnimationPlayer jogador, SkinningData dados, Map<String, Integer> indices, GoreCorteLivre.Pedido pedido, boolean[] presas) {
+        if (!endireita(pedido)) {
+            return;
+        }
+        String acima = GoreCorteLivre.ACIMA.get(pedido.osso());
+        if (pedido.parte()) {
+            seguir(jogador, dados, indices.get(pedido.osso()), indices.get(acima), presas);
+            return;
+        }
+        seguir(jogador, dados, indices.get(acima), indices.get(pedido.osso()), presas);
+        seguir(jogador, dados, indices.get(acima), indices.get(GoreCorteLivre.FILHO.get(pedido.osso())), presas);
+    }
+
+    private static void seguir(AnimationPlayer jogador, SkinningData dados, Integer fica, Integer segue, boolean[] presas) {
+        if (fica == null || segue == null || dados.boneOffset == null || Math.max(fica, segue) >= Math.min(presas.length, dados.boneOffset.size())
+                || presas[segue] || dados.boneOffset.get(fica) == null || dados.boneOffset.get(segue) == null) {
+            return;
+        }
+        Matrix4f repouso = Matrix4f.invert(dados.boneOffset.get(segue), new Matrix4f());
+        if (repouso != null) {
+            Matrix4f daPele = Matrix4f.mul(dados.boneOffset.get(fica), jogador.getModelTransformAt(fica), new Matrix4f());
+            Matrix4f.mul(repouso, daPele, jogador.getModelTransformAt(segue));
+        }
+    }
+
+    private static int vizinhoDoCorte(Esqueleto esqueleto, int osso) {
+        String nome = esqueleto.doIndice().get(osso);
+        Integer filho = nome == null || !GoreCorteLivre.OSSOS_DOS_MEMBROS.contains(nome) ? null : esqueleto.indices.get(GoreCorteLivre.FILHO.get(nome));
+        return filho == null ? -1 : filho;
+    }
+
+    static boolean comOutroPrograma(zombie.core.skinnedmodel.model.ModelInstance p) {
+        zombie.core.skinnedmodel.shader.Shader efeito = p.model == null || p.model.isStatic || p.parentBoneName != null || p.attachmentNameParent != null ? null
+                : p.model.effect;
+        return efeito != null && !"basicEffect".equalsIgnoreCase(efeito.getName());
+    }
+
+    private static boolean[] ossosComPecaPresa(AnimationPlayer jogador, Esqueleto esqueleto, int total) {
+        zombie.core.skinnedmodel.advancedanimation.AnimatedModel modelo = GoreCorpo.modelo(jogador);
+        zombie.core.skinnedmodel.model.ModelInstance raiz = modelo == null ? null : modelo.getModelInstance();
+        if (raiz == null || comOutroPrograma(raiz)) {
+            return null;
+        }
+        boolean[] presas = new boolean[total];
+        for (int k = 0; k < raiz.sub.size(); k++) {
+            zombie.core.skinnedmodel.model.ModelInstance p = raiz.sub.get(k);
+            if (comOutroPrograma(p)) {
+                return null;
+            }
+            zombie.scripting.objects.ModelAttachment a = raiz.getAttachmentById(p.attachmentNameParent);
+            a = a == null ? raiz.getAttachmentById(p.parentBoneName) : a;
+            String nome = a == null ? p.parentBoneName : a.getBone();
+            Integer i = nome == null ? null : esqueleto.indices.get(nome);
+            if (i != null && i < total) {
+                presas[i] = true;
+            }
+        }
+        return presas;
+    }
+
     static void esconderLivre(AnimationPlayer jogador, List<GoreCorteLivre.Pedido> pedidos, Object dono) {
         SkinningData dados = jogador.getSkinningData();
         if (dados == null || dados.boneIndices == null || dados.skeletonHierarchy == null) {
@@ -4633,6 +5059,12 @@ public final class GoreCorte {
         Esqueleto esqueleto = ESQUELETOS.computeIfAbsent(dados, d -> new Esqueleto(tabelaDoCorpo(d.boneIndices, mulher),
                 d.boneIndices, d.skeletonHierarchy));
         int total = jogador.getModelTransformsCount();
+        boolean[] presas = dono instanceof IsoDeadBody && planoCorta() ? ossosComPecaPresa(jogador, esqueleto, total) : null;
+        if (presas != null) {
+            for (GoreCorteLivre.Pedido pedido : pedidos) {
+                endireitar(jogador, dados, esqueleto.indices, pedido, presas);
+            }
+        }
         float[] pontos = PONTOS.get();
         int[] ossos = OSSOS_DO_PEDIDO.get();
         int n = 0;
@@ -4668,14 +5100,16 @@ public final class GoreCorte {
             n++;
         }
         int fechados = 0;
+        boolean peca = !pedidos.isEmpty() && pedidos.get(0).parte();
         Integer daCintura = esqueleto.indices.get(GoreCorteLivre.OSSO_DA_CINTURA);
         for (int k = 0; k < n; k++) {
             boolean parte = ossos[k] < 0;
             int osso = parte ? -1 - ossos[k] : ossos[k];
             int[] lista = daCintura != null && osso == daCintura ? esqueleto.fechadosDaCintura(parte)
                     : parte ? esqueleto.foraDoRamoLivre(osso, total) : esqueleto.ramoLivre(osso);
+            int vizinho = presas == null || peca ? -1 : vizinhoDoCorte(esqueleto, osso);
             for (int i : lista) {
-                if (i < total && (parte || i != osso)) {
+                if (i < total && (parte || i != osso) && (presas == null || presas[i] || !peca && i != vizinho)) {
                     fechar(jogador.getModelTransformAt(i), pontos[k * 3], pontos[k * 3 + 1], pontos[k * 3 + 2]);
                     fechados++;
                 }
@@ -4683,7 +5117,7 @@ public final class GoreCorte {
         }
         GoreTripa.mover(jogador, esqueleto.indices, dono, pedidos);
         GoreRegistro.ossos(dono, fechados, total);
-        if (fechados == 0) {
+        if (fechados == 0 && presas == null) {
             return;
         }
         if (!pedidos.isEmpty() && pedidos.get(0).parte()) {

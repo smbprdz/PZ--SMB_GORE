@@ -28,6 +28,7 @@ import zombie.core.skinnedmodel.model.ModelInstanceRenderData;
 import zombie.core.skinnedmodel.model.ModelSlotRenderData;
 import zombie.core.skinnedmodel.model.SkinningData;
 import zombie.core.skinnedmodel.model.VertexBufferObject;
+import zombie.core.skinnedmodel.model.ModelMesh;
 import zombie.core.skinnedmodel.shader.Shader;
 import zombie.core.skinnedmodel.visual.HumanVisual;
 import zombie.core.skinnedmodel.visual.IHumanVisual;
@@ -43,13 +44,14 @@ import se.krka.kahlua.vm.KahluaTable;
 public final class GoreCorteLivre {
     static final int OSSOS = 60;
     static final int VAGAS = 24;
-    static final int CORTES_MAX = 4;
+    static final int CORTES_MAX = 5;
+    static final String MANDIBULA = "mandibula";
+    private static final ThreadLocal<FloatBuffer> RAIOS = ThreadLocal.withInitial(() -> BufferUtils.createFloatBuffer(CORTES_MAX));
+    private static final ThreadLocal<FloatBuffer> MATRIZES = ThreadLocal.withInitial(() -> BufferUtils.createFloatBuffer(CORTES_MAX * 16));
     static final int FAIXA = 32;
     static final float BIND_IGUAL = 1.0e-5f;
     static final float RAIO_SEM_PERFIL = 0.04f;
     static final String MARCA = "SMBGORE_Livre_";
-    static final String MALHA_DO_GORE = "skinned/smbgore/";
-    static final String MALHA_DO_GORE_4222 = "media/models_x/" + MALHA_DO_GORE;
     static final float ENTRADA_MAXIMA = 0.45f;
     static final float ALTURA_DA_CABECA = 0.14f;
     static final String OSSO_DA_CINTURA = "Bip01_Spine";
@@ -85,15 +87,31 @@ public final class GoreCorteLivre {
             "Bip01_R_Forearm", "Bip01_L_Forearm", "Bip01_L_Hand", "Bip01_R_Forearm", "Bip01_R_Hand", "Bip01_L_Thigh",
             "Bip01_L_Calf", "Bip01_R_Thigh", "Bip01_R_Calf", "Bip01_L_Calf", "Bip01_L_Foot", "Bip01_R_Calf",
             "Bip01_R_Foot", "Bip01_Neck", "Bip01_Head", OSSO_DA_CINTURA, "Bip01_Spine1");
+    static final Set<String> OSSOS_DOS_MEMBROS = Set.of("Bip01_L_UpperArm", "Bip01_L_Forearm", "Bip01_L_Hand", "Bip01_R_UpperArm",
+            "Bip01_R_Forearm", "Bip01_R_Hand", "Bip01_L_Thigh", "Bip01_L_Calf", "Bip01_L_Foot", "Bip01_R_Thigh", "Bip01_R_Calf", "Bip01_R_Foot");
+    static final float PERTO_DA_JUNTA = 0.35f;
+    static final float PESO_DAS_DUAS_PERNAS = 0.05f;
+    static final Set<String> JUNTAS_DO_MEIO = Set.of("Bip01_L_Forearm", "Bip01_R_Forearm", "Bip01_L_Calf", "Bip01_R_Calf");
+    static final Set<String> OSSOS_DAS_PERNAS = Set.of("Bip01_L_Thigh", "Bip01_L_Calf", "Bip01_L_Foot", "Bip01_R_Thigh", "Bip01_R_Calf", "Bip01_R_Foot");
     static final Map<String, String> ACIMA = Map.of("Bip01_L_Forearm", "Bip01_L_UpperArm", "Bip01_R_Forearm", "Bip01_R_UpperArm",
             "Bip01_L_Calf", "Bip01_L_Thigh", "Bip01_R_Calf", "Bip01_R_Thigh", GoreCabeca.OSSO, "Bip01_Neck", "Bip01_L_Thigh",
             OSSO_DA_CINTURA, "Bip01_R_Thigh", OSSO_DA_CINTURA);
     static final Map<String, String> OSSO_DA_MARCA = Map.of("bracoE", "Bip01_L_UpperArm", "antebracoE", "Bip01_L_Forearm", "bracoD",
             "Bip01_R_UpperArm", "antebracoD", "Bip01_R_Forearm", "coxaE", "Bip01_L_Thigh", "canelaE", "Bip01_L_Calf", "coxaD",
             "Bip01_R_Thigh", "canelaD", "Bip01_R_Calf", "pescoco", "Bip01_Neck", GorePartes.CINTURA, OSSO_DA_CINTURA);
-    static final String VARIAVEIS = "float smbLado;\nfloat smbMembro;\nfloat smbAtivo;\nfloat smbCorpo;\nfloat smbCorteN;\nvec3 smbPos;\n"
-            + "vec4 smbOlho;\nvec3 smbNormal;\nfloat smbCelVert;\nfloat smbCelRegiao;\nvec3 smbCelPos;\n"
-            + "vec3 smbTangente;\nvec3 smbBitangente;\nvec3 smbVista;\nvec3 smbEixoX;\nvec3 smbEixoY;\nvec3 smbEixoZ;\n";
+    static final String LADOS = ladosDeclarados();
+    static final String LADOS_ZERADOS = ladosZerados();
+    static final String SUMIR = "bool smbSumir()\n{\n\treturn " + maiorLado() + " > 0.0;\n}\n\n";
+    static final boolean RESTO_NO_PACOTE = CORTES_MAX % 4 == 1;
+    static final String VARIAVEIS = "vec4 smbPacoteA;\nvec4 smbPacoteB;\nvec3 smbPos;\n"
+            + "vec4 smbOlho;\nvec3 smbNormal;\nvec3 smbCelPos;\n"
+            + "vec3 smbTangente;\nvec3 smbBitangente;\nvec4 smbVista;\nvec3 smbEixoX;\nvec3 smbEixoY;\nvec3 smbEixoZ;\n" + LADOS;
+    static final String SOLTAS = "float smbLado;\nfloat smbMembro;\nfloat smbAtivo;\nfloat smbCorpo;\nfloat smbCorteN;\nfloat smbCelVert;\nfloat smbCelRegiao;\n"
+            + (RESTO_NO_PACOTE ? "float smbLadoResto;\n" : "") + "\n";
+    static final String EMPACOTAR = "void smbEmpacotar()\n{\n\tsmbPacoteA = vec4(smbLado, smbMembro, smbAtivo, smbCorpo);\n"
+            + "\tsmbPacoteB = vec4(smbCorteN, smbCelVert, smbCelRegiao, " + (RESTO_NO_PACOTE ? "smbLadoResto" : "0.0") + ");\n}\n\n";
+    static final String DESEMPACOTAR = "void smbDesempacotar()\n{\n\tsmbLado = smbPacoteA.x;\n\tsmbMembro = smbPacoteA.y;\n\tsmbAtivo = smbPacoteA.z;\n"
+            + "\tsmbCorpo = smbPacoteA.w;\n\tsmbCorteN = smbPacoteB.x;\n\tsmbCelVert = smbPacoteB.y;\n\tsmbCelRegiao = smbPacoteB.z;\n}\n\n";
     static final String CELULA_FUNCOES = """
             float smbCelDentro(float dom, vec3 pos)
             {
@@ -167,7 +185,8 @@ public final class GoreCorteLivre {
             + "\t\tsmbCelVert = smbCelDecide(smbCelRegiao, smbCelPos);\n\t}\n";
     static final String PEDACO_COMECO = "\tif (smbCelAtiva())\n\t{\n\t\tfloat smbBordaP;\n\t\tif (smbForaDoPedaco(smbBordaP))\n\t\t\tdiscard;\n";
     static final String PEDACO_FRENTE = "\t\tsmbMarca = smbBordaDoPedaco(smbBordaP, smbCelPos);\n\t\tsmbEnsopado = max(smbEnsopado, 0.5 * smbBordaP);\n\t}\n";
-    static final String ACESSO_VERTICE = "uniform vec4 SmbEstado;\nuniform vec4 SmbCorte[4];\nuniform vec4 SmbCentro[4];\nuniform vec4 SmbRaio;\n"
+    static final String ACESSO_VERTICE = "uniform vec4 SmbEstado;\nuniform vec4 SmbCorte[" + CORTES_MAX + "];\nuniform vec4 SmbCentro[" + CORTES_MAX
+            + "];\nuniform float SmbRaio[" + CORTES_MAX + "];\n"
             + "uniform vec4 SmbOssos[15];\n"
             + "uniform mat4 SmbBind[24];\nuniform vec4 SmbFeridas;\n\n"
             + "vec4 smbFeridas()\n{\n\treturn SmbFeridas;\n}\n\n"
@@ -181,44 +200,57 @@ public final class GoreCorteLivre {
             + "float smbPesoDoVertice(int i)\n{\n\treturn boneWeights[i];\n}\n\n"
             + "vec3 smbVertice()\n{\n\treturn vertex.xyz;\n}\n\n"
             + "uniform vec4 SmbCelula[" + GorePreFratura.TEXELS + "];\n\nvec4 smbCelula(int i)\n{\n\treturn SmbCelula[i];\n}\n\n" + CELULA_FUNCOES;
-    static final String VERTICE_DECLARA = VARIAVEIS.replace("float smb", "out float smb").replace("vec3 smb", "out vec3 smb")
-            .replace("vec4 smb", "out vec4 smb") + ACESSO_VERTICE;
-    static final String VERTICE_MEMBRO = "\tvec4 smbSoma[4];\n\tfloat smbPesos[4];\n"
-            + "\tfor (int smbC = 0; smbC < 4; smbC++)\n\t{\n\t\tsmbSoma[smbC] = vec4(0.0);\n\t\tsmbPesos[smbC] = 0.0;\n\t}\n"
+    static final String VERTICE_DECLARA = VARIAVEIS.replace("float smb", "out float smb").replace("vec2 smb", "out vec2 smb").replace("vec3 smb", "out vec3 smb")
+            .replace("vec4 smb", "out vec4 smb") + SOLTAS + EMPACOTAR + ACESSO_VERTICE;
+    static final String VERTICE_MEMBRO = "\tvec4 smbSoma[" + CORTES_MAX + "];\n\tfloat smbPesos[" + CORTES_MAX + "];\n"
+            + "\tfor (int smbC = 0; smbC < " + CORTES_MAX + "; smbC++)\n\t{\n\t\tsmbSoma[smbC] = vec4(0.0);\n\t\tsmbPesos[smbC] = 0.0;\n\t}\n"
             + "\tfor (int smbI = 0; smbI < 4; smbI++)\n\t{\n"
             + "\t\tfloat smbV = smbOsso(smbOssoDoVertice(smbI));\n"
             + "\t\tif (smbPesoDoVertice(smbI) > 0.0 && smbV > 0.5)\n\t\t{\n"
-            + "\t\t\tint smbC = int((smbV - 0.5) / 32.0);\n"
-            + "\t\t\tint smbVaga = int(smbV + 0.5) - smbC * 32 - 1;\n"
-            + "\t\t\tsmbSoma[smbC] += smbBind(smbVaga) * vec4(smbVertice(), 1.0) * smbPesoDoVertice(smbI);\n"
-            + "\t\t\tsmbPesos[smbC] += smbPesoDoVertice(smbI);\n\t\t}\n\t}\n"
+            + "\t\t\tfloat smbMascara = floor((smbV - 0.5) / 32.0);\n"
+            + "\t\t\tint smbVaga = int(smbV + 0.5) - int(smbMascara) * 32 - 1;\n"
+            + "\t\t\tfor (int smbC = 0; smbC < " + CORTES_MAX + "; smbC++)\n\t\t\t{\n"
+            + "\t\t\t\tif (mod(smbMascara, 2.0) > 0.5)\n\t\t\t\t{\n"
+            + "\t\t\t\t\tsmbSoma[smbC] += smbBind(smbVaga) * vec4(smbVertice(), 1.0) * smbPesoDoVertice(smbI);\n"
+            + "\t\t\t\t\tsmbPesos[smbC] += smbPesoDoVertice(smbI);\n\t\t\t\t}\n"
+            + "\t\t\t\tsmbMascara = floor(smbMascara / 2.0);\n\t\t\t}\n\t\t}\n\t}\n"
+            + "\tsmbAtivo = smbEstado().x > 0.5 ? 1.0 : 0.0;\n"
+            + "\tfloat smbL[" + CORTES_MAX + "];\n"
+            + "\tfor (int smbC = 0; smbC < " + CORTES_MAX + "; smbC++)\n\t{\n"
+            + "\t\tvec4 smbPlanoC = smbCorte(smbC);\n\t\tfloat smbPesoC = smbPesos[smbC];\n"
+            + "\t\tfloat smbAquiC = dot(smbPesoC > 0.0 ? smbSoma[smbC].xyz / smbPesoC : smbVertice(), smbPlanoC.xyz) - smbPlanoC.w;\n"
+            + "\t\tif (abs(smbEstado().y - 1.0 - float(smbC)) < 0.5)\n\t\t\tsmbL[smbC] = smbPesoC >= 0.5 ? -smbAquiC : 1.0;\n"
+            + "\t\telse\n\t\t\tsmbL[smbC] = smbPesoC >= 0.5 ? smbAquiC : 0.0;\n"
+            + "\t\tsmbL[smbC] = smbAtivo > 0.5 && float(smbC) < smbEstado().x ? smbL[smbC] : 0.0;\n\t}\n"
+            + "\tint smbSumiu = -1;\n\tfloat smbMaior = 0.0;\n"
+            + "\tfor (int smbC = 0; smbC < " + CORTES_MAX + "; smbC++)\n\t{\n"
+            + "\t\tif (smbL[smbC] > smbMaior)\n\t\t{\n\t\t\tsmbMaior = smbL[smbC];\n\t\t\tsmbSumiu = smbC;\n\t\t}\n\t}\n"
             + "\tint smbMelhor = 0;\n\tfloat smbPerto = 1.0e9;\n"
-            + "\tfor (int smbC = 0; smbC < 4; smbC++)\n\t{\n"
+            + "\tfor (int smbC = 0; smbC < " + CORTES_MAX + "; smbC++)\n\t{\n"
             + "\t\tif (float(smbC) < smbEstado().x)\n\t\t{\n"
-            + "\t\t\tfloat smbD = smbPesos[smbC] > 0.0 ? -smbPesos[smbC] : distance(smbVertice(), smbCentro(smbC).xyz) / max(smbRaio(smbC), 1.0e-4);\n"
+            + "\t\t\tfloat smbD = smbPesos[smbC] > 0.0 ? -smbPesos[smbC] : smbEstado().y > 0.5 ? (abs(smbEstado().y - 1.0 - float(smbC)) < 0.5 ? 0.0 : 1.0e8)"
+            + " : distance(smbVertice(), smbCentro(smbC).xyz) / max(smbRaio(smbC), 1.0e-4);\n"
             + "\t\t\tif (smbD < smbPerto)\n\t\t\t{\n\t\t\t\tsmbPerto = smbD;\n\t\t\t\tsmbMelhor = smbC;\n\t\t\t}\n\t\t}\n\t}\n"
+            + "\tsmbMelhor = smbSumiu >= 0 ? smbSumiu : smbMelhor;\n"
             + "\tfloat smbPeso = smbPesos[smbMelhor];\n"
             + "\tsmbCorteN = float(smbMelhor);\n"
             + "\tsmbMembro = smbPeso;\n"
-            + "\tsmbAtivo = smbEstado().x > 0.5 ? 1.0 : 0.0;\n"
             + "\tvec4 smbPlano = smbCorte(smbMelhor);\n"
             + "\tsmbPos = smbPeso > 0.0 ? smbSoma[smbMelhor].xyz / smbPeso : smbVertice();\n"
-            + "\tfloat smbAqui = dot(smbPos, smbPlano.xyz) - smbPlano.w;\n"
-            + "\tif (smbEstado().y > 0.5)\n\t\tsmbLado = smbPeso >= 0.5 ? -smbAqui : 1.0;\n"
-            + "\telse\n\t\tsmbLado = smbPeso >= 0.5 ? smbAqui : 0.0;\n"
-            + "\tsmbLado = smbAtivo > 0.5 ? smbLado : 0.0;\n"
-            + "\tsmbCorpo = smbAtivo > 0.5 && smbCentro(smbMelhor).w > -0.5 ? 1.0 : 0.0;\n";
+            + "\tsmbLado = smbL[smbMelhor];\n"
+            + "\tsmbCorpo = smbAtivo > 0.5 && smbCentro(smbMelhor).w > -0.5 ? 1.0 : 0.0;\n"
+            + ladosEscritos();
     static final String VERTICE_CORPO = VERTICE_MEMBRO
             + "\tsmbOlho = vec4(0.0, 0.0, 1.0, 0.0);\n\tsmbNormal = vec3(0.0, 1.0, 0.0);\n"
             + "\tsmbTangente = vec3(1.0, 0.0, 0.0);\n\tsmbBitangente = vec3(0.0, 0.0, 1.0);\n"
-            + "\tsmbVista = -normalize((inverse(ModelViewProjection) * vec4(0.0, 0.0, 1.0, 0.0)).xyz);\n"
+            + "\tsmbVista = vec4(-normalize((inverse(ModelViewProjection) * vec4(0.0, 0.0, 1.0, 0.0)).xyz), determinant(mat3(ModelViewProjection)) > 0.0 ? 1.0 : -1.0);\n"
             + "\tsmbEixoX = vec3(1.0, 0.0, 0.0);\n\tsmbEixoY = vec3(0.0, 1.0, 0.0);\n\tsmbEixoZ = vec3(0.0, 0.0, 1.0);\n"
             + "\tif (smbCorpo > 0.5)\n\t{\n"
             + "\t\tmat4 smbM = MatrixPalette[int(smbCentro(smbMelhor).w + 0.5)];\n"
             + "\t\tmat4 smbEscala = mat4(1.0);\n"
             + "\t\tsmbEscala[0][0] = FinalScale;\n\t\tsmbEscala[1][1] = FinalScale;\n\t\tsmbEscala[2][2] = FinalScale;\n"
             + "\t\tsmbOlho = inverse(ModelViewProjection * smbEscala * smbM) * vec4(0.0, 0.0, 1.0, 0.0);\n"
-            + "\t\tsmbNormal = normalize(mat3(smbM) * smbPlano.xyz) * (smbEstado().y > 0.5 ? -1.0 : 1.0);\n"
+            + "\t\tsmbNormal = normalize(mat3(smbM) * smbPlano.xyz) * (abs(smbEstado().y - 1.0 - smbCorteN) < 0.5 ? -1.0 : 1.0);\n"
             + "\t\tvec3 smbU = normalize(cross(smbPlano.xyz, abs(smbPlano.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(0.0, 0.0, 1.0)));\n"
             + "\t\tsmbTangente = normalize(mat3(smbM) * smbU);\n\t\tsmbBitangente = normalize(mat3(smbM) * cross(smbPlano.xyz, smbU));\n"
             + "\t\tsmbEixoX = normalize(mat3(smbM)[0]);\n\t\tsmbEixoY = normalize(mat3(smbM)[1]);\n\t\tsmbEixoZ = normalize(mat3(smbM)[2]);\n"
@@ -245,23 +277,24 @@ public final class GoreCorteLivre {
             + "\t\tsmbOlho = inverse(ModelViewProjection * smbEscalaF * MatrixPalette[smbForte]) * vec4(0.0, 0.0, 1.0, 0.0);\n"
             + "\t\tsmbEixoX = normalize(mat3(MatrixPalette[smbForte])[0]);\n\t\tsmbEixoY = normalize(mat3(MatrixPalette[smbForte])[1]);\n"
             + "\t\tsmbEixoZ = normalize(mat3(MatrixPalette[smbForte])[2]);\n\t}\n"
-            + CELULA_VERTICE;
+            + CELULA_VERTICE + "\tsmbEmpacotar();\n";
     static final String ESTATICO_DECLARA = VERTICE_DECLARA.substring(0, VERTICE_DECLARA.indexOf("uniform")) + "\n";
-    static final String ESTATICO_CORPO = "\tsmbLado = 0.0;\n\tsmbMembro = 0.0;\n\tsmbAtivo = 0.0;\n\tsmbCorpo = 0.0;\n\tsmbCorteN = 0.0;\n"
+    static final String ESTATICO_CORPO = "\tsmbLado = 0.0;\n\tsmbMembro = 0.0;\n\tsmbAtivo = 0.0;\n\tsmbCorpo = 0.0;\n\tsmbCorteN = 0.0;\n" + LADOS_ZERADOS
             + "\tsmbCelVert = -1.0;\n\tsmbCelRegiao = 0.0;\n\tsmbCelPos = vec3(0.0);\n"
             + "\tsmbPos = vec3(0.0);\n\tsmbOlho = vec4(0.0, 0.0, 1.0, 0.0);\n\tsmbNormal = vec3(0.0, 1.0, 0.0);\n"
-            + "\tsmbTangente = vec3(1.0, 0.0, 0.0);\n\tsmbBitangente = vec3(0.0, 0.0, 1.0);\n\tsmbVista = vec3(0.0, 0.0, 1.0);\n"
-            + "\tsmbEixoX = vec3(1.0, 0.0, 0.0);\n\tsmbEixoY = vec3(0.0, 1.0, 0.0);\n\tsmbEixoZ = vec3(0.0, 0.0, 1.0);\n";
+            + "\tsmbTangente = vec3(1.0, 0.0, 0.0);\n\tsmbBitangente = vec3(0.0, 0.0, 1.0);\n\tsmbVista = vec4(0.0, 0.0, 1.0, -1.0);\n"
+            + "\tsmbEixoX = vec3(1.0, 0.0, 0.0);\n\tsmbEixoY = vec3(0.0, 1.0, 0.0);\n\tsmbEixoZ = vec3(0.0, 0.0, 1.0);\n" + "\tsmbEmpacotar();\n";
     static final String ACESSO_FRAGMENTO = "uniform vec4 SmbCelula[" + GorePreFratura.TEXELS + "];\n\nvec4 smbCelula(int i)\n{\n\treturn SmbCelula[i];\n}\n\n"
-            + CELULA_FUNCOES + "uniform vec4 SmbCorte[4];\nuniform vec4 SmbCentro[4];\nuniform vec4 SmbOssoA[4];\nuniform vec4 SmbOssoB[4];\n"
-            + "uniform float SmbFrente;\nuniform float SmbPerfil[64];\nuniform vec4 SmbEstado;\nuniform mat4 MatrixPalette[60];\n"
+            + CELULA_FUNCOES + "uniform vec4 SmbCorte[" + CORTES_MAX + "];\nuniform vec4 SmbCentro[" + CORTES_MAX + "];\nuniform vec4 SmbOssoA["
+            + CORTES_MAX + "];\nuniform vec4 SmbOssoB[" + CORTES_MAX + "];\n"
+            + "uniform float SmbFrente;\nuniform float SmbPerfil[" + CORTES_MAX * GoreMalha.PERFIL + "];\nuniform vec4 SmbEstado;\nuniform mat4 SmbMatrizCorte[" + CORTES_MAX + "];\n"
             + "uniform vec4 SmbFeridas;\nuniform vec4 SmbFerida[12];\nuniform vec4 SmbFeridaDir[12];\nuniform vec4 SmbFeridaInfo[12];\n"
             + "uniform vec4 SmbFeridaEixo[12];\nuniform vec4 SmbFeridaForma[12];\nuniform vec4 SmbRasgo[" + RASGO / 4 + "];\n"
             + "float smbRasgo(int i)\n{\n\treturn SmbRasgo[i / 4][i - (i / 4) * 4];\n}\n\n"
             + "vec4 smbCorte(int c)\n{\n\treturn SmbCorte[c];\n}\n\n"
             + "vec4 smbCentro(int c)\n{\n\treturn SmbCentro[c];\n}\n\n"
             + "vec4 smbEstado()\n{\n\treturn SmbEstado;\n}\n\n"
-            + "mat4 smbMatrizDoCorte(int c)\n{\n\treturn MatrixPalette[int(smbCentro(c).w + 0.5)];\n}\n\n"
+            + "mat4 smbMatrizDoCorte(int c)\n{\n\treturn SmbMatrizCorte[c];\n}\n\n"
             + "vec4 smbOssoA(int c)\n{\n\treturn SmbOssoA[c];\n}\n\n"
             + "vec4 smbOssoB(int c)\n{\n\treturn SmbOssoB[c];\n}\n\n"
             + "float smbPerfil(int i)\n{\n\treturn SmbPerfil[i];\n}\n\n"
@@ -285,7 +318,7 @@ public final class GoreCorteLivre {
             + "\tvec3 l = normalize(direcao);\n"
             + "\treturn cor * pow(max(dot(n, normalize(l + v)), 0.0), k) * step(0.0, dot(n, l));\n}\n\n"
             + "vec3 smbBrilho(vec3 n, float aspero)\n{\n\tif (aspero < 0.0)\n\t\treturn vec3(0.0);\n"
-            + "\tvec3 v = normalize(smbVista);\n\tfloat k = mix(90.0, 6.0, aspero);\n"
+            + "\tvec3 v = normalize(smbVista.xyz);\n\tfloat k = mix(90.0, 6.0, aspero);\n"
             + "\tvec3 s = smbBrilhoDe(n, v, Light0Direction, Light0Colour, k) + smbBrilhoDe(n, v, Light1Direction, Light1Colour, k)\n"
             + "\t\t+ smbBrilhoDe(n, v, Light2Direction, Light2Colour, k) + smbBrilhoDe(n, v, Light3Direction, Light3Colour, k)\n"
             + "\t\t+ smbBrilhoDe(n, v, Light4Direction, Light4Colour, k);\n"
@@ -1923,7 +1956,7 @@ public final class GoreCorteLivre {
             	int melhor = -1;
             	float perto = 1.0e9;
             	vec4 olhoMelhor = smbOlho;
-            	for (int c = 0; c < 4; c++)
+            	for (int c = 0; c < @CORTES@; c++)
             	{
             		if (float(c) < smbEstado().x && smbCentro(c).w > -0.5)
             		{
@@ -1957,7 +1990,7 @@ public final class GoreCorteLivre {
             	vec3 n2 = smbCorte(melhor).xyz;
             	vec3 u2 = normalize(cross(n2, abs(n2.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(0.0, 0.0, 1.0)));
             	smbOlhoC = olhoMelhor;
-            	smbNormalC = normalize(smbGira(m, n2)) * (smbEstado().y > 0.5 ? -1.0 : 1.0);
+            	smbNormalC = normalize(smbGira(m, n2)) * (abs(smbEstado().y - 1.0 - float(melhor)) < 0.5 ? -1.0 : 1.0);
             	smbTangenteC = normalize(smbGira(m, u2));
             	smbBitangenteC = normalize(smbGira(m, cross(n2, u2)));
             	return melhor;
@@ -2109,12 +2142,13 @@ public final class GoreCorteLivre {
             	smbBitangenteC = smbBitangente;
             	int atual = int(smbCorteN + 0.5);
             	vec4 noModelo = smbMatrizDoCorte(atual) * smbOlho;
+            	bool noPlano = abs(dot(smbPos, smbCorte(atual).xyz) - smbCorte(atual).w) <= 1.0e-4;
             	int melhor = -1;
             	float longe = -1.0e9;
             	vec4 olhoMelhor = smbOlho;
-            	for (int c = 0; c < 4; c++)
+            	for (int c = 0; c < @CORTES@; c++)
             	{
-            		if (float(c) < smbEstado().x && smbCentro(c).w > -0.5)
+            		if (float(c) < smbEstado().x && smbCentro(c).w > -0.5 && (!noPlano || c == atual))
             		{
             			vec4 o = smbDesfaz(smbMatrizDoCorte(c), noModelo);
             			vec3 paraOlho = o.w > 0.5 ? o.xyz - smbPos : -o.xyz;
@@ -2146,7 +2180,7 @@ public final class GoreCorteLivre {
             	vec3 n2 = smbCorte(melhor).xyz;
             	vec3 u2 = normalize(cross(n2, abs(n2.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(0.0, 0.0, 1.0)));
             	smbOlhoC = olhoMelhor;
-            	smbNormalC = normalize(smbGira(m, n2)) * (smbEstado().y > 0.5 ? -1.0 : 1.0);
+            	smbNormalC = normalize(smbGira(m, n2)) * (abs(smbEstado().y - 1.0 - float(melhor)) < 0.5 ? -1.0 : 1.0);
             	smbTangenteC = normalize(smbGira(m, u2));
             	smbBitangenteC = normalize(smbGira(m, cross(n2, u2)));
             	return melhor;
@@ -2219,7 +2253,7 @@ public final class GoreCorteLivre {
             	float largura = mix(0.014, 0.0055, casca) * (0.35 + 0.85 * n1 + 0.30 * n2);
             	return 0.85 * smoothstep(-largura, -0.15 * largura, smbLado);
             }
-            """;
+            """.replace("@CORTES@", Integer.toString(CORTES_MAX));
     static final String CONSTANTES_DO_PANO = "const float SMB_ANEL_DO_PANO = " + ANEL_DO_PANO + ";\nconst float SMB_DENTRO_DA_ROUPA = "
             + GoreCorteLivre.DENTRO_DA_ROUPA + ";\n";
     static final String COMUM_RASGO = """
@@ -2328,35 +2362,41 @@ public final class GoreCorteLivre {
 
             """;
     static final String COMUM_FRAGMENTO = String.join("", COMUM_ANTES, CONSTANTES_DO_PANO, COMUM_CORTE, COMUM_RASGO);
+    static final float CHAVE_DA_CLASSE = 3.0f;
+    static final String COR_DA_CLASSE = "\nuniform float SmbFace;\n\nvoid smbClasse(float classe)\n{\n\tif (abs(SmbFrente) < 2.0 || smbAtivo < 0.5)\n\t\treturn;\n"
+            + "\tbool perto = dot(normalize(vertNormal), smbVista.xyz) > 0.0;\n"
+            + "\tvec3 cor = classe > 1.5 ? vec3(0.0, 0.0, 1.0) : classe > 0.5 ? (perto ? vec3(1.0, 0.0, 0.0) : vec3(1.0, 0.0, 1.0))"
+            + " : (perto ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 1.0, 0.0));\n"
+            + "\tgl_FragColor = vec4(cor * ((SmbFace >= 0.0) ? 1.0 : 0.5) * gl_FragColor.a, gl_FragColor.a);\n}\n\n";
     static final String RASGO_NA_FRENTE = "\t\telse if (smbMembro >= 0.5 && smbTemRasgo(smbC))\n\t\t{\n\t\t\tif (smbRasgar(smbC))\n\t\t\t\tdiscard;\n\t\t}\n";
-    static final String FRAGMENTO_DECLARA = VARIAVEIS.replace("float smb", "varying float smb").replace("vec3 smb", "varying vec3 smb")
-            .replace("vec4 smb", "varying vec4 smb") + ACESSO_FRAGMENTO + MARCAS + LUZ_DO_JOGO + COMUM_FRAGMENTO;
-    static final String FRAGMENTO_COMECO = "\n" + PEDACO_COMECO
-            + "\t\tif ((SmbFrente > 0.0) != gl_FrontFacing)\n\t\t{\n"
+    static final String FRAGMENTO_DECLARA = VARIAVEIS.replace("float smb", "varying float smb").replace("vec2 smb", "varying vec2 smb")
+            .replace("vec3 smb", "varying vec3 smb").replace("vec4 smb", "varying vec4 smb") + SOLTAS + DESEMPACOTAR + ACESSO_FRAGMENTO + SUMIR + MARCAS + LUZ_DO_JOGO + COMUM_FRAGMENTO + COR_DA_CLASSE;
+    static final String FRAGMENTO_COMECO = "\n\tsmbDesempacotar();\n" + PEDACO_COMECO
+            + "\t\tif ((smbVista.w < 0.0) != (SmbFace >= 0.0))\n\t\t{\n"
             + "\t\t\tvec3 smbDentroN = -normalize(vertNormal);\n\t\t\tvec3 smbCarne = smbCarneDoPedaco(smbCelPos);\n"
             + "\t\t\tgl_FragColor = vec4(Alpha * (smbCarne * smbLuz(smbDentroN) + smbBrilho(smbDentroN, smbAspero)), Alpha);\n\t\t\treturn;\n\t\t}\n"
             + PEDACO_FRENTE
             + "\tsmbModo = SmbFeridas.z > 0.5 ? 1.0 : 0.0;\n"
-            + "\tif (smbLado > 0.0)\n\t{\n"
-            + "\t\tif (smbAtivo < 0.5 || smbCorpo < 0.5 || (SmbFrente > 0.0) == gl_FrontFacing && abs(dot(smbPos, smbCorte(int(smbCorteN + 0.5)).xyz) - smbCorte(int(smbCorteN + 0.5)).w) > 1.0e-4 || texture2D(Texture, texCoords).w < 0.01 && abs(dot(smbPos, smbCorte(int(smbCorteN + 0.5)).xyz) - smbCorte(int(smbCorteN + 0.5)).w) > 1.0e-4)\n"
+            + "\tif (smbSumir())\n\t{\n"
+            + "\t\tif (smbAtivo < 0.5 || smbCorpo < 0.5 || (smbVista.w < 0.0) == (SmbFace >= 0.0) && abs(dot(smbPos, smbCorte(int(smbCorteN + 0.5)).xyz) - smbCorte(int(smbCorteN + 0.5)).w) > 1.0e-4 || texture2D(Texture, texCoords).w < 0.01 && abs(dot(smbPos, smbCorte(int(smbCorteN + 0.5)).xyz) - smbCorte(int(smbCorteN + 0.5)).w) > 1.0e-4)\n"
             + "\t\t\tdiscard;\n"
             + "\t\tint smbR = smbRolha();\n\t\tif (smbR < 0)\n\t\t\tdiscard;\n"
             + "\t\tvec3 smbCorR = smbTampaDaMalha(smbR, texture2D(Texture, texCoords).rgb);\n\t\tvec3 smbNR = smbNormalDaTampa();\n"
             + "\t\tgl_FragColor = vec4(Alpha * (smbCorR * smbLuz(smbNR) + smbBrilho(smbNR, smbAspero)), Alpha);\n"
-            + "\t\treturn;\n\t}\n"
+            + "\t\tsmbClasse(2.0);\n\t\treturn;\n\t}\n"
             + "\tif (smbAtivo > 0.5)\n\t{\n"
             + "\t\tint smbC = int(smbCorteN + 0.5);\n"
-            + "\t\tbool smbFora = (SmbFrente > 0.0) == gl_FrontFacing;\n"
+            + "\t\tbool smbFora = (smbVista.w < 0.0) == (SmbFace >= 0.0);\n"
             + "\t\tif (!smbFora && smbCorpo > 0.5)\n\t\t{\n"
             + "\t\t\tif (texture2D(Texture, texCoords).w < 0.01)\n\t\t\t\tdiscard;\n"
             + "\t\t\tsmbC = smbEscolherTampa(smbC);\n"
             + "\t\t\tvec3 smbCor = smbTampaDaMalha(smbC, texture2D(Texture, texCoords).rgb);\n\t\t\tvec3 smbN = smbNormalDaTampa();\n"
             + "\t\t\tgl_FragColor = vec4(Alpha * (smbCor * smbLuz(smbN) + smbBrilho(smbN, smbAspero)), Alpha);\n"
-            + "\t\t\treturn;\n\t\t}\n"
+            + "\t\t\tsmbClasse(1.0);\n\t\t\treturn;\n\t\t}\n"
             + "\t\tif (!smbFora)\n\t\t\tdiscard;\n"
             + RASGO_NA_FRENTE
             + "\t\telse if (smbMembro > 0.5 && SmbFeridas.z < 0.5)\n\t\t\tsmbSangue = smbBorda(smbC);\n\t}\n"
-            + "\tif (SmbFeridas.x > 0.5 && SmbFeridas.y > 0.5 && !smbCelAtiva() && (smbAtivo < 0.5 || (SmbFrente > 0.0) == gl_FrontFacing))\n\t{\n"
+            + "\tif (SmbFeridas.x > 0.5 && SmbFeridas.y > 0.5 && !smbCelAtiva() && (smbAtivo < 0.5 || (smbVista.w < 0.0) == (SmbFace >= 0.0)))\n\t{\n"
             + "\t\tsmbFerir();\n"
             + "\t\tif (smbBuraco > 0.5)\n\t\t\tdiscard;\n\t}\n";
     static final float DENTRO_DA_ROUPA = 0.8f;
@@ -2368,7 +2408,9 @@ public final class GoreCorteLivre {
             + "\t{\n\t\tvec3 smbNm = smbNormalDaMarca(normalize(vertNormal));\n"
             + "\t\tgl_FragColor.rgb = mix(gl_FragColor.rgb, Alpha * (smbMarca.rgb * smbLuz(smbNm) + smbBrilho(smbNm, smbAspero)), smbMarca.a);\n\t}\n"
             + "\tif (smbEnsopado > 0.0)\n"
-            + "\t\tgl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb * vec3(0.30, 0.08, 0.07), smbEnsopado);\n";
+            + "\t\tgl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb * vec3(0.30, 0.08, 0.07), smbEnsopado);\n"
+            + "\tsmbClasse(0.0);\n";
+    private static volatile boolean corDaClasse;
     private static final Map<IsoGameCharacter, List<Pedido>> CORTES = Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<HumanVisual, Lido> LIDOS = Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<SkinningData, Map<List<Pedido>, Optional<Conjunto>>> CONJUNTOS =
@@ -2376,9 +2418,11 @@ public final class GoreCorteLivre {
     private static final Map<String, String> MALHAS = new ConcurrentSkipListMap<>();
     private static final Map<Integer, Locais> LOCAIS = new ConcurrentHashMap<>();
     private static final int CONJUNTOS_POR_MALHA = 256;
-    private static final Conjunto FORA_DO_PEDACO = foraDoPedaco();
+    static final Conjunto FORA_DO_PEDACO = foraDoPedaco();
+    private static volatile long malhasSuperadas;
     private static volatile long conjuntosDescartados;
     private static volatile long vagasCheias;
+    private static volatile long semPaleta;
     private static final Map<Object, Object[]> GEOMETRIAS = Collections.synchronizedMap(new java.util.WeakHashMap<>());
     private static final Map<String, Integer> SHADERS = new ConcurrentSkipListMap<>();
     private static final FloatBuffer ZEROS = BufferUtils.createFloatBuffer(OSSOS);
@@ -2457,6 +2501,7 @@ public final class GoreCorteLivre {
         final int ossoA;
         final int ossoB;
         final int frente;
+        final int face;
         final int perfil;
         final int feridas;
         final int ferida;
@@ -2466,11 +2511,13 @@ public final class GoreCorteLivre {
         final int feridaForma;
         final int celula;
         final int rasgo;
+        final int matrizCorte;
         boolean zerado;
 
         Locais(int programa) {
             estado = GL20.glGetUniformLocation(programa, "SmbEstado");
             rasgo = GL20.glGetUniformLocation(programa, "SmbRasgo");
+            matrizCorte = GL20.glGetUniformLocation(programa, "SmbMatrizCorte");
             celula = GL20.glGetUniformLocation(programa, "SmbCelula");
             corte = GL20.glGetUniformLocation(programa, "SmbCorte");
             ossos = GL20.glGetUniformLocation(programa, "SmbOssos");
@@ -2480,6 +2527,7 @@ public final class GoreCorteLivre {
             ossoA = GL20.glGetUniformLocation(programa, "SmbOssoA");
             ossoB = GL20.glGetUniformLocation(programa, "SmbOssoB");
             frente = GL20.glGetUniformLocation(programa, "SmbFrente");
+            face = GL20.glGetUniformLocation(programa, "SmbFace");
             perfil = GL20.glGetUniformLocation(programa, "SmbPerfil");
             feridas = GL20.glGetUniformLocation(programa, "SmbFeridas");
             ferida = GL20.glGetUniformLocation(programa, "SmbFerida");
@@ -2493,9 +2541,86 @@ public final class GoreCorteLivre {
     private GoreCorteLivre() {
     }
 
+    static FloatBuffer matrizesDoCorte(FloatBuffer paleta, FloatBuffer centro, FloatBuffer saida) {
+        saida.clear();
+        int inicio = paleta.position();
+        for (int c = 0; c < CORTES_MAX; c++) {
+            int osso = (int) (centro.get(c * 4 + 3) + 0.5f);
+            int at = inicio + osso * 16;
+            boolean tem = osso >= 0 && at + 16 <= paleta.limit();
+            for (int k = 0; k < 16; k++) {
+                saida.put(c * 16 + k, tem ? paleta.get(at + k) : 0.0f);
+            }
+        }
+        saida.position(0).limit(CORTES_MAX * 16);
+        return saida;
+    }
+
+    static float etiqueta(int mascara, int vaga) {
+        return mascara * FAIXA + vaga + 1;
+    }
+
+    static int mascaraDa(float etiqueta) {
+        return etiqueta > 0.5f ? (int) Math.floor((etiqueta - 0.5f) / FAIXA) : 0;
+    }
+
+    static int vagaDa(float etiqueta) {
+        return Math.round(etiqueta) - mascaraDa(etiqueta) * FAIXA - 1;
+    }
+
+    static String lado(int c) {
+        int g = c / 4;
+        int k = Math.min(4, CORTES_MAX - g * 4);
+        if (k == 1) {
+            return "smbPacoteB.w";
+        }
+        return "smbLados" + g + "." + "xyzw".charAt(c - g * 4);
+    }
+
+    static String ladosDeclarados() {
+        StringBuilder s = new StringBuilder();
+        for (int g = 0; g * 4 < CORTES_MAX; g++) {
+            int k = Math.min(4, CORTES_MAX - g * 4);
+            if (k > 1) {
+                s.append("vec").append(k).append(" smbLados").append(g).append(";\n");
+            }
+        }
+        return s.toString();
+    }
+
+    static String ladosZerados() {
+        StringBuilder s = new StringBuilder();
+        for (int g = 0; g * 4 < CORTES_MAX; g++) {
+            int k = Math.min(4, CORTES_MAX - g * 4);
+            s.append(k == 1 ? "\tsmbLadoResto = 0.0;\n" : "\tsmbLados" + g + " = vec" + k + "(0.0);\n");
+        }
+        return s.toString();
+    }
+
+    static String ladosEscritos() {
+        StringBuilder s = new StringBuilder();
+        for (int g = 0; g * 4 < CORTES_MAX; g++) {
+            int k = Math.min(4, CORTES_MAX - g * 4);
+            s.append(k == 1 ? "\tsmbLadoResto = " : "\tsmbLados" + g + " = vec" + k + "(");
+            for (int j = 0; j < k; j++) {
+                s.append(j == 0 ? "" : ", ").append("smbL[").append(g * 4 + j).append("]");
+            }
+            s.append(k == 1 ? ";\n" : ");\n");
+        }
+        return s.toString();
+    }
+
+    static String maiorLado() {
+        String e = lado(0);
+        for (int c = 1; c < CORTES_MAX; c++) {
+            e = "max(" + e + ", " + lado(c) + ")";
+        }
+        return e;
+    }
+
     static String contagem() {
         return "corte_livre_shaders=" + SHADERS.toString().replace(" ", "") + " corte_livre_cortes=" + cortes + " corte_livre_quadros="
-                + quadros + " corte_livre_quadros_da_parte=" + quadrosDaParte + " corte_livre_marcas=" + marcasLidas
+                + quadros + " corte_livre_avessos=" + avessos + " corte_livre_quadros_da_parte=" + quadrosDaParte + " corte_livre_marcas=" + marcasLidas
                 + " corte_livre_marcados=" + marcados + " corte_livre_avisos=" + avisosEnviados + "/" + avisosNoZumbi + "/"
                 + avisosNoCadaver + "/" + avisosSemAlvo
                 + " corte_livre_sem_personagem=" + semPersonagem + " corte_livre_sem_dono=" + semDono + " corte_livre_de_cadaver="
@@ -2503,11 +2628,20 @@ public final class GoreCorteLivre {
                 + " atlas_cadaver_desenhos=" + atlasDoCadaver + " atlas_dono_antigo_divergente=" + atlasDivergentes + " " + GoreCorpo.contagem()
                 + " quadros_com_ferida=" + quadrosComFerida
                 + " corte_livre_chamadas=" + chamadas + " corte_livre_com_pedido=" + comPedido + " corte_livre_sem_plano="
-                + semPlano + " corte_livre_malhas_fora_do_pedaco=" + malhasForaDoPedaco + " corte_livre_vagas_cheias=" + vagasCheias + " corte_livre_sem_pele=" + semPele + " corte_livre_falhas=" + falhas
+                + semPlano + " corte_livre_malhas_fora_do_pedaco=" + malhasForaDoPedaco + " corte_livre_vagas_cheias=" + vagasCheias + " corte_livre_malhas_superadas=" + malhasSuperadas + " corte_livre_sem_paleta=" + semPaleta + " corte_livre_sem_pele=" + semPele + " corte_livre_falhas=" + falhas
                 + " corte_livre_malhas=" + MALHAS.toString().replace(" ", "")
                 + " " + GoreMalha.contagem()
                 + (ultimoPlano.isEmpty() ? "" : " corte_livre_plano=" + ultimoPlano)
                 + (ultimaFalha.isEmpty() ? "" : " corte_livre_ultima_falha=" + ultimaFalha);
+    }
+
+    static String corDaClasse(boolean ligar) {
+        corDaClasse = ligar;
+        return "cor_da_classe=" + corDaClasse;
+    }
+
+    static boolean corDaClasseLigada() {
+        return corDaClasse;
     }
 
     public static String shader(String codigo, String arquivo) {
@@ -2681,6 +2815,7 @@ public final class GoreCorteLivre {
             IsoDeadBody cadaver = GameClient.client ? GoreCorte.cadaverRecente(chave) : null;
             if (cadaver != null) {
                 colocar(cadaver.getHumanVisual(), item);
+                GoreCorte.tirarFixosQueForam(cadaver, daMarca(item));
                 GoreCadaver.redesenhar(cadaver);
                 avisosNoCadaver++;
                 feito = true;
@@ -2760,6 +2895,8 @@ public final class GoreCorteLivre {
         }
         if (GameClient.client) {
             GoreCorte.tirarPresosDoRamo(zumbi, cortado);
+            HumanVisual visual = zumbi.getHumanVisual();
+            visual.getBodyVisuals().removeAll(GoreCorte.fixosQueVao(visual, cortado));
         }
     }
 
@@ -2875,24 +3012,79 @@ public final class GoreCorteLivre {
     static List<Pedido> arrumar(List<Pedido> pedidos) {
         for (Pedido p : pedidos) {
             if (p.parte()) {
-                return List.of(p);
+                return comOsDeBaixo(p, pedidos);
             }
         }
         Map<String, Pedido> porOsso = new HashMap<>();
         for (Pedido p : pedidos) {
-            porOsso.putIfAbsent(p.osso(), p);
+            Pedido antes = porOsso.get(chave(p));
+            if (antes == null || maisPertoDoTronco(p, antes)) {
+                porOsso.put(chave(p), p);
+            }
         }
         List<Pedido> saida = new ArrayList<>();
         for (Pedido p : pedidos) {
-            if (porOsso.get(p.osso()) != p || cortadoAcima(p.osso(), porOsso.keySet())) {
+            if (porOsso.get(chave(p)) != p || cortadoAcima(p.osso(), porOsso.keySet())) {
                 continue;
             }
             saida.add(p);
-            if (saida.size() == CORTES_MAX) {
-                break;
+        }
+        if (saida.size() > CORTES_MAX) {
+            saida.removeIf(p -> MANDIBULA.equals(p.plano()));
+        }
+        return List.copyOf(saida.subList(0, Math.min(CORTES_MAX, saida.size())));
+    }
+
+    static List<Pedido> comOsDeBaixo(Pedido parte, List<Pedido> pedidos) {
+        Map<String, Pedido> porOsso = new HashMap<>();
+        for (Pedido p : pedidos) {
+            Pedido antes = porOsso.get(chave(p));
+            if (abaixoDaParte(p, parte) && (antes == null || maisPertoDoTronco(p, antes))) {
+                porOsso.put(chave(p), p);
+            }
+        }
+        List<Pedido> saida = new ArrayList<>();
+        saida.add(parte);
+        for (Pedido p : pedidos) {
+            if (porOsso.get(chave(p)) == p && !cortadoAcima(p.osso(), porOsso.keySet()) && saida.size() < CORTES_MAX) {
+                saida.add(p);
             }
         }
         return List.copyOf(saida);
+    }
+
+    static String chave(Pedido p) {
+        return p.plano() == null ? p.osso() : p.osso() + ":" + p.plano();
+    }
+
+    static boolean abaixoDaParte(Pedido p, Pedido parte) {
+        if (p != null && parte != null && p.plano() != null && p.borda() == null) {
+            return GoreCabecaEtapas.leva(parte, p);
+        }
+        if (p == null || parte == null || p.parte() || !parte.parte() || p.plano() != null || p.borda() != null
+                || !OSSOS_DOS_MEMBROS.contains(p.osso())) {
+            return false;
+        }
+        if (OSSO_DA_CINTURA.equals(parte.osso())) {
+            return OSSOS_DAS_PERNAS.contains(p.osso());
+        }
+        if (!OSSOS_DOS_MEMBROS.contains(parte.osso())) {
+            return false;
+        }
+        if (p.osso().equals(parte.osso())) {
+            return p.fracao() > parte.fracao();
+        }
+        for (String filho = FILHO.get(parte.osso()); filho != null; filho = FILHO.get(filho)) {
+            if (filho.equals(p.osso())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static boolean maisPertoDoTronco(Pedido p, Pedido outro) {
+        return p.osso().equals(outro.osso()) && p.plano() == null && outro.plano() == null && !OSSO_DA_CINTURA.equals(p.osso())
+                && p.fracao() < outro.fracao();
     }
 
     static boolean cortadoAcima(String osso, Set<String> cortados) {
@@ -3014,7 +3206,7 @@ public final class GoreCorteLivre {
             GoreVigia.desenhado(dono);
             zombie.scripting.objects.ModelScript roteiro = inst.modelInstance == null ? null : inst.modelInstance.modelScript;
             int face = roteiro == null ? -1 : roteiro.cullFace;
-            desenhar(shader, pedidosDe(slot), slot.animPlayer, inst.model, dono, face != GL11.GL_BACK, inst);
+            desenhar(shader, pedidosDe(slot), slot.animPlayer, inst.model, inst.modelInstance, dono, face != GL11.GL_BACK, inst);
         } catch (Throwable erro) {
             falhar(erro);
         }
@@ -3060,7 +3252,7 @@ public final class GoreCorteLivre {
                     }
                 }
             }
-            desenhar(desenho.effect, pedidos, esqueleto, desenho, dono, null, d);
+            desenhar(desenho.effect, pedidos, esqueleto, desenho, instancia, dono, null, d);
         } catch (Throwable erro) {
             falhar(erro);
         }
@@ -3097,24 +3289,76 @@ public final class GoreCorteLivre {
         return pronto.orElse(null);
     }
 
-    static boolean malhaDoGore(Model desenho) {
-        return desenho != null && malhaDoGore(desenho.name);
+    static boolean marcaSuperada(Pedido marca, List<Pedido> pedidos) {
+        if (marca == null || pedidos == null) {
+            return false;
+        }
+        Set<String> ossos = new HashSet<>();
+        for (Pedido p : pedidos) {
+            if (!p.parte()) {
+                if (maisPertoDoTronco(p, marca)) {
+                    return true;
+                }
+                ossos.add(p.osso());
+            }
+        }
+        if (MANDIBULA.equals(marca.plano()) && pedidos.size() == CORTES_MAX && pedidos.stream().noneMatch(p -> MANDIBULA.equals(p.plano()))) {
+            return true;
+        }
+        return cortadoAcima(marca.osso(), ossos);
     }
 
-    static boolean malhaDoGore(String nome) {
-        return nome != null && (nome.startsWith(MALHA_DO_GORE_4222) || nome.startsWith(MALHA_DO_GORE));
+    private static ModelMesh deveOAvesso;
+    private static int faceDoAvesso;
+    private static boolean costasDoAvesso;
+    private static volatile long avessos;
+
+    private static void deverOAvesso(Locais locais, ModelMesh malha, boolean costas) {
+        if (locais.face < 0 || malha == null) {
+            GL11.glDisable(GL11.GL_CULL_FACE);
+            return;
+        }
+        deveOAvesso = malha;
+        faceDoAvesso = locais.face;
+        costasDoAvesso = costas;
     }
 
-    static void desenhar(Shader shader, List<Pedido> pedidosDoPersonagem, AnimationPlayer esqueleto, Model desenho, Object donoDoPersonagem,
-                         Boolean facesDeTras, Object dados) {
+    public static void avesso(Object malha, Object shader) {
+        ModelMesh devida = deveOAvesso;
+        if (devida == null || devida != malha) {
+            return;
+        }
+        deveOAvesso = null;
         long relogioDoGore = GoreTempo.comecar();
+        try {
+            GL11.glEnable(GL11.GL_CULL_FACE);
+            GL11.glCullFace(costasDoAvesso ? GL11.GL_BACK : GL11.GL_FRONT);
+            GL20.glUniform1f(faceDoAvesso, costasDoAvesso ? 1.0f : -1.0f);
+            if (devida.vb != null && shader instanceof Shader s) {
+                devida.vb.Draw(s);
+                avessos++;
+            }
+        } catch (Throwable erro) {
+            falhar(erro);
+        } finally {
+            GL11.glCullFace(costasDoAvesso ? GL11.GL_FRONT : GL11.GL_BACK);
+            GL20.glUniform1f(faceDoAvesso, costasDoAvesso ? -1.0f : 1.0f);
+            GoreTempo.terminar("corte_malha_avesso", relogioDoGore);
+        }
+    }
+
+    static void desenhar(Shader shader, List<Pedido> pedidosDoPersonagem, AnimationPlayer esqueleto, Model desenho, ModelInstance peca,
+                         Object donoDoPersonagem, Boolean facesDeTras, Object dados) {
+        long relogioDoGore = GoreTempo.comecar();
+        deveOAvesso = null;
         try {
             try {
                 if (shader.isStatic() || shader.getShaderProgram() == null) {
                     return;
                 }
                 GoreTextura.aquecer();
-                boolean semCorte = malhaDoGore(desenho) || !GoreCorteVisivel.podeDesenhar();
+                boolean doGore = GorePeca.doGore(peca);
+                boolean semCorte = doGore || !GoreCorteVisivel.podeDesenhar();
                 List<Pedido> pedidos = semCorte ? List.of() : pedidosDoPersonagem;
                 Object dono = semCorte ? null : donoDoPersonagem;
                 int programa = shader.getShaderProgram().getShaderID();
@@ -3139,6 +3383,13 @@ public final class GoreCorteLivre {
                             MALHAS.computeIfAbsent(String.valueOf(desenho.name), n -> descrever(pedidos.get(0), pele, esqueleto));
                         }
                     }
+                }
+                if (conjunto == null && desenho != null && GoreCorteVisivel.podeDesenhar() && GorePeca.tocoEscondido(peca, pedidosDoPersonagem, donoDoPersonagem)) {
+                    conjunto = FORA_DO_PEDACO;
+                    malhasSuperadas++;
+                }
+                if (doGore) {
+                    GoreTocosDesenhados.anotar(donoDoPersonagem, peca, conjunto != FORA_DO_PEDACO);
                 }
                 if (GoreRegistro.ligado() && doPescoco(pedidos)) {
                     medirTampa(dados, esqueleto, desenho, dono, pedidos, conjunto);
@@ -3173,7 +3424,7 @@ public final class GoreCorteLivre {
                     if (celulas != null) {
                         boolean costasDaCelula = facesDeTras != null ? facesDeTras
                                 : !GL11.glIsEnabled(GL11.GL_CULL_FACE) || GL11.glGetInteger(GL11.GL_CULL_FACE_MODE) != GL11.GL_BACK;
-                        GL11.glDisable(GL11.GL_CULL_FACE);
+                        deverOAvesso(locais, desenho.mesh, costasDaCelula);
                         if (locais.frente >= 0) {
                             GL20.glUniform1f(locais.frente, costasDaCelula ? -1.0f : 1.0f);
                         }
@@ -3186,7 +3437,7 @@ public final class GoreCorteLivre {
                 }
                 boolean costas = facesDeTras != null ? facesDeTras
                         : !GL11.glIsEnabled(GL11.GL_CULL_FACE) || GL11.glGetInteger(GL11.GL_CULL_FACE_MODE) != GL11.GL_BACK;
-                GL11.glDisable(GL11.GL_CULL_FACE);
+                deverOAvesso(locais, desenho.mesh, costas);
                 GL20.glUniform4f(locais.estado, conjunto.planos().size(), conjunto.parte() ? 1.0f : 0.0f,
                         desenho.mesh.skinningData != esqueleto.getSkinningData() ? 1.0f : 0.0f,
                         desenho.mesh.skinningData != esqueleto.getSkinningData()
@@ -3194,7 +3445,7 @@ public final class GoreCorteLivre {
                 GL20.glUniform4fv(locais.corte, conjunto.corte().position(0));
                 GL20.glUniform4fv(locais.centro, conjunto.centro().position(0));
                 if (locais.raio >= 0) {
-                    GL20.glUniform4f(locais.raio, raio(conjunto, 0), raio(conjunto, 1), raio(conjunto, 2), raio(conjunto, 3));
+                    GL20.glUniform1fv(locais.raio, raios(conjunto));
                 }
                 if (locais.ossoA >= 0) {
                     GL20.glUniform4fv(locais.ossoA, conjunto.ossoA().position(0));
@@ -3203,7 +3454,7 @@ public final class GoreCorteLivre {
                     GL20.glUniform4fv(locais.ossoB, conjunto.ossoB().position(0));
                 }
                 if (locais.frente >= 0) {
-                    GL20.glUniform1f(locais.frente, costas ? -1.0f : 1.0f);
+                    GL20.glUniform1f(locais.frente, (costas ? -1.0f : 1.0f) * (corDaClasse ? CHAVE_DA_CLASSE : 1.0f));
                 }
                 if (locais.perfil >= 0) {
                     GL20.glUniform1fv(locais.perfil, conjunto.perfil().position(0));
@@ -3213,6 +3464,14 @@ public final class GoreCorteLivre {
                 }
                 GL20.glUniform4fv(locais.ossos, conjunto.ossos().position(0));
                 GL20.glUniformMatrix4fv(locais.bind, true, conjunto.bind().position(0));
+                if (locais.matrizCorte >= 0) {
+                    FloatBuffer paleta = dados instanceof AnimatedModel.AnimatedModelInstanceRenderData r ? r.matrixPalette : null;
+                    if (paleta == null) {
+                        semPaleta++;
+                    } else {
+                        GL20.glUniformMatrix4fv(locais.matrizCorte, true, matrizesDoCorte(paleta, conjunto.centro(), MATRIZES.get()));
+                    }
+                }
                 locais.zerado = false;
                 quadros++;
                 if (conjunto.parte()) {
@@ -3720,11 +3979,12 @@ public final class GoreCorteLivre {
     static Conjunto conjunto(List<Pedido> pedidos, SkinningData pele, SkinningData base, GoreMalha.Lida malha, boolean[] comPeso) {
         List<Plano> planos = new ArrayList<>();
         FloatBuffer rasgo = BufferUtils.createFloatBuffer(RASGO);
+        boolean doPedaco = !pedidos.isEmpty() && pedidos.get(0).parte();
         for (Pedido pedido : pedidos) {
             Plano plano = plano(pedido, pele, base, malha, comPeso);
             if (plano != null) {
                 planos.add(plano);
-                float[] doPedido = pedido.borda() == null ? null : rasgo(pedido.borda(), pedido.variante(), pedido.parte(), tetoDoRasgo(pedido, base));
+                float[] doPedido = pedido.borda() == null || doPedaco && !pedido.parte() ? null : rasgo(pedido.borda(), pedido.variante(), pedido.parte(), tetoDoRasgo(pedido, base));
                 if (doPedido != null && rasgo.get(CAIXAS_DO_RASGO) < 0.5f) {
                     rasgo.put(0, doPedido);
                     rasgo.put(CAIXAS_DO_RASGO, planos.size());
@@ -3745,9 +4005,13 @@ public final class GoreCorteLivre {
                 int k = efetivo.de(i);
                 String nome = k == i ? e.getKey() : efetivo.nome()[k];
                 Integer naBase = base.boneIndices.get(nome);
-                if (i < 0 || i >= OSSOS || ossos.get(i) > 0.5f || !planos.get(c).membro().contains(nome) || naBase == null
+                if (i < 0 || i >= OSSOS || !planos.get(c).membro().contains(nome) || naBase == null
                         || comPeso != null && !comPeso[i] || pele.boneOffset == null || pele.boneOffset.size() <= Math.max(i, k)
                         || base.boneOffset.size() <= naBase) {
+                    continue;
+                }
+                if (ossos.get(i) > 0.5f) {
+                    ossos.put(i, etiqueta(mascaraDa(ossos.get(i)) | 1 << c, vagaDa(ossos.get(i))));
                     continue;
                 }
                 Matrix4f paraOCorpo = Matrix4f.mul(pele.boneOffset.get(k), Matrix4f.invert(base.boneOffset.get(naBase), new Matrix4f()),
@@ -3762,11 +4026,10 @@ public final class GoreCorteLivre {
                     paraOCorpo.store(bind);
                     igual = vaga++;
                 }
-                ossos.put(i, c * FAIXA + igual + 1);
+                ossos.put(i, etiqueta(1 << c, igual));
             }
         }
         bind.position(0);
-        boolean doPedaco = pedidos.size() == 1 && pedidos.get(0).parte();
         boolean semMembro = vaga == 0;
         if (semMembro && !doPedaco) {
             return null;
@@ -4038,6 +4301,14 @@ public final class GoreCorteLivre {
         return mudou;
     }
 
+    static FloatBuffer raios(Conjunto conjunto) {
+        FloatBuffer saida = RAIOS.get();
+        for (int c = 0; c < CORTES_MAX; c++) {
+            saida.put(c, raio(conjunto, c));
+        }
+        return saida.position(0);
+    }
+
     static float raio(Conjunto conjunto, int c) {
         float r = 0.0f;
         for (int k = 0; k < GoreMalha.PERFIL; k++) {
@@ -4163,6 +4434,51 @@ public final class GoreCorteLivre {
         return plano(pedido, pele, base, malha, ossosComPeso(malha));
     }
 
+    static boolean pertoDaJunta(Pedido pedido) {
+        return pedido.plano() == null && JUNTAS_DO_MEIO.contains(pedido.osso()) && pedido.fracao() <= PERTO_DA_JUNTA;
+    }
+
+    static boolean ligaAsDuasPernas(SkinningData pele, GoreMalha.Lida malha, Vector3f eixo, float d) {
+        if (malha == null) {
+            return false;
+        }
+        int[] lado = new int[OSSOS];
+        for (String osso : OSSOS_DAS_PERNAS) {
+            Integer i = pele.boneIndices.get(osso);
+            if (i != null && i >= 0 && i < OSSOS) {
+                lado[i] = osso.startsWith("Bip01_L_") ? 1 : 2;
+            }
+        }
+        float[] peso = new float[3];
+        for (int v = 0; v < malha.vertices(); v++) {
+            if (malha.posicoes()[v * 3] * eixo.x + malha.posicoes()[v * 3 + 1] * eixo.y + malha.posicoes()[v * 3 + 2] * eixo.z < d) {
+                continue;
+            }
+            peso[1] = 0.0f;
+            peso[2] = 0.0f;
+            for (int k = 0; k < 4; k++) {
+                int o = Math.round(malha.ossos()[v * 4 + k]);
+                if (o >= 0 && o < OSSOS) {
+                    peso[lado[o]] += malha.pesos()[v * 4 + k];
+                }
+            }
+            if (peso[1] > PESO_DAS_DUAS_PERNAS && peso[2] > PESO_DAS_DUAS_PERNAS) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static boolean temPeleNoMembro(SkinningData pele, SkinningData base, Set<String> membro, boolean[] comPeso) {
+        FloatBuffer marcas = marcas(pele, base, membro);
+        for (int i = 0; i < OSSOS; i++) {
+            if (marcas.get(i) > 0.5f && !semPeleNoOsso(comPeso, i)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     static boolean semPeleNoOsso(boolean[] comPeso, Integer osso) {
         return comPeso != null && osso != null && (osso < 0 || osso >= comPeso.length || !comPeso[osso]);
     }
@@ -4192,11 +4508,17 @@ public final class GoreCorteLivre {
             eixo.negate();
         }
         Set<String> membro = cintura ? metadeDeBaixo(base) : membro(base, osso);
-        Integer tampa = pele.boneIndices.get(pedido.osso());
         float d = Vector3f.dot(eixo, ponto);
+        boolean naJunta = pertoDaJunta(pedido) && temPeleNoMembro(pele, base, membro, comPeso)
+                && !(pedido.parte() && pele != base && ligaAsDuasPernas(pele, malha, eixo, d));
+        if (naJunta) {
+            membro.add(ACIMA.get(pedido.osso()));
+        }
+        Integer tampa = pele.boneIndices.get(pedido.osso());
         float[] contorno = null;
         if (tampa != null && malha != null) {
             contorno = GoreMalha.perfil(malha, marcas(pele, base, membro), eixo.x, eixo.y, eixo.z, d, ponto.x, ponto.y, ponto.z);
+            contorno = naJunta && pele == base ? GoreMalha.atrasDoToco(contorno) : contorno;
         }
         if (pele != base && !tuboFechado(contorno) || semPeleNoOsso(comPeso, tampa)) {
             tampa = null;

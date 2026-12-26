@@ -14,6 +14,7 @@ import com.simbaproduz.gore.runtime.GoreCorte;
 import com.simbaproduz.gore.runtime.GoreCorteLivre;
 import com.simbaproduz.gore.runtime.GoreCorteVisivel;
 import com.simbaproduz.gore.runtime.GoreDesenho;
+import com.simbaproduz.gore.runtime.GoreDevolucao;
 import com.simbaproduz.gore.runtime.GoreEsperaMorte;
 import com.simbaproduz.gore.runtime.GoreEvento;
 import com.simbaproduz.gore.runtime.GoreFisica;
@@ -28,20 +29,24 @@ import com.simbaproduz.gore.runtime.GoreMeioVivo;
 import com.simbaproduz.gore.runtime.GoreNatural;
 import com.simbaproduz.gore.runtime.GoreObjetos;
 import com.simbaproduz.gore.runtime.GoreParte;
+import com.simbaproduz.gore.runtime.GorePedaco;
 import com.simbaproduz.gore.runtime.GorePegada;
 import com.simbaproduz.gore.runtime.GorePendurado;
 import com.simbaproduz.gore.runtime.GorePneu;
 import com.simbaproduz.gore.runtime.GorePorte;
+import com.simbaproduz.gore.runtime.GorePreparo;
 import com.simbaproduz.gore.runtime.GoreQueda;
 import com.simbaproduz.gore.runtime.GoreQuedas;
 import com.simbaproduz.gore.runtime.GoreRastejo;
 import com.simbaproduz.gore.runtime.GoreReguas;
 import com.simbaproduz.gore.runtime.GoreSemSaque;
+import com.simbaproduz.gore.runtime.GoreSombra;
 import com.simbaproduz.gore.runtime.GoreTextura;
 import com.simbaproduz.gore.runtime.GoreTroca;
 import com.simbaproduz.gore.runtime.GoreVerdade;
 import com.simbaproduz.gore.runtime.GoreVigia;
 import com.simbaproduz.gore.runtime.GoreVisual;
+import com.simbaproduz.gore.runtime.GoreVivo;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
@@ -77,7 +82,7 @@ public final class GoreEncaixe {
         "zumbiDaRede", "zumbiCriado", "mapaDeZumbis", "objetoDaRede", "shader", "uniformes", "teto", "criador", "texturaDoCorpo",
         "calculo", "composta", "pintura", "decalque", "sprite", "salvar", "decalqueSalvo", "carregar", "sobreOModelo", "limpeza",
         "porta", "portaSincronizada", "roupaDoPersonagem", "roupaDoAnimado", "unidadeDoShader", "programaDoShader",
-        "logDoShader", "falhas"};
+        "logDoShader", "preparo", "falhas"};
     static final int[] EXIGIDOS_CLIENTE = {ponto("esqueleto"), ponto("tocar"), ponto("atualizar"), ponto("poseDaFaixa"), ponto("desenho"),
         ponto("texturas"), ponto("uniformes"), ponto("criador"), ponto("pintura"), ponto("tiles"), ponto("sombrasDoMundo"), ponto("faixa"),
         ponto("texturaDoCorpo")};
@@ -309,7 +314,7 @@ public final class GoreEncaixe {
     }
 
     public static void vinculo(Object modelo, Object antes, Object agora) {
-        if (agora != antes) {
+        if (agora != antes || !GoreCorpo.vinculado(modelo, agora)) {
             contar(6);
             GoreCorpo.vincular(modelo, (AnimationPlayer) agora);
         }
@@ -327,12 +332,13 @@ public final class GoreEncaixe {
         fechar(M_MALHA);
     }
 
-    public static void malha() {
+    public static void malha(Object malha, Object shader) {
         Marca m = aberta(M_MALHA);
         if (m != null) {
             contar(7);
             GoreCorteLivre.uniformesDoModelo(m.a, m.b);
         }
+        GoreCorteLivre.avesso(malha, shader);
     }
 
     public static boolean poseDoCadaver(Object personagem, boolean doJogo) {
@@ -605,8 +611,13 @@ public final class GoreEncaixe {
         GoreIdentidade.reciclado(zumbi);
     }
 
+    public static void vestindo(Object zumbi) {
+        GoreVivo.vestindo(zumbi);
+    }
+
     public static void vestida(Object zumbi) {
         contar(36);
+        GoreVivo.vestido(zumbi);
         GoreChegada.vestido(zumbi);
     }
 
@@ -857,7 +868,7 @@ public final class GoreEncaixe {
             m.a = corpo;
             m.c = GoreNatural.sombraDoPedaco(corpo);
         }
-        return GoreCorteVisivel.esconderSombra(corpo);
+        return GoreCorteVisivel.esconderSombra(corpo) || GoreSombra.esperando(corpo);
     }
 
     public static void sombraSai() {
@@ -957,6 +968,21 @@ public final class GoreEncaixe {
 
     public static void mundoSai() {
         fechar(M_MUNDO);
+    }
+
+    public static void foraDoMundoEntra(Object corpo) {
+        mundoEntra(corpo);
+        Marca m = aberta(M_MUNDO);
+        if (m != null && m.a == corpo) {
+            m.b = GorePedaco.copiarPose(corpo);
+        }
+    }
+
+    public static void foraDoMundoSai(Object corpo) {
+        Marca m = aberta(M_MUNDO);
+        Object pose = m != null && m.a == corpo ? m.b : null;
+        mundoSai();
+        GorePedaco.devolverPose(corpo, pose);
     }
 
     public static boolean cheiro(Object quem, int x, int y, int z, boolean somar) {
@@ -1226,6 +1252,15 @@ public final class GoreEncaixe {
         GoreTextura.ampliar(m.a, textura);
     }
 
+    public static Object calculoEntra(Object textura) {
+        calculo(textura);
+        return GoreDevolucao.antes(textura);
+    }
+
+    public static void calculoSai(Object textura, Object antiga) {
+        GoreDevolucao.depois(textura, antiga);
+    }
+
     public static boolean composta(Object criador, Object item, boolean doJogo) {
         contar(95);
         return GoreTextura.simples(criador, item, doJogo);
@@ -1345,6 +1380,18 @@ public final class GoreEncaixe {
     public static void logDoShader(String log) {
         contar(110);
         GoreCorteVisivel.logDoPrograma(log);
+    }
+
+    public static boolean preparoEntra(Object trabalho) {
+        contar(111);
+        return GorePreparo.repetido(trabalho);
+    }
+
+    public static boolean preparoSai(Object trabalho, boolean jaPreparado, boolean doJogo) {
+        if (doJogo && !jaPreparado) {
+            GorePreparo.preparou(trabalho);
+        }
+        return doJogo || jaPreparado;
     }
 
     static synchronized String conferirAgindo() {

@@ -3,6 +3,7 @@ package com.simbaproduz.gore;
 import com.simbaproduz.gore.runtime.GoreChave;
 import com.simbaproduz.gore.runtime.GoreLataria;
 import com.simbaproduz.gore.runtime.GoreLua;
+import com.simbaproduz.gore.runtime.GorePreparo;
 import java.lang.annotation.Annotation;
 import java.lang.invoke.MethodHandle;
 import java.lang.reflect.Executable;
@@ -35,10 +36,12 @@ public final class GoreEntrada {
             "zombie.core.skinnedmodel.model.ModelMesh", "zombie.core.skinnedmodel.shader.Shader", "zombie.core.opengl.ShaderUnit", "zombie.core.opengl.ShaderProgram",
             "zombie.core.skinnedmodel.model.ModelInstanceTextureCreator", "zombie.core.textures.SmartTexture", "zombie.iso.fboRenderChunk.FBORenderCell",
             "zombie.iso.fboRenderChunk.FBORenderShadows", "zombie.iso.sprite.IsoSprite", "zombie.core.skinnedmodel.DeadBodyAtlas",
-            "zombie.core.skinnedmodel.DeadBodyAtlas$BodyTexture", "zombie.core.skinnedmodel.DeadBodyAtlas$Checksummer", "zombie.network.GameClient",
+            "zombie.core.skinnedmodel.DeadBodyAtlas$BodyTexture", "zombie.core.skinnedmodel.DeadBodyAtlas$Checksummer",
+            "zombie.core.skinnedmodel.DeadBodyAtlas$RenderJob", "zombie.network.GameClient",
             "zombie.popman.NetworkZombieSimulator", "zombie.FliesSound", "zombie.network.packets.character.DeadCharacterPacket",
             "zombie.network.packets.character.DeadZombiePacket");
     static final Map<String, Integer> CASAM_MAIS_DE_UM = Map.of("GorePatchGolpe", 3, "GorePatchTiles", 1);
+    static final Set<String> OPCIONAIS = Set.of("GorePatchPreparo");
     private static final int AVISOS_POR_NOME = 4;
     private static final Map<String, AtomicInteger> AVISOS = new ConcurrentHashMap<>();
     private static boolean iniciada;
@@ -151,17 +154,25 @@ public final class GoreEntrada {
             try {
                 alvo = Class.forName(a.className(), false, ClassLoader.getSystemClassLoader());
             } catch (ClassNotFoundException | LinkageError erro) {
-                falta.append("classe_").append(curto(a.className())).append(' ');
+                faltar(falta, p, "classe_" + curto(a.className()));
                 continue;
             }
             List<String> casam = casam(p, a, alvo);
             casados.put(p.getSimpleName(), casam);
             int esperado = CASAM_MAIS_DE_UM.getOrDefault(p.getSimpleName(), 1);
             if (casam.isEmpty() || (!CASAM_MAIS_DE_UM.containsKey(p.getSimpleName()) && casam.size() != esperado)) {
-                falta.append("metodo_").append(curto(a.className())).append('.').append(a.methodName()).append(':').append(casam.size()).append(' ');
+                faltar(falta, p, "metodo_" + curto(a.className()) + "." + a.methodName() + ":" + casam.size());
             }
         }
         return casados;
+    }
+
+    private static void faltar(StringBuilder falta, Class<?> patch, String qual) {
+        if (OPCIONAIS.contains(patch.getSimpleName())) {
+            GorePreparo.semPonto(qual);
+        } else {
+            falta.append(qual).append(' ');
+        }
     }
 
     static List<String> casam(Class<?> patch, Patch anotacao, Class<?> alvo) {

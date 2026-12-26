@@ -37,6 +37,7 @@ public final class GoreIdentidade {
 
     static void esquecerTudo(IsoZombie zumbi) {
         try {
+            GoreVivo.reciclado(zumbi);
             GoreDesenho.esquecerCarta(zumbi);
             GorePose.esquecer(zumbi);
             GoreChapeu.esquecer(zumbi);

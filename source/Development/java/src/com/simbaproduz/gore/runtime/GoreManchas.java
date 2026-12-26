@@ -838,7 +838,7 @@ public final class GoreManchas {
             if (!GameServer.server || !ligado || !(pedido instanceof KahluaTable a)) {
                 return false;
             }
-            Integer id = GoreRede.inteiro(a, "id", 0, Short.MAX_VALUE);
+            Integer id = GoreCadaver.numero(a);
             if (id == null || GoreRede.semente(a, "s") == null || GoreRede.inteiro(a, "n", 1, ORIGENS_MAXIMAS) == null) {
                 pocasRecusadas++;
                 return GoreRede.invalido("pocas_campo");

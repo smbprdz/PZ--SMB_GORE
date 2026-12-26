@@ -275,7 +275,7 @@ final class GoreLancamento {
     static float[] centroDeRepouso(IsoDeadBody parte) {
         try {
             float[] c = new float[3];
-            int[] tipo = GoreVoo3D.tipoECentro(parte, GorePose.esqueletoDoJogo(), c);
+            int[] tipo = GoreVoo3D.tipoECentro(parte, GorePose.esqueletoDaPose(parte), c);
             return tipo == null ? null : c;
         } catch (Throwable erro) {
             return null;

@@ -238,7 +238,8 @@ public final class GoreObjetos3D {
         int i = conta - 1;
         while (i >= 0) {
             int b = i * PASSO;
-            if (valores[b + 19] == MARCA || valores[b] != x || valores[b + 1] != y) {
+            boolean marcaDeFora = Float.isNaN(valores[b + 23]);
+            if (!marcaDeFora && (valores[b + 19] == MARCA || valores[b] != x || valores[b + 1] != y)) {
                 break;
             }
             i--;

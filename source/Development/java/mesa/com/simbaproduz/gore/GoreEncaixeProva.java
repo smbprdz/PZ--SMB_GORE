@@ -4,11 +4,50 @@ import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import me.zed_0xff.zombie_buddy.Patch;
 
 public final class GoreEncaixeProva {
     private static int falhas;
 
     private GoreEncaixeProva() {
+    }
+
+    static final class SemClasse {
+        @Patch(className = "zombie.core.skinnedmodel.DeadBodyAtlas$NaoExiste", methodName = "renderMain", strictMatch = true)
+        static final class GorePatchPreparo {
+            @Patch.OnEnter
+            static void entrar(@Patch.This Object trabalho) {
+            }
+        }
+
+        @Patch(className = "zombie.core.skinnedmodel.DeadBodyAtlas$NaoExiste", methodName = "renderMain", strictMatch = true)
+        static final class GorePatchCarta {
+            @Patch.OnEnter
+            static void entrar(@Patch.This Object trabalho) {
+            }
+        }
+    }
+
+    static final class SemMetodo {
+        @Patch(className = "zombie.core.skinnedmodel.DeadBodyAtlas$RenderJob", methodName = "naoExiste", strictMatch = true)
+        static final class GorePatchPreparo {
+            @Patch.OnEnter
+            static void entrar(@Patch.This Object trabalho) {
+            }
+        }
+
+        @Patch(className = "zombie.core.skinnedmodel.DeadBodyAtlas$RenderJob", methodName = "naoExiste", strictMatch = true)
+        static final class GorePatchCarta {
+            @Patch.OnEnter
+            static void entrar(@Patch.This Object trabalho) {
+            }
+        }
+    }
+
+    private static String faltaCom(Class<?> patch) {
+        StringBuilder falta = new StringBuilder();
+        GoreEntrada.conferirPatches(falta, List.of(patch), true, null);
+        return falta.toString().trim();
     }
 
     public static void main(String[] args) throws Exception {
@@ -37,6 +76,11 @@ public final class GoreEncaixeProva {
                 }
             }
         }
+        conferir("opcional_sem_classe_nao_para_o_gore", faltaCom(SemClasse.GorePatchPreparo.class).isEmpty(), faltaCom(SemClasse.GorePatchPreparo.class));
+        conferir("opcional_sem_metodo_nao_para_o_gore", faltaCom(SemMetodo.GorePatchPreparo.class).isEmpty(), faltaCom(SemMetodo.GorePatchPreparo.class));
+        conferir("exigido_sem_classe_para_o_gore", faltaCom(SemClasse.GorePatchCarta.class).equals("classe_NaoExiste"), faltaCom(SemClasse.GorePatchCarta.class));
+        conferir("exigido_sem_metodo_para_o_gore", faltaCom(SemMetodo.GorePatchCarta.class).equals("metodo_RenderJob.naoExiste:0"),
+                faltaCom(SemMetodo.GorePatchCarta.class));
         System.out.println(falhas == 0 ? "GORE_ENCAIXE_MESA_PASS build=" + rotulo + " patches=" + patches.size()
                 : "GORE_ENCAIXE_MESA_FALHOU build=" + rotulo + " falhas=" + falhas);
         if (falhas != 0) {

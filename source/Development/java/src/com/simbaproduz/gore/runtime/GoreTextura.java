@@ -35,7 +35,7 @@ import zombie.network.GameServer;
 public final class GoreTextura {
     static final int RESOLUCAO = 512;
     static final String PECA_DO_PED = "Base.SMB_PED_";
-    static final String PREFIXO = "SMBGORE_";
+    static final String PREFIXO = GorePeca.PREFIXO;
     static final float TINTA = 0.0f;
     static final float SANGUE = 1.0f;
     static final float CORTE = 2.0f;
@@ -50,9 +50,9 @@ public final class GoreTextura {
             + "void main()\n{\n"
             + GoreCorteLivre.VERTICE_MEMBRO
             + "\tsmbOlho = vec4(0.0, 0.0, 1.0, 0.0);\n\tsmbNormal = vec3(0.0, 1.0, 0.0);\n"
-            + "\tsmbTangente = vec3(1.0, 0.0, 0.0);\n\tsmbBitangente = vec3(0.0, 0.0, 1.0);\n\tsmbVista = vec3(0.0, 0.0, 1.0);\n"
+            + "\tsmbTangente = vec3(1.0, 0.0, 0.0);\n\tsmbBitangente = vec3(0.0, 0.0, 1.0);\n\tsmbVista = vec4(0.0, 0.0, 1.0, -1.0);\n"
             + "\tsmbEixoX = vec3(1.0, 0.0, 0.0);\n\tsmbEixoY = vec3(0.0, 1.0, 0.0);\n\tsmbEixoZ = vec3(0.0, 0.0, 1.0);\n"
-            + "\tvertNormal = normal.xyz;\n\ttexCoords = uv;\n"
+            + "\tsmbEmpacotar();\n\tvertNormal = normal.xyz;\n\ttexCoords = uv;\n"
             + "\tgl_Position = vec4(uv.x * 2.0 - 1.0, uv.y * 2.0 - 1.0, 0.0, 1.0);\n}\n";
     static final String FRAGMENTO = "#version 110\n\n"
             + "varying vec3 vertNormal;\nvarying vec2 texCoords;\n"
@@ -61,15 +61,15 @@ public final class GoreTextura {
             + "uniform vec3 Light3Colour;\nuniform vec3 Light4Direction;\nuniform vec3 Light4Colour;\nuniform float SmbPasso;\n"
             + GoreCorteLivre.FRAGMENTO_DECLARA
             + "void main()\n{\n"
-            + "\tsmbModo = 2.0;\n"
+            + "\tsmbDesempacotar();\n\tsmbModo = 2.0;\n"
             + "\tbool roupa = SmbFeridas.x > 0.5 && SmbFeridas.y > 1.5;\n"
             + "\tif (SmbPasso > 2.5)\n\t{\n\t\tgl_FragColor = vec4(0.0);\n\t\treturn;\n\t}\n"
             + "\tif (SmbPasso > 1.5)\n\t{\n"
-            + "\t\tbool tirar = smbLado > 0.0;\n"
+            + "\t\tbool tirar = smbSumir();\n"
             + "\t\tif (!tirar && roupa)\n\t\t{\n\t\t\tsmbFerir();\n\t\t\ttirar = smbBuraco > 0.5;\n\t\t}\n"
             + "\t\tif (!tirar)\n\t\t\tdiscard;\n"
             + "\t\tgl_FragColor = vec4(0.0);\n\t\treturn;\n\t}\n"
-            + "\tif (smbLado > 0.0)\n\t\tdiscard;\n"
+            + "\tif (smbSumir())\n\t\tdiscard;\n"
             + "\tif (SmbPasso > 0.5)\n\t{\n"
             + "\t\tif (smbAtivo > 0.5 && smbMembro >= 0.5 && smbTemRasgo(int(smbCorteN + 0.5)))\n\t\t\tsmbRasgar(int(smbCorteN + 0.5));\n"
             + "\t\telse if (smbAtivo > 0.5 && smbMembro > 0.5)\n\t\t\tsmbSangue = smbBorda(int(smbCorteN + 0.5));\n"
@@ -692,9 +692,7 @@ public final class GoreTextura {
     }
 
     private static boolean ehDoGore(ModelInstance peca) {
-        ItemVisual item = peca.getItemVisual();
-        String nome = item == null ? null : item.getClothingItemName();
-        return nome != null && nome.startsWith(PREFIXO);
+        return GorePeca.doGore(peca);
     }
 
     private static boolean prontoParaDesenhar() {

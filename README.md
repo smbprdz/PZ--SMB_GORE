@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.3.4-ff1b8d">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.4.0-ff1b8d">
   <img alt="Game" src="https://img.shields.io/badge/Project%20Zomboid-42.22.2%20%7C%2042.23-3a3a3a">
   <img alt="Requires" src="https://img.shields.io/badge/requires-ZombieBuddy%202.3.4%2B-6a5acd">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0-2fb4ff">
@@ -29,6 +29,8 @@ zombie falls.
 - **Cuts.** Axes, swords and katanas cut where they land and the hits add up on the same bone until the limb comes
   off. A shotgun up close can tear a limb off in one shot. A blow to the waist can split the zombie in half. The piece
   that comes off flies, lands and stays, with that zombie's skin, clothes and wounds, and you can pick it up.
+- **Corpses.** With an axe or a long blade you can keep cutting a corpse on the ground. The piece is the limb you cut,
+  the corpse shows everything it lost, the same limb can be cut again higher up, and the head can come off in two cuts.
 - **Wounds and stomps.** Blades cut, bullets pierce, blunt hits bruise. Stomping a downed zombie's head opens it in
   stages.
 - **Blood.** Sprays with each hit, stays on floors, stairs and furniture, is saved with the world, and in multiplayer
@@ -46,7 +48,8 @@ zombie takes. Other gore, blood or ragdoll mods change the same things and do no
    [installation guide](https://github.com/zed-0xff/ZombieBuddy/blob/main/doc/Installation.md). ZombieBuddy is the
    open Java mod loader this mod runs on.
 2. Subscribe to **[SMB GORE](https://steamcommunity.com/sharedfiles/filedetails/?id=3845568832)** and enable
-   `SMB_GORE` in your save or server. For the 3D layer, also enable `SMB_GORE3D` (and Viewpoint).
+   `SMB_GORE` in **MODS on the main menu**, and in your server's mod list if you run one. For the 3D layer, also
+   enable `SMB_GORE3D` (and Viewpoint).
 3. Start the game. Before it loads each jar for the first time, and again after every update, ZombieBuddy opens a
    window with the file's SHA-256. It should match the hashes in [Verify it yourself](#verify-it-yourself). Click
    **Yes** to allow it, then restart the game.
@@ -75,14 +78,15 @@ SMB GORE uses only what ZombieBuddy offers to every Java mod:
 
 - **`Main`** (`com.simbaproduz.gore.Main`): ZombieBuddy calls it once when the game starts. It loads the game classes
   the mod changes and checks that every method and field it needs exists.
-- **`@Patch`**: 131 small classes named `GorePatch*` (one file each). ZombieBuddy adds them at the start or end of
-  130 methods in 57 game classes. The full list is below.
+- **`@Patch`**: 132 small classes named `GorePatch*` (one file each). ZombieBuddy adds them at the start or end of
+  131 methods in 58 game classes. The full list is below.
 - **`@LuaMethod`**: functions the mod's Lua calls to turn the Java part on, read its state and pass Sandbox settings.
 
 What it touches outside the game's memory:
 
 - **No network code of its own.** In multiplayer it uses the game's own messages: the server sends cut and death
-  events to nearby players as game server commands, and adds its data to the game's own zombie packets.
+  events to nearby players as game server commands, and adds its data to the game's own zombie packets. When hitting a
+  corpse gets blood on you, your game sends your new look with the game's own appearance packets.
 - **Reads** its data tables from the mod's own `media` folder, through the game's file system, and its own jar (to
   list its `GorePatch` classes). When Viewpoint is loaded, it also reads the bytes of 26 Viewpoint classes through
   Viewpoint's own class loader and compares their SHA-256 with the list in the source, to confirm it is a Viewpoint
@@ -93,7 +97,10 @@ What it touches outside the game's memory:
   game's normal functions, so it uses Java reflection to read them, to change a few of them and to call a few internal
   game functions. What it changes in the game: the corpse picture of `IsoDeadBody` (`atlasTex`), the fall timer of
   `IsoFallingClothing` (`dropTimer`), and on a severed body piece the `fakeDead` and `reanimateTime` of
-  `IsoDeadBody`, so a piece never gets up as a zombie. With SMB GORE 3D on, it also adds its blood to Viewpoint's
+  `IsoDeadBody`, so a piece never gets up as a zombie, and the `holes` of its `HumanVisual`, so the skin of the piece
+  comes out clean. When the game rebuilds a character's texture, SMB GORE gives the old one back to the game's own
+  texture stock (`TextureCombiner`) so it does not stay on your graphics card; with Viewpoint loaded it does not do
+  this. With SMB GORE 3D on, it also adds its blood to Viewpoint's
   blood list (`count` of that list). It only touches objects in memory, nothing on your disk, and each place is in
   the source.
 
@@ -103,7 +110,7 @@ instead of failing silently. On a server it confirms only the death and corpse p
 not run the drawing code.
 
 <details>
-<summary><b>Game methods changed by SMB GORE</b> (130 methods in 57 classes)</summary>
+<summary><b>Game methods changed by SMB GORE</b> (131 methods in 58 classes)</summary>
 
 | Game class | Methods |
 |---|---|
@@ -126,6 +133,7 @@ not run the drawing code.
 | `zombie.core.skinnedmodel.DeadBodyAtlas` | `getBodyKey` |
 | `zombie.core.skinnedmodel.DeadBodyAtlas$BodyTexture` | `render` |
 | `zombie.core.skinnedmodel.DeadBodyAtlas$Checksummer` | `checksumToString` |
+| `zombie.core.skinnedmodel.DeadBodyAtlas$RenderJob` | `renderMain` |
 | `zombie.core.skinnedmodel.advancedanimation.AnimNode` | `getRandomAnim` |
 | `zombie.core.skinnedmodel.advancedanimation.AnimatedModel` | `DrawCharSingular`, `addClothingItem`, `getAnimationPlayer`, `renderMain` |
 | `zombie.core.skinnedmodel.advancedanimation.LiveAnimNode` | `selectRandomAnim` |
@@ -191,6 +199,8 @@ not run the drawing code.
 
 ## Known limits
 
+- **Turn it on in MODS on the main menu, then restart the game.** If SMB GORE is on only in your save, its Java part
+  arrives too late: the mod stays off and the game says so.
 - With the **Host** button, only the SMB Java mods you already approved run on that server (see Multiplayer above).
 - Other gore, blood or ragdoll mods conflict with it.
 - Running zombies over with a car is off by default in Sandbox.
@@ -202,7 +212,7 @@ Both jars in `Contents/` can be rebuilt from `source/` and come out **byte-for-b
 
 | File | SHA-256 | Built by |
 |---|---|---|
-| `Contents/mods/SMB_GORE/42/media/java/SMB_GORE.jar` | `142FFB9240588A6D62C54817B43436E09272343338857C0BE877FBE88FA031A0` | `source/Tools/build_gore.py` |
+| `Contents/mods/SMB_GORE/42/media/java/SMB_GORE.jar` | `DFF4785AD488D04E4DCD4F133CC585D3DF494624EBA2AFA11FA47CBDC7BAA3D7` | `source/Tools/build_gore.py` |
 | `Contents/mods/SMB_GORE3D/42/media/java/client/SMB_GORE3D.jar` | `3CAF13589D72CCC92C1A829E88E89819D469C3792138C74C326851EAC0EA52D2` | `source/Tools/build_gore.py` |
 
 **What you need**

@@ -13,6 +13,7 @@ import zombie.characters.IsoPlayer;
 import zombie.characters.IsoZombie;
 import zombie.core.raknet.UdpConnection;
 import zombie.core.skinnedmodel.visual.HumanVisual;
+import zombie.core.skinnedmodel.visual.ItemVisual;
 import zombie.core.skinnedmodel.visual.ItemVisuals;
 import zombie.iso.IsoWorld;
 import zombie.network.GameClient;
@@ -33,6 +34,8 @@ public final class GoreVivo {
     private static final Map<IsoZombie, int[]> ROUPAS = new WeakHashMap<>();
     private static final Map<IsoZombie, long[]> PEDIDOS = Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<Short, Conhecido> CONHECIDOS = new ConcurrentHashMap<>();
+    private static final Map<IsoZombie, List<ItemVisual>> VESTINDO = Collections.synchronizedMap(new WeakHashMap<>());
+    private static volatile long revestidas;
     private static volatile long guardados;
     private static volatile long esquecidos;
     private static volatile long reaplicados;
@@ -59,7 +62,7 @@ public final class GoreVivo {
     static String contagem() {
         return "vivos_conhecidos=" + CONHECIDOS.size() + " vivos_restaurados=" + restaurados + " vivos_trocados=" + trocados
                 + " vivos_descartados=" + descartados + " vivos_esquecidos_na_morte=" + esquecidosNaMorte
-                + " vivos_guardados=" + guardados + " vivos_esquecidos=" + esquecidos + " vivos_reaplicados=" + reaplicados
+                + " vivos_guardados=" + guardados + " vivos_esquecidos=" + esquecidos + " vivos_reaplicados=" + reaplicados + " vivos_marcas_revestidas=" + revestidas
                 + " vivos_pedidos=" + pedidosEnviados + "/" + pedidosRecebidos + " vivos_respondidos=" + respondidos
                 + " vivos_aplicados_no_cliente=" + aplicadosNoCliente + " cli_vivo_pernas_no_cliente=" + pernasNoCliente + " vivos_tabela_cheia=" + cheia + " vivos_sem_reset=" + semReset
                 + " vivos_falhas=" + falhas
@@ -128,11 +131,7 @@ public final class GoreVivo {
                 GoreCorteLivre.Pedido pedido = GoreCorteLivre.daMarca(marca);
                 GoreVisual.mudar(zumbi, GoreVisual.EVENTO_VIVO, marca, () -> {
                     GoreCorteLivre.colocar(visual, marca);
-                    if (pedido != null && pedido.plano() != null) {
-                        GoreCorte.tirarDaCabeca(zumbi, pedido.plano());
-                    } else if (pedido != null && !pedido.parte() && GoreCorteLivre.OSSO_DA_CINTURA.equals(pedido.osso())) {
-                        GoreCorte.tirarDoMembro(zumbi, GoreCorte.roupasDaCintura(pedido.fracao()));
-                    }
+                    tirarRoupa(zumbi, pedido);
                 });
             }
         }
@@ -149,6 +148,52 @@ public final class GoreVivo {
             semReset++;
         }
         return true;
+    }
+
+    static void reciclado(IsoZombie zumbi) {
+        PEDIDOS.remove(zumbi);
+        ULTIMO.remove(zumbi);
+        VESTINDO.remove(zumbi);
+    }
+
+    private static void tirarRoupa(IsoZombie zumbi, GoreCorteLivre.Pedido pedido) {
+        if (pedido != null && pedido.plano() != null) {
+            GoreCorte.tirarDaCabeca(zumbi, pedido.plano());
+        } else if (pedido != null && !pedido.parte() && GoreCorteLivre.OSSO_DA_CINTURA.equals(pedido.osso())) {
+            GoreCorte.tirarDoMembro(zumbi, GoreCorte.roupasDaCintura(pedido.fracao()));
+        }
+    }
+
+    public static void vestindo(Object objeto) {
+        if (!(objeto instanceof IsoZombie zumbi) || !GoreChave.ligado() || !GoreRede.autoridade() || zumbi.getHumanVisual() == null) {
+            return;
+        }
+        List<ItemVisual> marcas = new ArrayList<>();
+        for (ItemVisual v : zumbi.getHumanVisual().getBodyVisuals()) {
+            if (GorePeca.marca(v) != null) {
+                marcas.add(v);
+            }
+        }
+        if (!marcas.isEmpty()) {
+            VESTINDO.put(zumbi, marcas);
+        }
+    }
+
+    public static void vestido(Object objeto) {
+        List<ItemVisual> marcas = VESTINDO.isEmpty() || !(objeto instanceof IsoZombie) ? null : VESTINDO.remove(objeto);
+        if (marcas == null) {
+            return;
+        }
+        IsoZombie zumbi = (IsoZombie) objeto;
+        HumanVisual visual = zumbi.getHumanVisual();
+        for (ItemVisual v : marcas) {
+            if (!GoreCorteLivre.temMarca(visual, v.getClothingItemName())) {
+                visual.getBodyVisuals().add(v);
+                tirarRoupa(zumbi, GoreCorteLivre.daMarca(v.getClothingItemName()));
+                revestidas++;
+            }
+        }
+        GoreCorteLivre.esquecer(visual);
     }
 
     public static void esquecer(Object morto) {

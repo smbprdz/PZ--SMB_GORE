@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import org.lwjgl.util.vector.Matrix4f;
+import org.lwjgl.util.vector.Quaternion;
 import org.lwjgl.util.vector.Vector3f;
 import org.lwjgl.util.vector.Vector4f;
 import zombie.characters.IsoZombie;
@@ -23,6 +24,7 @@ public final class GorePedaco {
     static final float RAIO_DA_MAO = 0.03f;
     static final float RAIO_DA_COXA = 0.055f;
     static final float RAIO_DA_CANELA = 0.045f;
+    static final float RAIO_DO_CALCANHAR = 0.06f;
     static final float RAIO_DO_PE = 0.03f;
     static final float RAIO_DO_CORTE_DA_CINTURA = 0.08f;
     static final float RAIO_DA_PELVE = 0.075f;
@@ -39,11 +41,15 @@ public final class GorePedaco {
             Map.entry("Bip01_R_Calf", new String[] {"Bip01_R_Foot", "Bip01_R_Toe0"}),
             Map.entry("Bip01_L_Foot", new String[] {"Bip01_L_Toe0"}),
             Map.entry("Bip01_R_Foot", new String[] {"Bip01_R_Toe0"}));
+    static final String SEM_MARCAS = "-";
     static final String CHAVE_DO_DONO = "SMBGORE_voo_dono";
     private static final Map<IsoDeadBody, IsoZombie> DONOS = Collections.synchronizedMap(new WeakHashMap<>());
     private static volatile long pousados;
     private static volatile long posados;
+    private static volatile long assentados;
     private static volatile long semPose;
+    private static volatile long posesGuardadas;
+    private static volatile long posesRefeitas;
     private static volatile float alturaMaximaCm = Float.NaN;
     private static volatile float alturaMinimaCm = Float.NaN;
     private static volatile long falhas;
@@ -52,7 +58,7 @@ public final class GorePedaco {
     }
 
     static String contagem() {
-        return "pedacos_posados=" + posados + " pedacos_sem_pose=" + semPose + " pedacos_pousados=" + pousados + " pedaco_altura_max_cm="
+        return "pedacos_posados=" + posados + " pedacos_assentados=" + assentados + " pedacos_sem_pose=" + semPose + " poses_guardadas=" + posesGuardadas + " poses_refeitas=" + posesRefeitas + " pedacos_pousados=" + pousados + " pedaco_altura_max_cm="
                 + (Float.isNaN(alturaMaximaCm) ? "-" : String.valueOf(Math.round(alturaMaximaCm * 10.0f) / 10.0f)) + " pedaco_altura_min_cm="
                 + (Float.isNaN(alturaMinimaCm) ? "-" : String.valueOf(Math.round(alturaMinimaCm * 10.0f) / 10.0f)) + " pedaco_falhas=" + falhas;
     }
@@ -84,7 +90,7 @@ public final class GorePedaco {
                 return false;
             }
             baixar(pose, menor);
-            GorePose.gravarOssos(parte, pose);
+            GorePose.gravarOssos(parte, GorePose.noVisual(pose, parte));
             parte.ragdollFall = true;
             posados++;
             return true;
@@ -94,11 +100,80 @@ public final class GorePedaco {
         }
     }
 
+    static final class OssoSolto extends TwistableBoneTransform {
+        OssoSolto(TwistableBoneTransform doJogo) {
+            set(doJogo);
+        }
+    }
+
+    public static Object copiarPose(Object corpo) {
+        try {
+            if (!GoreChave.ligado() || !(corpo instanceof IsoDeadBody c) || !c.ragdollFall
+                    || !GoreParte.ehParte(c) && GoreRegistro.marcas(c).equals(SEM_MARCAS)) {
+                return null;
+            }
+            TwistableBoneTransform[] ossos = c.getDiedBoneTransforms();
+            if (ossos == null || ossos.length == 0) {
+                return null;
+            }
+            TwistableBoneTransform[] copia = new TwistableBoneTransform[ossos.length];
+            for (int i = 0; i < copia.length; i++) {
+                copia[i] = new OssoSolto(ossos[i]);
+            }
+            return copia;
+        } catch (Throwable erro) {
+            falhas++;
+            return null;
+        }
+    }
+
+    public static void devolverPose(Object corpo, Object pose) {
+        try {
+            if (pose instanceof TwistableBoneTransform[] ossos && corpo instanceof IsoDeadBody c && c.getDiedBoneTransforms() == null) {
+                GorePose.gravarOssos(c, ossos);
+                posesGuardadas++;
+            }
+        } catch (Throwable erro) {
+            falhas++;
+        }
+    }
+
+    static void posarSePerdeu(IsoDeadBody parte) {
+        TwistableBoneTransform[] ossos = parte.getDiedBoneTransforms();
+        if (parte.ragdollFall && (ossos == null || ossos.length == 0) && posar(parte)) {
+            posesRefeitas++;
+        }
+    }
+
+    static boolean assentar(IsoDeadBody parte) {
+        try {
+            return assentar(parte, GorePose.esqueletoDaPose(parte));
+        } catch (Throwable erro) {
+            falhas++;
+            return false;
+        }
+    }
+
+    static boolean assentar(IsoDeadBody parte, SkinningData pele) {
+        TwistableBoneTransform[] pose = parte.getDiedBoneTransforms();
+        float menor = pose == null || pele == null || pose.length != pele.numBones() ? Float.NaN
+                : maisBaixo(pontos(parte, GoreVoo3D.ossos(pose, pele), pele));
+        if (Float.isNaN(menor)) {
+            semPose++;
+            return false;
+        }
+        baixar(pose, menor);
+        assentados++;
+        return true;
+    }
+
     static void baixar(TwistableBoneTransform[] pose, float altura) {
         Vector3f p = new Vector3f();
-        pose[0].getPosition(p);
+        Quaternion q = new Quaternion();
+        Vector3f s = new Vector3f();
+        pose[0].getPRS(p, q, s);
         p.y -= altura;
-        pose[0].setPosition(p);
+        pose[0].set(p, q, s);
     }
 
     static float maisBaixo(List<float[]> pontos) {
@@ -114,7 +189,7 @@ public final class GorePedaco {
         TwistableBoneTransform[] pose = parte.getDiedBoneTransforms();
         SkinningData pele;
         try {
-            pele = GorePose.esqueletoDoJogo();
+            pele = GorePose.esqueletoDaPose(parte);
         } catch (ReflectiveOperationException erro) {
             return Float.NaN;
         }
@@ -217,7 +292,10 @@ public final class GorePedaco {
         if (osso.endsWith("_Calf")) {
             return RAIO_DA_CANELA;
         }
-        if (osso.endsWith("_Foot") || osso.endsWith("_Toe0")) {
+        if (osso.endsWith("_Foot")) {
+            return RAIO_DO_CALCANHAR;
+        }
+        if (osso.endsWith("_Toe0")) {
             return RAIO_DO_PE;
         }
         if (osso.endsWith("_Hand") || osso.endsWith("_Finger0")) {

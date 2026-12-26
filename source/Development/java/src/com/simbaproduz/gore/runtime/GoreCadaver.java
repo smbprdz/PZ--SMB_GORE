@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import org.lwjgl.util.vector.Quaternion;
 import org.lwjgl.util.vector.Vector3f;
+import se.krka.kahlua.vm.KahluaTable;
 import zombie.characters.IsoZombie;
 import zombie.core.skinnedmodel.animation.TwistableBoneTransform;
 import zombie.core.skinnedmodel.visual.ItemVisuals;
@@ -23,6 +24,7 @@ public final class GoreCadaver {
     private static final long JOVEM_MS = 120000L;
     private static final int SUMIDOS_GUARDADOS = 8;
     static final String DESCARREGADO = "descarregado";
+    static final int SEM_NUMERO = -1;
     static final long CARENCIA_MS = 2000L;
     private static final Map<IsoDeadBody, long[]> VIGIADOS = new WeakHashMap<>();
     private static final ArrayDeque<String> SUMIDOS = new ArrayDeque<>();
@@ -557,8 +559,13 @@ public final class GoreCadaver {
         GoreDesenho.refazerCarta(cadaver);
     }
 
+    static Integer numero(KahluaTable tabela) {
+        Integer id = GoreRede.inteiro(tabela, "id", Short.MIN_VALUE, Short.MAX_VALUE);
+        return id == null || id == SEM_NUMERO ? null : id;
+    }
+
     static IsoDeadBody achar(long id) {
-        if (id < 0 || id > Short.MAX_VALUE) {
+        if (id == SEM_NUMERO || id < Short.MIN_VALUE || id > Short.MAX_VALUE) {
             return null;
         }
         ObjectID chave = ObjectIDManager.createObjectID(ObjectIDType.DeadBody);

@@ -315,6 +315,32 @@ public final class GoreLua {
         return GorePegadaMedida.esvaziar();
     }
 
+    @LuaMethod(name = "smbGoreCorDaClasse", global = true)
+    public String corDaClasse(Object ligar) {
+        return GoreCorteLivre.corDaClasse(Boolean.TRUE.equals(ligar));
+    }
+
+    @LuaMethod(name = "smbGorePedacoLimpo", global = true)
+    public String pedacoLimpo(Object nome, Object limpar) {
+        if (!(nome instanceof String chave)) {
+            return GorePedacoLimpo.estado();
+        }
+        return "padrao".equals(chave) ? GorePedacoLimpo.padrao() : GorePedacoLimpo.chave(chave, Boolean.TRUE.equals(limpar));
+    }
+
+    @LuaMethod(name = "smbGoreProximoCorteDoCadaver", global = true)
+    public String proximoCorteDoCadaver(Object nome) {
+        return nome instanceof String corte ? GoreCorteCadaver.fixarProximo(corte) : GoreCorteCadaver.estadoDoFixo();
+    }
+
+    @LuaMethod(name = "smbGoreTocosDesenhados", global = true)
+    public String tocosDesenhados(Object alvo) {
+        if (alvo instanceof String chave) {
+            return GoreTocosDesenhados.ligar("ligar".equals(chave));
+        }
+        return alvo == null ? GoreTocosDesenhados.estado() : GoreTocosDesenhados.ler(alvo);
+    }
+
     @LuaMethod(name = "smbGoreMedirPose", global = true)
     public String medirPose(boolean ligar) {
         return GoreMedirPose.ligar(ligar);

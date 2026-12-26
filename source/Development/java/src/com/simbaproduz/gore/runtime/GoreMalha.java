@@ -14,6 +14,7 @@ import zombie.core.skinnedmodel.model.VertexBufferObject;
 
 public final class GoreMalha {
     static final int PERFIL = 16;
+    static final float TETO_DA_SECAO = 1.6f;
     private static final Map<VertexBufferObject, Optional<Lida>> LIDAS = Collections.synchronizedMap(new WeakHashMap<>());
     private static volatile Field alca;
     private static volatile Field indices;
@@ -132,6 +133,8 @@ public final class GoreMalha {
         int n = malha.vertices();
         float[] lado = new float[n];
         boolean[] dentro = new boolean[n];
+        boolean[] perto = new boolean[n];
+        float[] ladoDeTodos = new float[n];
         for (int v = 0; v < n; v++) {
             float peso = 0.0f;
             for (int k = 0; k < 4; k++) {
@@ -141,18 +144,65 @@ public final class GoreMalha {
                 }
             }
             dentro[v] = peso >= 0.5f;
-            lado[v] = dentro[v] ? malha.posicoes()[v * 3] * nx + malha.posicoes()[v * 3 + 1] * ny + malha.posicoes()[v * 3 + 2] * nz - d : 0.0f;
+            perto[v] = peso > 0.0f;
+            ladoDeTodos[v] = malha.posicoes()[v * 3] * nx + malha.posicoes()[v * 3 + 1] * ny + malha.posicoes()[v * 3 + 2] * nz - d;
+            lado[v] = dentro[v] ? ladoDeTodos[v] : 0.0f;
         }
         float[] u = base(nx, ny, nz);
         float wx = ny * u[2] - nz * u[1];
         float wy = nz * u[0] - nx * u[2];
         float wz = nx * u[1] - ny * u[0];
         float[] limpo = contorno(malha, dentro, lado, true, u, wx, wy, wz, cx, cy, cz);
-        int cheias = 0;
-        for (float r : limpo) {
-            cheias += r > 0.0f ? 1 : 0;
+        if (cheias(limpo) < PERFIL / 2) {
+            limpo = contorno(malha, perto, ladoDeTodos, true, u, wx, wy, wz, cx, cy, cz);
         }
-        return preencher(cheias >= PERFIL / 2 ? limpo : contorno(malha, dentro, lado, false, u, wx, wy, wz, cx, cy, cz));
+        return doTamanhoDoMembro(preencher(cheias(limpo) >= PERFIL / 2 ? limpo : contorno(malha, dentro, lado, false, u, wx, wy, wz, cx, cy, cz)));
+    }
+
+    static int cheias(float[] raio) {
+        int n = 0;
+        for (float r : raio) {
+            n += r > 0.0f ? 1 : 0;
+        }
+        return n;
+    }
+
+    static float[] atrasDoToco(float[] raio) {
+        if (raio == null) {
+            return null;
+        }
+        float[] ordem = raio.clone();
+        java.util.Arrays.sort(ordem);
+        float teto = ordem[PERFIL / 4];
+        if (teto <= 0.0f) {
+            return raio;
+        }
+        float[] menor = raio.clone();
+        for (int i = 0; i < PERFIL; i++) {
+            menor[i] = Math.min(menor[i], teto);
+        }
+        return menor;
+    }
+
+    static float[] doTamanhoDoMembro(float[] raio) {
+        if (raio == null) {
+            return null;
+        }
+        float[] ordem = raio.clone();
+        java.util.Arrays.sort(ordem);
+        float teto = (ordem[PERFIL / 2 - 1] + ordem[PERFIL / 2]) * 0.5f * TETO_DA_SECAO;
+        float[] semAsPontas = raio.clone();
+        for (int i = 0; i < PERFIL; i++) {
+            semAsPontas[i] = semAsPontas[i] > teto ? 0.0f : semAsPontas[i];
+        }
+        float[] pronto = preencher(semAsPontas);
+        if (pronto == null) {
+            pronto = raio.clone();
+            for (int i = 0; i < PERFIL; i++) {
+                pronto[i] = Math.min(pronto[i], teto);
+            }
+        }
+        return pronto;
     }
 
     private static float[] contorno(Lida malha, boolean[] dentro, float[] lado, boolean soMembro, float[] u, float wx, float wy, float wz,
